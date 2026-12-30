@@ -4,8 +4,48 @@
 
 /* Custom base styles */
 @layer base {
+  /* Topic colors, taken from the week calendar in the app. Blue stays for actions. */
+  .tone-grow { --tone: #d3f5e6; --tone-ink: #0b6349; }
+  .tone-play { --tone: #fdedba; --tone-ink: #744a00; }
+  .tone-care { --tone: #fee0e1; --tone-ink: #9f2338; }
+  .tone-rest { --tone: #e8e3fc; --tone-ink: #553a9e; }
+  .tone-guide { --tone: #dbeafe; --tone-ink: #1d4ed8; }
+  
+  ::selection {
+    background: #fdedba;
+    color: theme('colors.gray.900');
+  }
+  
   html {
+    accent-color: theme('colors.primary.600');
     scroll-behavior: smooth;
+    scroll-padding-top: 2rem; /* keeps section headings clear of the fixed header */
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    
+    /* Nothing moves; fades and color changes stay, so actions still get an answer */
+    *, *::before, *::after {
+      transition-property: opacity, color, background-color, display, overlay !important;
+    }
+    
+    /* On its own: browsers that do not know it skip the whole rule */
+    *::details-content {
+      transition-property: opacity !important;
+    }
+  }
+  
+  :focus-visible {
+    outline: 3px solid theme('colors.primary.700');
+    outline-offset: 2px;
+  }
+  
+  .hero-gradient :focus-visible,
+  footer :focus-visible {
+    outline-color: theme('colors.white');
   }
   
   body {
@@ -17,6 +57,14 @@
   h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
     line-height: 1.2;
+  }
+  
+  h1, h2:not(.card *) {
+    text-wrap: balance;
+  }
+  
+  p {
+    text-wrap: pretty;
   }
   
   /* Font display optimization */
@@ -38,7 +86,33 @@
   }
   
   .btn-primary {
-    @apply bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg;
+    @apply bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-primary-700;
+    transition: background-color 150ms, scale 150ms;
+  }
+  
+  .btn-primary:active,
+  .download-btn:active {
+    scale: 0.98;
+  }
+  
+  .btn-primary.bg-white {
+    @apply hover:bg-primary-50 hover:text-primary-700;
+  }
+  
+  .icon-tile {
+    @apply inline-flex flex-shrink-0 items-center justify-center w-11 h-11 rounded-xl;
+    background: var(--tone);
+    color: var(--tone-ink);
+  }
+  
+  .topic-chip {
+    @apply inline-block text-xs font-semibold px-3 py-1 rounded-full;
+    background: var(--tone);
+    color: var(--tone-ink);
+  }
+  
+  .bg-sky-app {
+    background: #e6f4fe;
   }
   
   .btn-secondary {
@@ -63,6 +137,27 @@
     @apply py-16 px-4 sm:px-6 lg:px-8;
   }
   
+  /* Articles: about 80 characters per line */
+  .article-column {
+    @apply mx-auto md:text-lg md:leading-relaxed;
+    box-sizing: content-box;
+    max-width: 44rem;
+  }
+  
+  .prose p,
+  .prose ul,
+  .prose ol {
+    @apply mb-5;
+  }
+  
+  .prose ul {
+    @apply list-disc pl-6;
+  }
+  
+  .prose ol {
+    @apply list-decimal pl-6;
+  }
+  
   .container-max {
     @apply max-w-7xl mx-auto;
   }
@@ -72,6 +167,35 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  
+  /* Phones see the button of their own store only (data-os is set in the page head) */
+  [data-os='ios'] #android-download-btn,
+  [data-os='android'] #ios-download-btn {
+    display: none;
+  }
+  
+  [data-os] .download-btn {
+    @apply ring-2 ring-yellow-400 ring-opacity-50;
+  }
+  
+  .faq-question {
+    @apply cursor-pointer list-none;
+  }
+  
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+  
+  details[open] .faq-icon {
+    transform: rotate(180deg);
+  }
+  
+  /* Windows high contrast mode removes background colors, so show the edges */
+  @media (forced-colors: active) {
+    .btn-primary, .btn-secondary, .download-btn, .card {
+      border: 1px solid;
+    }
   }
   
   /* CTA Button Styling */
@@ -91,4 +215,275 @@
   }
   
   
+}
+
+/* Side margins for blocks inside container-max. They end where the 1280px container
+   no longer touches the screen edge, so the header stays aligned with the sections. */
+.gutter {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .gutter {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gutter {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1344px) {
+  .container-max.gutter,
+  .container-max > .gutter {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Phones: compact rows instead of tall stacked cards */
+@media (max-width: 639px) {
+  .feature-grid > .card {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    column-gap: 1rem;
+    padding: 1.25rem;
+    text-align: left;
+  }
+  
+  .feature-grid > .card > :first-child {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  
+  .feature-grid > .card > h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+  }
+  
+  .post-grid > .card {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 1rem;
+    align-items: start;
+  }
+  
+  .post-grid > .card > :first-child {
+    grid-row: 1 / -1;
+    width: 6.5rem;
+    height: 6.5rem;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  
+  /* Older covers have a title on the left and the baby on the right */
+  .post-grid > .card img {
+    object-position: 85% 50%;
+  }
+  
+  .post-grid > .card > :not(:first-child) {
+    grid-column: 2;
+    justify-self: start;
+  }
+  
+  .post-grid > .card > p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  
+  .post-grid > .card > :last-child {
+    flex-wrap: wrap;
+  }
+  
+  .post-grid > .card > :last-child > * {
+    white-space: nowrap;
+  }
+  
+  /* Date and reading time may take two lines, so no dot between them */
+  .post-grid > .card > :last-child {
+    column-gap: 0.75rem;
+  }
+  
+  .post-grid > .card > :last-child > .mx-2 {
+    display: none;
+  }
+}
+
+/* A last card alone in a two-column row takes the whole row */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .feature-grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Touch screens: links are at least 44px tall */
+@media (pointer: coarse) {
+  header > nav a:not(.btn-primary),
+  footer li a,
+  .article-column li > a:only-child,
+  #language-dropdown a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  
+  #language-toggle {
+    min-height: 44px;
+  }
+  
+  #language-dropdown a {
+    display: flex;
+  }
+  
+  footer ul > li + li {
+    margin-top: 0 !important;
+  }
+}
+
+/* Phones held sideways: a thinner fixed header leaves room for the page */
+@media (max-height: 480px) {
+  header > nav .py-4 {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* Motion. Each one explains a change; without support the change is instant. */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  interpolate-size: allow-keywords;
+}
+
+/* Menu drawer */
+#mobile-menu-overlay {
+  transition: background-color 250ms, display 250ms allow-discrete;
+}
+
+#mobile-menu-overlay > div {
+  transition: transform 300ms var(--ease-out);
+}
+
+#mobile-menu-overlay.hidden {
+  background-color: transparent;
+}
+
+#mobile-menu-overlay.hidden > div {
+  transform: translateX(-100%);
+}
+
+/* Language list, tips and the analytics question */
+#language-dropdown,
+.expanded-content,
+#analytics-consent {
+  transition: opacity 150ms, transform 200ms var(--ease-out), display 150ms allow-discrete;
+}
+
+#language-dropdown.hidden,
+.expanded-content.hidden {
+  opacity: 0;
+  transform: translateY(-0.25rem);
+}
+
+@starting-style {
+  #mobile-menu-overlay {
+    background-color: transparent;
+  }
+  
+  #language-dropdown,
+  .expanded-content,
+  #analytics-consent {
+    opacity: 0;
+  }
+  
+  #mobile-menu-overlay > div {
+    transform: translateX(-100%);
+  }
+  
+  #language-dropdown,
+  .expanded-content {
+    transform: translateY(-0.25rem);
+  }
+  
+  #analytics-consent {
+    transform: translateY(1rem);
+  }
+}
+
+/* Questions and answers */
+.faq-icon {
+  transition: transform 250ms var(--ease-out);
+}
+
+details.card::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition: block-size 250ms var(--ease-out), opacity 200ms, content-visibility 250ms allow-discrete;
+}
+
+details.card[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Calculator result: the age appears, the cards settle and their checks are ticked,
+   like marking a skill in the app */
+@keyframes result-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes result-open {
+  from {
+    clip-path: inset(0 0 100% 0 round 0.75rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0.75rem);
+  }
+}
+
+@keyframes card-settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.is-new > * {
+  animation: result-fade 200ms backwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-new > :first-child {
+    animation: result-open 500ms var(--ease-out);
+  }
+  
+  .is-new .milestone-card {
+    animation: card-settle 450ms var(--ease-out) backwards;
+    animation-delay: calc(150ms + var(--order) * 70ms);
+  }
+  
+  .is-new .milestone-check path {
+    stroke-dasharray: 24;
+    animation: check-draw 350ms ease-out backwards;
+    animation-delay: calc(450ms + var(--order) * 70ms);
+  }
 }

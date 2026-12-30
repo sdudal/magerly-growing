@@ -21,8 +21,8 @@
   <meta property="og:description" content="Всё о методе самоприкорма: готовность, первые продукты, безопасность и практические идеи.">
   <meta property="og:image" content="https://magerly.com/assets/images/blog/baby-led-weaning-complete-guide-ru.jpg">
   <meta property="og:image:alt" content="Малыш в стульчике с пальчиковой едой — руководство по BLW">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
   <meta property="og:site_name" content="Magerly">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
@@ -42,20 +42,8 @@
   <meta property="twitter:image:alt" content="Блог Magerly — руководство по BLW прикорму">
   <meta name="twitter:creator" content="@magerly">
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-27QDM88JLM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-27QDM88JLM', {
-      'anonymize_ip': true,
-      'cookie_flags': 'SameSite=None;Secure'
-    });
-  </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/fonts.css">
 
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="icon" href="../../assets/images/icon.png">
@@ -98,36 +86,37 @@
   <header>
     <nav class="bg-white shadow-sm fixed w-full top-0 z-50 header-sticky" role="navigation" aria-label="Основная навигация">
     <div class="container-max">
-      <div class="flex justify-between items-center py-4 px-4 md:px-0">
+      <div class="flex justify-between items-center py-4 gutter">
         <a href="/ru/" class="flex items-center space-x-2" aria-label="Главная страница Magerly">
-          <img src="../../assets/images/icon.png" alt="Логотип Magerly" class="w-8 h-8 rounded-full">
+          <img src="../../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
           <span class="text-xl font-bold text-primary-600">Magerly</span>
         </a>
-        <div class="hidden md:flex space-x-8">
+        <div class="hidden md:flex space-x-5 lg:space-x-8">
           <a href="/ru/#features" class="text-gray-600 hover:text-primary-600 transition-colors">Возможности</a>
           <a href="/ru/#how-it-works" class="text-gray-600 hover:text-primary-600 transition-colors">Как это работает</a>
           <a href="/ru/blog/" class="text-primary-600 font-semibold">Блог</a>
         </div>
         <div class="hidden md:flex items-center space-x-4">
           <div class="relative" id="language-selector">
-            <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Выбрать язык" id="language-toggle">
-              <img src="../../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+            <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Выбрать язык" id="language-toggle"
+                    aria-expanded="false" aria-controls="language-dropdown">
+              <img src="../../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
               <span class="hidden sm:inline text-sm font-medium">Русский</span>
             </button>
             <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg hidden z-50" id="language-dropdown">
               <a href="/blog/baby-led-weaning-complete-guide.html" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 first:rounded-t-lg transition-colors">
-                <img src="../../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+                <img src="../../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
                 <span>English</span>
               </a>
               <a href="/ru/blog/baby-led-weaning-complete-guide.html" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 last:rounded-b-lg transition-colors">
-                <img src="../../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+                <img src="../../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
                 <span>Русский</span>
               </a>
             </div>
           </div>
-          <button data-download-button data-location="header" class="btn-primary">Скачать</button>
+          <a href="/ru/#download" data-download-button data-location="header" class="inline-block text-center btn-primary">Скачать</a>
         </div>
-        <button data-download-button data-location="mobile-header" class="md:hidden btn-primary px-6 py-2.5">Скачать</button>
+        <a href="/ru/#download" data-download-button data-location="mobile-header" class="inline-block text-center md:hidden btn-primary px-6 py-2.5">Скачать</a>
         <button class="md:hidden p-2" id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu-overlay" aria-label="Открыть меню навигации">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -138,8 +127,8 @@
     </nav>
   </header>
 
-  <div class="md:hidden fixed inset-0 z-40 bg-black bg-opacity-50 hidden" id="mobile-menu-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="mobile-menu-title">
-    <div class="bg-white w-64 h-full p-6" role="document">
+  <div class="md:hidden fixed inset-0 z-[60] bg-black bg-opacity-50 hidden" id="mobile-menu-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="mobile-menu-title">
+    <div class="bg-white w-64 h-full p-6 overflow-y-auto" role="document">
       <div class="flex justify-between items-center mb-8">
         <span id="mobile-menu-title" class="text-xl font-bold text-primary-600">Magerly</span>
         <button id="mobile-menu-close" class="p-2" aria-label="Закрыть меню">
@@ -154,20 +143,20 @@
         <a href="/ru/blog/" class="block py-2 text-primary-600 font-semibold">Блог</a>
       </nav>
       <div class="mb-4 pb-4 border-b border-gray-200">
-        <h4 class="text-xs font-semibold text-gray-500 uppercase mb-2">Язык</h4>
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Язык</p>
         <div class="space-y-2">
           <a href="/blog/baby-led-weaning-complete-guide.html" class="flex items-center space-x-2 py-2 text-gray-600 hover:text-primary-600">
-            <img src="../../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+            <img src="../../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
             <span>English</span>
           </a>
           <a href="/ru/blog/baby-led-weaning-complete-guide.html" class="flex items-center space-x-2 py-2 text-primary-600 font-semibold">
-            <img src="../../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+            <img src="../../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
             <span>Русский</span>
           </a>
         </div>
       </div>
       <div class="space-y-2">
-        <h4 class="text-xs font-semibold text-gray-500 uppercase mb-2">Правовая информация</h4>
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Правовая информация</p>
         <a href="/ru/privacy.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Политика конфиденциальности</a>
         <a href="/ru/terms.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Условия использования</a>
       </div>
@@ -175,7 +164,7 @@
   </div>
 
   <main id="main-content" class="pt-20">
-    <div class="container-max px-4 md:px-0 py-4">
+    <div class="article-column gutter py-4">
       <nav aria-label="Хлебные крошки">
         <ol class="flex items-center space-x-2 text-sm text-gray-500">
           <li><a href="/ru/" class="hover:text-primary-600 transition-colors">Главная</a></li>
@@ -187,16 +176,16 @@
       </nav>
     </div>
 
-    <article class="container-max px-4 md:px-0 pb-16">
+    <article class="article-column gutter pb-16">
       <header class="mb-8">
-        <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-4">Питание</span>
+        <span class="topic-chip tone-care mb-4">Питание</span>
         <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Прикорм BLW: полное руководство для начинающих</h1>
         <div class="flex items-center text-sm text-gray-500 mb-6">
           <time datetime="2026-05-22">22 мая 2026</time>
           <span class="mx-2">·</span>
           <span>9 мин чтения</span>
         </div>
-        <img src="/assets/images/blog/baby-led-weaning-complete-guide-ru.jpg" alt="Малыш в стульчике с пальчиковой едой" class="w-full rounded-xl mb-8 object-cover">
+        <img src="/assets/images/blog/baby-led-weaning-complete-guide-ru-1280.webp" srcset="/assets/images/blog/baby-led-weaning-complete-guide-ru-640.webp 640w, /assets/images/blog/baby-led-weaning-complete-guide-ru-1280.webp 1280w" sizes="(min-width: 768px) 704px, 100vw" alt="Малыш в стульчике с пальчиковой едой" class="w-full rounded-xl mb-8 object-cover" width="1280" height="720" fetchpriority="high">
       </header>
 
       <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
@@ -272,7 +261,7 @@
 
         <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Как Magerly помогает в прикорме</h2>
 
-        <p>Начало прикорма — важная веха, и Magerly помогает отслеживать весь процесс. Записывайте, какие продукты пробовал малыш, отмечайте реакции и следите за прогрессом от первых вкусов до уверенного самостоятельного кормления. Ежедневные советы включают рекомендации по продуктам и напоминания о безопасности, соответствующие возрасту вашего ребёнка.</p>
+        <p>Начало прикорма — важная веха. В Magerly можно отметить время каждого прикорма и новые навыки малыша. Приложение не сохраняет отдельные продукты и реакции на них, поэтому записывайте их отдельно, чтобы показать педиатру.</p>
 
         <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Доверяйте процессу</h2>
 
@@ -286,10 +275,10 @@
         <div class="grid md:grid-cols-3 gap-8">
           <a href="./baby-nutrition-breastfeeding-guide.html" class="card hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-pink-100 to-rose-100 rounded-lg mb-4 flex items-center justify-center">
-              <img src="/assets/images/blog/baby-nutrition-breastfeeding-guide-ru.jpg" class="w-full rounded-xl object-fill"/>
+              <img src="/assets/images/blog/baby-nutrition-breastfeeding-guide-ru-640.webp" alt="" class="w-full rounded-xl object-fill" width="640" height="360" loading="lazy">
             </div>
             <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Питание и грудное вскармливание: руководство</h3>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-22">22 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>9 мин чтения</span>
@@ -297,21 +286,21 @@
           </a>
           <a href="./baby-teething-timeline.html" class="card hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-yellow-100 to-orange-100 rounded-lg mb-4 flex items-center justify-center">
-              <img src="/assets/images/blog/baby-teething-timeline-ru.jpg" class="w-full rounded-xl object-fill"/>
+              <img src="/assets/images/blog/baby-teething-timeline-ru-640.webp" alt="" class="w-full rounded-xl object-fill" width="640" height="360" loading="lazy">
             </div>
             <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Прорезывание зубов: сроки и что ожидать</h3>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-15">15 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>7 мин чтения</span>
             </div>
           </a>
           <a href="./first-year-milestones-month-by-month.html" class="card hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-fuchsia-100 rounded-lg mb-4 flex items-center justify-center">
-              <img src="/assets/images/blog/first-year-milestones-month-by-month-ru.jpg" class="w-full rounded-xl object-fill"/>
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-4 flex items-center justify-center">
+              <img src="/assets/images/blog/first-year-milestones-month-by-month-ru-640.webp" alt="" class="w-full rounded-xl object-fill" width="640" height="360" loading="lazy">
             </div>
             <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Вехи первого года: помесячное руководство</h3>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-20">20 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>12 мин чтения</span>
@@ -324,10 +313,10 @@
     <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white section-padding">
       <div class="container-max text-center">
         <h2 class="text-3xl font-bold mb-4">Отслеживайте каждую веху с Magerly</h2>
-        <p class="text-primary-100 max-w-xl mx-auto mb-8">Скачайте бесплатное приложение для записи вех развития, просмотра графиков роста и получения ежедневных экспертных советов.</p>
-        <button data-download-button data-location="blog-cta" class="bg-white text-primary-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-primary-50 transition-colors">
+        <p class="text-white max-w-xl mx-auto mb-8">Скачайте бесплатное приложение для записи вех развития, просмотра графиков роста и получения ежедневных советов.</p>
+        <a href="/ru/#download" data-download-button data-location="blog-cta" class="inline-block text-center bg-white text-primary-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-primary-50 transition-colors">
           Скачать бесплатно
-        </button>
+        </a>
       </div>
     </section>
   </main>
@@ -337,16 +326,16 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
         <div>
           <div class="flex items-center space-x-2 mb-4">
-            <img src="../../assets/images/icon.png" alt="Логотип Magerly" class="w-8 h-8 rounded-full">
+            <img src="../../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
             <span class="text-xl font-bold">Magerly</span>
           </div>
           <p class="text-gray-400 mb-4">Ваш надежный помощник в отслеживании вех роста малыша и празднования каждого драгоценного момента.</p>
           <div class="flex space-x-4">
-            <a href="https://www.facebook.com/groups/981598013945421" class="text-gray-400 hover:text-white transition-colors" aria-label="Присоединиться к сообществу Magerly в Facebook" target="_blank" rel="noopener noreferrer">
-              <span role="img" aria-hidden="true">📘</span>
+            <a href="https://www.facebook.com/groups/981598013945421" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Присоединиться к сообществу Magerly в Facebook" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3a16 16 0 0 0-2.2-.2c-2.3 0-3.9 1.4-3.9 3.9v2.5H8v3h2.5V21z"/></svg>
             </a>
-            <a href="https://www.instagram.com/magerlygrowingtogether" class="text-gray-400 hover:text-white transition-colors" aria-label="Подписаться на @magerlygrowingtogether в Instagram" target="_blank" rel="noopener noreferrer">
-              <span role="img" aria-hidden="true">📷</span>
+            <a href="https://www.instagram.com/magerlygrowingtogether" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Подписаться на @magerlygrowingtogether в Instagram" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path stroke-linecap="round" d="M16.6 7.4h.01"/></svg>
             </a>
           </div>
         </div>
@@ -377,7 +366,7 @@
       </div>
       <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
         <p class="text-gray-400 text-sm" data-copyright-year>© 2026 Magerly. Все права защищены.</p>
-        <p class="text-gray-400 text-sm mt-4 md:mt-0">Сделано с ❤️ для родителей по всему миру</p>
+        <p class="text-gray-400 text-sm mt-4 md:mt-0">Сделано с любовью для родителей по всему миру</p>
       </div>
     </div>
   </footer>

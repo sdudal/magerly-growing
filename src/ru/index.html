@@ -6,7 +6,7 @@
   <title>Трекер развития и роста ребенка | Magerly - Бесплатно для iOS и Android</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Отслеживайте достижения, рост и развитие малыша с ежедневными советами экспертов. Бесплатное приложение Magerly для 300+ родителей. Скачать для iOS и Android.">
+  <meta name="description" content="Отслеживайте достижения, рост и развитие малыша с ежедневными советами. Бесплатное приложение Magerly. Скачать для iOS и Android.">
   <meta name="keywords" content="трекер развития ребенка, приложение для мам, рост ребенка по месяцам, достижения малыша, приложение для родителей, трекер роста, календарь развития ребенка, вехи развития">
   <meta name="author" content="Magerly">
   <meta name="robots" content="index, follow">
@@ -21,8 +21,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://magerly.com/ru/">
   <meta property="og:title" content="Трекер развития и роста ребенка | Magerly">
-  <meta property="og:description" content="Отслеживайте достижения, рост и развитие малыша с ежедневными советами экспертов. Бесплатное приложение для 300+ родителей.">
-  <meta property="og:image" content="https://magerly.com/og-preview.png">
+  <meta property="og:description" content="Отслеживайте достижения, рост и развитие малыша с ежедневными советами. Бесплатное приложение.">
+  <meta property="og:image" content="https://magerly.com/og-preview-ru.png">
   <meta property="og:image:alt" content="Приложение Magerly - трекер развития ребенка">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,50 +35,34 @@
   <meta property="twitter:url" content="https://magerly.com/ru/">
   <meta property="twitter:title" content="Трекер развития и роста ребенка | Magerly">
   <meta property="twitter:description" content="Все важное о росте и развитии малыша - в одном бесплатном приложении.">
-  <meta property="twitter:image" content="https://magerly.com/twitter-card.png">
+  <meta property="twitter:image" content="https://magerly.com/twitter-card-ru.png">
   <meta property="twitter:image:alt" content="Magerly - приложение для родителей">
   <meta name="twitter:creator" content="@magerly">
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-27QDM88JLM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-27QDM88JLM', {
-      'anonymize_ip': true,
-      'cookie_flags': 'SameSite=None;Secure'
-    });
-  </script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../assets/images/icon.png">
   <link rel="apple-touch-icon" href="../assets/images/icon.png">
   
-  <!-- Preconnect to external domains -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <!-- Preload critical resources -->
-  <link rel="preload" href="./js/main.js" as="script">
-  <link rel="preload" href="../assets/images/bg-1.png" as="image" fetchpriority="high">
+  <link rel="preload" href="../assets/images/bg-1.webp" as="image" fetchpriority="high">
   
   <!-- Preload critical font files -->
-  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   
   <!-- Load CSS asynchronously to avoid blocking render -->
   <link rel="preload" href="../css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="../css/style.css"></noscript>
   
   <!-- Fonts - Load asynchronously to avoid blocking -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/fonts.css">
   
   <!-- Critical inline CSS for above-the-fold content -->
   <style>
     /* Critical styles for initial render */
     *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
-    html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;scroll-behavior:smooth}
+    html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif}
     body{margin:0;line-height:1.6;color:#111827;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif}
     h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:600;line-height:1.2}
     a{color:inherit;text-decoration:inherit}
@@ -171,8 +155,8 @@
         "@type": "SoftwareApplication",
         "@id": "https://magerly.com/#app",
         "name": "Magerly - Трекер развития и роста ребенка",
-        "description": "Отслеживайте достижения малыша с ежедневными советами экспертов, графиками роста и персональными рекомендациями по развитию",
-        "operatingSystem": ["iOS 15.0 or later", "Android 8.0 and up"],
+        "description": "Отслеживайте достижения малыша с ежедневными советами, графиками роста и персональными рекомендациями по развитию",
+        "operatingSystem": ["iOS 15.1 or later", "Android 8.0 and up"],
         "applicationCategory": "HealthApplication",
         "downloadUrl": [
           "https://apps.apple.com/app/magerly/id6738126809",
@@ -186,13 +170,6 @@
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "ratingCount": "150",
-          "bestRating": "5",
-          "worstRating": "1"
         },
         "author": {
           "@type": "Organization",
@@ -210,7 +187,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Magerly бесплатно использовать?",
+            "name": "Magerly бесплатный?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Да, Magerly предлагает надежную бесплатную версию со всеми необходимыми функциями отслеживания. Также доступна премиум-подписка."
@@ -218,10 +195,10 @@
           },
           {
             "@type": "Question",
-            "name": "Насколько точны прогнозы роста?",
+            "name": "Как работают графики роста?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Прогнозы основаны на стандартах ВОЗ и проверенных исследованиях. Каждый малыш уникален, поэтому советы приложения дополняют, а не заменяют врачебные рекомендации."
+              "text": "Вы вводите рост и вес, а Magerly показывает их на графиках по стандартам роста ВОЗ от рождения до 24 месяцев. Приложение не предсказывает будущий рост. Каждый малыш развивается в своем темпе, поэтому графики дополняют, а не заменяют рекомендации врача."
             }
           },
           {
@@ -229,7 +206,7 @@
             "name": "Безопасны ли данные моего ребенка?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Да. Все данные хранятся только на вашем устройстве — мы не отправляем их на внешние серверы. Реклама показывается через AdMob, но данные малыша не передаются третьим лицам без вашего согласия."
+              "text": "Введенные данные хранятся на вашем устройстве. Начиная с версии 1.3.0 облачная копия необязательна и выключена, пока вы сами ее не включите. Версии 1.2.0 и более ранние загружали копию профиля автоматически. Рекламные и платежные сервисы получают технические данные, но не профиль ребенка. Как удалить облачную копию, описано в Политике конфиденциальности."
             }
           },
           {
@@ -253,15 +230,15 @@
             "name": "Заменяет ли Magerly визиты к педиатру?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Нет. Это вспомогательный инструмент, а не медицинское приложение. Он предлагает ежедневные подсказки и напоминания, но не заменяет консультации специалистов."
+              "text": "Нет. Magerly не медицинское приложение. Советы и напоминания основаны на обычном ходе развития и не заменяют консультаций. Если что-то беспокоит, обратитесь к врачу."
             }
           },
           {
             "@type": "Question",
-            "name": "Подойдет ли Magerly для молодых родителей?",
+            "name": "Подойдет ли Magerly, если это первый ребенок?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Да! Magerly создан для тех, кто впервые проходит этот путь. Пошаговые, понятные подсказки и небольшие задачи без лишней перегрузки."
+              "text": "Да. Magerly создан для тех, кто проходит этот путь впервые: понятные советы на каждый день и небольшие задания."
             }
           },
           {
@@ -269,13 +246,19 @@
             "name": "Какие советы дает приложение?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Вы получаете научно обоснованные рекомендации, адаптированные под точный возраст малыша: от идей игр и укрепления связи до моторики и сна. Коротко, по делу и полезно."
+              "text": "Короткие советы для возраста малыша: близость, игры, моторика и сон."
             }
           }
         ]
       }
     ]
   }
+  </script>
+  <script>
+    (function (ua, html) {
+      if (/iPad|iPhone|iPod/.test(ua)) html.dataset.os = 'ios';
+      else if (/android/i.test(ua)) html.dataset.os = 'android';
+    })(navigator.userAgent, document.documentElement);
   </script>
 </head>
 <body class="bg-gray-50">
@@ -286,62 +269,62 @@
   
   <!-- Navigation -->
   <header>
-    <nav class="bg-white shadow-sm fixed w-full top-0 z-50 header-sticky" role="navigation" aria-label="Main navigation">
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50 header-sticky" role="navigation" aria-label="Основная навигация">
     <div class="container-max">
-      <div class="flex justify-between items-center py-4 px-4 md:px-0">
-        <a href="/ru/index.html" class="flex items-center space-x-2" aria-label="Magerly Homepage">
-          <img src="../assets/images/icon.png" alt="Baby milestone icon" class="w-8 h-8">
+      <div class="flex justify-between items-center py-4 gutter">
+        <a href="/ru/index.html" class="flex items-center space-x-2" aria-label="Главная страница Magerly">
+          <img src="../assets/images/icon.png" alt="" class="w-8 h-8" width="32" height="32">
           <span class="text-xl font-bold text-primary-600">Magerly</span>
         </a>
         
-        <div class="hidden md:flex space-x-8">
-          <a href="#features" class="text-gray-600">Функции</a>
-          <a href="#how-it-works" class="text-gray-600">Как это работает</a>
-          <a href="#app-screenshots" class="text-gray-600">Интерфейс</a>
-          <a href="#testimonials" class="text-gray-600">Отзывы</a>
-          <a href="#pricing" class="text-gray-600">Цены</a>
-          <a href="#faq" class="text-gray-600">Вопросы</a>
+        <div class="hidden lg:flex space-x-5 xl:space-x-8">
+          <a href="#features" class="text-gray-600 hover:text-primary-600 transition-colors">Функции</a>
+          <a href="#how-it-works" class="text-gray-600 hover:text-primary-600 transition-colors">Как это работает</a>
+          <a href="#app-screenshots" class="text-gray-600 hover:text-primary-600 transition-colors">Скриншоты</a>
+          <a href="#pricing" class="text-gray-600 hover:text-primary-600 transition-colors">Цены</a>
+          <a href="#faq" class="text-gray-600 hover:text-primary-600 transition-colors">Вопросы</a>
           <a href="/ru/blog/" class="text-gray-600 hover:text-primary-600 transition-colors">Блог</a>
         </div>
         
-        <div class="hidden md:flex items-center space-x-4">
+        <div class="hidden lg:flex items-center space-x-4">
           <!-- Language Selector -->
           <div class="relative" id="language-selector">
             <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors" 
                     aria-label="Выбрать язык"
-                    id="language-toggle">
-              <img src="../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+                    id="language-toggle"
+                    aria-expanded="false" aria-controls="language-dropdown">
+              <img src="../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
               <span class="hidden sm:inline text-sm font-medium">Русский</span>
             </button>
             
             <!-- Language Dropdown -->
             <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg hidden z-50" id="language-dropdown">
               <a href="/" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 first:rounded-t-lg transition-colors">
-                <img src="../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+                <img src="../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
                 <span>English</span>
               </a>
               <a href="/ru/index.html" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 last:rounded-b-lg transition-colors">
-                <img src="../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+                <img src="../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
                 <span>Русский</span>
               </a>
             </div>
         </div>
         
-        <button data-download-button data-location="header" class="btn-primary">
+        <a href="#download" data-download-button data-location="header" class="inline-block text-center btn-primary">
             Скачать
-          </button>
+          </a>
         </div>
         
         <!-- Mobile Download Button -->
-        <button data-download-button data-location="mobile-header" class="md:hidden btn-primary px-6 py-2.5">
+        <a href="#download" data-download-button data-location="mobile-header" class="inline-block text-center lg:hidden btn-primary px-6 py-2.5">
           Скачать
-        </button>
+        </a>
         
         <!-- Mobile menu button -->
-        <button class="md:hidden p-2" id="mobile-menu-button" 
+        <button class="lg:hidden p-2" id="mobile-menu-button" 
                 aria-expanded="false" 
                 aria-controls="mobile-menu-overlay"
-                aria-label="Open navigation menu">
+                aria-label="Открыть меню навигации">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -352,26 +335,25 @@
   </header>
 
   <!-- Mobile menu -->
-  <div class="md:hidden fixed inset-0 z-40 bg-black bg-opacity-50 hidden" 
+  <div class="lg:hidden fixed inset-0 z-[60] bg-black bg-opacity-50 hidden" 
        id="mobile-menu-overlay" 
        aria-hidden="true"
        aria-modal="true"
        role="dialog"
        aria-labelledby="mobile-menu-title">
-    <div class="bg-white w-64 h-full p-6" role="document">
+    <div class="bg-white w-64 h-full p-6 overflow-y-auto" role="document">
       <div class="flex justify-between items-center mb-8">
         <span id="mobile-menu-title" class="text-xl font-bold text-primary-600">Magerly</span>
-        <button id="mobile-menu-close" class="p-2" aria-label="Close navigation menu">
+        <button id="mobile-menu-close" class="p-2" aria-label="Закрыть меню">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
-      <nav class="space-y-4 border-b border-gray-200 pb-4 mb-4" role="navigation" aria-label="Mobile navigation">
+      <nav class="space-y-4 border-b border-gray-200 pb-4 mb-4" role="navigation" aria-label="Мобильная навигация">
         <a href="#features" class="block py-2 text-gray-600 hover:text-primary-600">Функции</a>
         <a href="#how-it-works" class="block py-2 text-gray-600 hover:text-primary-600">Как это работает</a>
-        <a href="#app-screenshots" class="block py-2 text-gray-600 hover:text-primary-600">Интерфейс</a>
-        <a href="#testimonials" class="block py-2 text-gray-600 hover:text-primary-600">Отзывы</a>
+        <a href="#app-screenshots" class="block py-2 text-gray-600 hover:text-primary-600">Скриншоты</a>
         <a href="#pricing" class="block py-2 text-gray-600 hover:text-primary-600">Цены</a>
         <a href="#faq" class="block py-2 text-gray-600 hover:text-primary-600">Вопросы</a>
         <a href="/ru/blog/" class="block py-2 text-gray-600 hover:text-primary-600">Блог</a>
@@ -379,14 +361,14 @@
       
       <!-- Mobile Menu - Languages -->
       <div class="mb-4 pb-4 border-b border-gray-200">
-        <h4 class="text-xs font-semibold text-gray-500 uppercase mb-2">Язык</h4>
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Язык</p>
         <div class="space-y-2">
           <a href="/" class="flex items-center space-x-2 py-2 text-gray-600 hover:text-primary-600">
-            <img src="../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+            <img src="../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
             <span>English</span>
           </a>
           <a href="/ru/index.html" class="flex items-center space-x-2 py-2 text-primary-600 font-semibold">
-            <img src="../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+            <img src="../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
             <span>Русский</span>
           </a>
         </div>
@@ -394,7 +376,7 @@
       
       <!-- Mobile Menu - Legal -->
       <div class="space-y-2">
-        <h4 class="text-xs font-semibold text-gray-500 uppercase mb-2">Информация</h4>
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Информация</p>
         <a href="./privacy.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Политика конфиденциальности</a>
         <a href="./terms.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Условия использования</a>
       </div>
@@ -407,27 +389,27 @@
     <section class="hero-gradient text-white pt-24 pb-16 relative overflow-hidden" aria-labelledby="hero-heading">
     <!-- Background Image -->
     <div class="absolute top-0 left-1/2 -translate-x-1/2 md:top-auto md:left-auto md:bottom-0 md:right-0 md:translate-x-0 opacity-10 pointer-events-none w-full md:w-auto" style="height: 50%;">
-      <img src="../assets/images/bg-1.png" alt="" class="w-full h-full object-cover object-top md:object-right-bottom" fetchpriority="high" decoding="async">
+      <img src="../assets/images/bg-1.webp" alt="" class="w-full h-full object-cover object-top md:object-right-bottom" fetchpriority="high" decoding="async">
     </div>
-    <div class="container-max section-padding relative z-10">
+    <div class="container-max gutter py-16 relative z-10">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <div class="text-center lg:text-left">
-          <h1 id="hero-heading" class="text-4xl lg:text-6xl font-bold mb-6">
+          <h1 id="hero-heading" class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             Отслеживайте развитие вашего малыша с
             <span class="block text-yellow-300">Magerly</span>
           </h1>
-          <p class="text-xl lg:text-2xl mb-8 text-primary-100 leading-relaxed font-light">
-            Умное приложение для родителей: отслеживайте достижения, здоровье и развитие без лишней суеты.
+          <p class="text-xl lg:text-2xl mb-8 text-white leading-relaxed font-light">
+            Узнавайте, чего ждать на каждой неделе, записывайте рост и достижения и храните важное о первых годах малыша в одном месте.
           </p>
           
-          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
-            <div class="app-store-buttons flex flex-col sm:flex-row gap-3">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center lg:justify-start mb-8">
+            <div id="download" class="app-store-buttons scroll-mt-32 flex flex-col sm:flex-row gap-3">
               <!-- iOS App Store Button -->
-              <button id="ios-download-btn" 
+              <a href="https://apps.apple.com/app/magerly/id6738126809" target="_blank" rel="noopener noreferrer" id="ios-download-btn" 
                       data-download-button 
                       data-location="hero-ios"
                       data-platform="ios"
-                      class="download-btn ios-btn bg-black text-white rounded-xl shadow-lg hidden"
+                      class="inline-block text-center download-btn ios-btn bg-black text-white rounded-xl shadow-lg"
                       style="padding: 8px 16px; min-width: 180px;">
                 <div class="flex items-center justify-center space-x-3">
                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
@@ -438,14 +420,14 @@
                     <div class="text-lg font-semibold leading-tight">App Store</div>
                   </div>
                 </div>
-              </button>
+              </a>
               
               <!-- Google Play Button -->
-              <button id="android-download-btn" 
+              <a href="https://play.google.com/store/apps/details?id=com.xxdsv.GrowingTogether" target="_blank" rel="noopener noreferrer" id="android-download-btn" 
                       data-download-button 
                       data-location="hero-android"
                       data-platform="android"
-                      class="download-btn android-btn bg-black text-white rounded-xl shadow-lg hidden"
+                      class="inline-block text-center download-btn android-btn bg-black text-white rounded-xl shadow-lg"
                       style="padding: 8px 16px; min-width: 180px;">
                 <div class="flex items-center justify-center space-x-3">
                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
@@ -456,113 +438,45 @@
                     <div class="text-lg font-semibold leading-tight">Google Play</div>
                   </div>
                 </div>
-              </button>
-              
-              <!-- Fallback/Generic Button -->
-              <button id="generic-download-btn" 
-                      data-download-button 
-                      data-location="hero-generic"
-                      class="download-btn generic-btn bg-white text-primary-600 px-8 py-3 rounded-xl font-semibold shadow-lg"
-                      style="min-width: 180px;">
-                <span class="flex items-center justify-center space-x-2">
-                  <span>📱</span>
-                  <span>Скачать бесплатно</span>
-                </span>
-              </button>
+              </a>
             </div>
             
-            
+            <a href="#age-calculator" class="bg-white hover:bg-primary-50 transition-colors text-primary-600 font-semibold py-3 px-6 rounded-lg border-2 border-white shadow-lg">
+              <span class="flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg>
+                <span>Калькулятор возраста</span>
+              </span>
+            </a>
           </div>
           
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-white">
-            <div class="flex items-center space-x-2 bg-white/20 px-4 py-2 rounded-full">
-              <span class="text-lg">👨‍👩‍👧‍👦</span>
-              <span class="text-sm font-semibold">300+ родителей по всему миру</span>
-            </div>
-            <div class="flex items-center space-x-2 bg-white/20 px-4 py-2 rounded-full">
-              <span class="text-lg">🌐</span>
-              <span class="text-sm font-semibold">Поддержка 7 языков</span>
+            <div class="flex items-center space-x-2 bg-primary-700 px-4 py-2 rounded-full">
+              <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>
+              <span class="text-sm font-semibold">На 11 языках</span>
             </div>
           </div>
         </div>
         
-        <div class="flex justify-center relative">
-          <!-- App Mockup Container -->
-          <div class="relative z-10">
-            <!-- App Preview Mockup - iPhone Frame -->
-            <div class="relative bg-gray-900 p-3 rounded-3xl shadow-2xl" style="width: 290px;">
-              <div class="w-full bg-blue-50 rounded-2xl p-4 flex flex-col items-center justify-center text-center" style="height: 520px;">
-                <div class="space-y-3 overflow-y-auto w-full">
-                  <div class="text-center">
-                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-2">
-                      M
-                    </div>
-                    <h3 class="text-base font-bold text-gray-800 mb-1">Приложение Magerly</h3>
-                    <p class="text-xs text-gray-600">Отслеживать • Учиться • Праздновать</p>
-                  </div>
-                  
-                  <div class="space-y-2 text-gray-700 px-2">
-                    <div class="flex items-center space-x-2 p-2 bg-white rounded-lg shadow-sm cursor-pointer">
-                      <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center text-white text-sm flex-shrink-0">📊</div>
-                      <div class="flex-1 text-left min-w-0">
-                        <div class="font-semibold text-xs">Рост и графики</div>
-                        <div class="text-xs text-gray-600 leading-tight">Рост, вес и перцентили</div>
-                      </div>
-                    </div>
-                    
-                    <div class="flex items-center space-x-2 p-2 bg-white rounded-lg shadow-sm cursor-pointer">
-                      <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm flex-shrink-0">🎯</div>
-                      <div class="flex-1 text-left min-w-0">
-                        <div class="font-semibold text-xs">Достижения</div>
-                        <div class="text-xs text-gray-600 leading-tight">Оповещения о предстоящих событиях</div>
-                      </div>
-                    </div>
-                    
-                    <div class="flex items-center space-x-2 p-2 bg-white rounded-lg shadow-sm cursor-pointer">
-                      <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center text-white text-sm flex-shrink-0">📅</div>
-                      <div class="flex-1 text-left min-w-0">
-                        <div class="font-semibold text-xs">Ежедневные советы</div>
-                        <div class="text-xs text-gray-600 leading-tight">Короткие подсказки на каждый день</div>
-                      </div>
-                    </div>
-
-                    <div class="flex items-center space-x-2 p-2 bg-white rounded-lg shadow-sm cursor-pointer">
-                      <div class="w-8 h-8 bg-yellow-500 rounded-lg flex items-center justify-center text-white text-sm flex-shrink-0">🎮</div>
-                      <div class="flex-1 text-left min-w-0">
-                        <div class="font-semibold text-xs">Центр игр</div>
-                        <div class="text-xs text-gray-600 leading-tight">Полезные и веселые занятия</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div class="text-center pt-2 border-t border-gray-200">
-                    <div class="text-xs text-gray-600 mt-2">Присоединяйтесь к 300+ родителям</div>
-                    <a href="#app-screenshots" class="inline-flex items-center space-x-1 text-primary-600 hover:text-primary-700 font-semibold text-xs transition-colors mt-2">
-                      <span>Посмотреть, как выглядит</span>
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="flex flex-col items-center relative">
+          <!-- Real app screen. For a new release, replace the image under the same name. -->
+          <div class="bg-gray-900 p-2.5 rounded-[2.25rem] shadow-2xl" style="width: 280px;">
+            <img src="../assets/images/app-hero-ru.webp" alt="Экран приложения Magerly с гидом по неделям" class="w-full rounded-[1.75rem]" width="540" height="1168">
           </div>
+          <a href="#app-screenshots" class="inline-flex items-center min-h-[44px] mt-3 px-3 text-white font-semibold underline underline-offset-4">Посмотреть, как выглядит</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Age Calculator Section (removed) -->
-  <!--
-    <section id="age-calculator" class="section-padding bg-white" aria-labelledby="calculator-heading">
+  <!-- Age Calculator Section -->
+    <section id="age-calculator" class="scroll-mt-12 section-padding bg-sky-app" aria-labelledby="calculator-heading">
     <div class="container-max">
       <div class="text-center mb-12">
         <h2 id="calculator-heading" class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
           Сколько вашему малышу?
         </h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Узнайте точный возраст и посмотрите, какие достижения впереди.
+          Введите дату рождения, чтобы узнать точный возраст и какие навыки обычны сейчас и что дальше.
         </p>
       </div>
       
@@ -570,16 +484,11 @@
         <div class="card relative">
           
           <div class="relative z-10">
-            <div class="text-center mb-6">
-              <div class="text-4xl mb-4">🍼</div>
-              <h3 class="text-2xl font-bold text-gray-900 mb-2">Калькулятор возраста</h3>
-              <p class="text-gray-600">Узнайте возраст малыша и получите персональные достижения</p>
-            </div>
-            
+            <noscript><p class="mb-4 text-center text-gray-700">Для калькулятора нужен JavaScript. Включите его в браузере, чтобы рассчитать возраст.</p></noscript>
             <form id="baby-age-form" class="space-y-6">
               <div>
                 <label for="baby-birth-date" class="block text-sm font-medium text-gray-700 mb-2">
-                  Когда родился ваш малыш? <span class="text-red-500">*</span>
+                  Когда родился ваш малыш?
                 </label>
                 <div class="relative">
                   <input type="date" 
@@ -588,108 +497,89 @@
                          class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg text-lg"
                          aria-describedby="birth-date-help birth-date-error"
                          required>
-                  <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
-                    <span class="text-lg">📅</span>
+                  <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-primary-600 pointer-events-none">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15.5l2.2 2.2 4-4.2"/></svg>
                   </div>
                 </div>
                 <div id="birth-date-help" class="text-sm text-gray-500 mt-1">
-                  Выберите дату рождения - покажем персональные достижения
+                  Для детей до 5 лет. Дата остается на этом устройстве.
                 </div>
-                <div id="birth-date-error" class="text-red-500 text-sm mt-1 hidden" role="alert"></div>
+                <div id="birth-date-error" class="text-red-700 text-sm font-medium mt-1 hidden" role="alert"></div>
               </div>
               
               <div class="text-center">
                 <button type="submit" 
                         id="calculate-baby-age" 
-                        class="bg-primary-600 text-white px-8 py-3 rounded-lg font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                        class="btn-primary px-8 disabled:opacity-50 disabled:cursor-not-allowed">
                   <span class="flex items-center justify-center space-x-2">
-                    <span id="calculate-icon">🎯</span>
-                    <span id="calculate-text">Рассчитать возраст и достижения</span>
+                    <span id="calculate-text">Рассчитать возраст</span>
                   </span>
                 </button>
               </div>
             </form>
             
 
+            <p id="age-calculator-status" class="sr-only" role="status"></p>
             <div id="age-calculator-results" class="mt-8 hidden">
 
               <div class="bg-blue-50 rounded-xl p-6 mb-6 text-center">
-                <div class="text-3xl font-bold text-primary-600 mb-2" id="baby-age-display"></div>
+                <div class="text-3xl font-bold tabular-nums text-primary-600 mb-2" id="baby-age-display"></div>
                 <div class="text-gray-600 mb-2" id="exact-age-display"></div>
-                <div class="text-sm text-gray-500" id="next-milestone-preview"></div>
+                <div class="text-sm text-gray-600" id="next-milestone-preview"></div>
               </div>
               
 
               <div id="milestone-content" class="space-y-4 mb-6">
               </div>
               
-              <div class="bg-purple-600 text-white p-6 rounded-xl text-center">
+              <div class="bg-primary-700 text-white p-6 rounded-xl text-center">
                 <div>
-                  <h4 class="text-xl font-bold mb-2">
-                    🌟 Больше персональных подсказок
-                  </h4>
-                  <p class="text-purple-100 mb-4" id="personalized-message">
-                    Подробные достижения и графики роста именно под возраст вашего малыша.
+                  <h3 class="text-xl font-bold mb-2">
+                    Что будет дальше — в приложении
+                  </h3>
+                  <p class="text-primary-100 mb-4" id="personalized-message">
+                    Навыки и графики роста для возраста вашего малыша.
                   </p>
                   
-                  <div class="flex flex-col sm:flex-row gap-3 justify-center items-center mb-4">
-                    <button class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold shadow-lg"
-                            onclick="utils.trackEvent('calculator_to_download', { baby_age_months: window.calculatedAge?.totalMonths || 0 }); document.getElementById('ios-download-btn')?.click() || document.getElementById('android-download-btn')?.click() || document.getElementById('generic-download-btn')?.click()">
+                  <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                    <a href="#download" class="inline-block text-center bg-white text-primary-700 px-6 py-3 rounded-lg font-semibold shadow-lg"
+                            data-download-button data-location="calculator">
                       <span class="flex items-center space-x-2">
-                        <span>📱</span>
-                        <span>Скачать приложение Magerly</span>
+                        <span>Скачать Magerly</span>
                       </span>
-                    </button>
+                    </a>
                     
-                    <div class="text-xs text-purple-200 flex items-center space-x-2">
-                      <span>🆓</span>
+                    <div class="text-xs text-primary-100 flex items-center space-x-2">
                       <span>Бесплатная установка</span>
                     </div>
-                  </div>
-                  
-                  <div class="text-xs text-purple-200">
-                    Присоединяйтесь к 300+ семьям, отслеживающим развитие
                   </div>
                 </div>
               </div>
             </div>
             
-            <div id="return-visitor-welcome" class="mt-4 p-4 bg-green-50 border-l-4 border-green-400 rounded-lg hidden">
-            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  -->
 
 
     <!-- Features Section -->
     <section id="features" class="section-padding bg-gray-50" aria-labelledby="features-heading">
     <div class="container-max">
       <div class="text-center mb-16">
-        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-          Все, что нужно для спокойного отслеживания развития
+        <h2 id="features-heading" class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Что умеет Magerly
         </h2>
         <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-          Magerly помогает наблюдать прогресс, лучше понимать потребности малыша и радоваться каждому новому шагу.
+          Следите за развитием неделя за неделей, записывайте повседневное и находите совместные занятия.
         </p>
-        <div class="flex justify-center space-x-8 mt-6 text-sm text-gray-500">
-          <div class="flex items-center space-x-2">
-            <span class="text-blue-500">✓</span>
-            <span>Просто и удобно</span>
-          </div>
-          <div class="flex items-center space-x-2">
-            <span class="text-purple-500">✓</span>
-            <span>Персонально для вашего ребенка</span>
-          </div>
-        </div>
       </div>
       
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="feature-grid grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
         <!-- Feature 1 -->
         <div class="card text-center">
-          <div class="text-4xl mb-4">📊</div>
+          <span class="icon-tile mb-4 tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l3.5-4.5 3 2.5L20 6"/></svg></span>
           <h3 class="text-xl font-semibold mb-3">Отслеживание роста</h3>
           <p class="text-gray-600">
             Рост и вес на наглядных графиках с процентилями.
@@ -698,97 +588,93 @@
         
         <!-- Feature 2 -->
         <div class="card text-center">
-          <div class="text-4xl mb-4">🎯</div>
-          <h3 class="text-xl font-semibold mb-3">Оповещения о достижениях</h3>
+          <span class="icon-tile mb-4 tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15.5l2.2 2.2 4-4.2"/></svg></span>
+          <h3 class="text-xl font-semibold mb-3">Навыки по неделям</h3>
           <p class="text-gray-600">
-            Персональные подсказки о том, что впереди, и мягкие напоминания о ключевых этапах.
+            Смотрите, какие навыки ждать на каждой неделе, и отмечайте освоенные. Ежедневное напоминание приносит факт о возрасте малыша.
           </p>
         </div>
         
         <!-- Feature 3 -->
         <div class="card text-center">
-          <div class="text-4xl mb-4">📅</div>
+          <span class="icon-tile mb-4 tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></span>
           <h3 class="text-xl font-semibold mb-3">Ежедневные рекомендации по возрасту</h3>
           <p class="text-gray-600">
-            Короткие полезные советы и идеи занятий, соответствующие текущему возрасту малыша.
+            Каждый день — советы и занятия, которые подходят малышу по возрасту.
           </p>
         </div>
         
         <!-- Feature 4 -->
         <div class="card text-center">
-          <div class="text-4xl mb-4">📚</div>
+          <span class="icon-tile mb-4 tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13c-3.5 0-6.5.5-8.5 2zM12 6.5v13"/></svg></span>
           <h3 class="text-xl font-semibold mb-3">Библиотека материалов</h3>
           <p class="text-gray-600">
-            Доступ к полезным материалам и подсказкам, соответствующим возрасту и развитию малыша.
+            Читайте советы для возраста вашего малыша, когда появляется вопрос.
           </p>
         </div>
         
         <!-- Feature 5 -->
         <div class="card text-center">
-          <div class="text-4xl mb-4">🎮</div>
+          <span class="icon-tile mb-4 tone-play"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="12.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="8" y="3.5" width="8" height="8" rx="1.5"/></svg></span>
           <h3 class="text-xl font-semibold mb-3">Центр игр</h3>
           <p class="text-gray-600">
-            Идеи игр и активностей для развития мозга и тела - интересно и по делу.
+            Игры и занятия для ума и тела.
           </p>
         </div>
         
         <!-- Feature 6 -->
         <div class="card text-center">
-          <div class="text-4xl mb-4">🏆</div>
-          <h3 class="text-xl font-semibold mb-3">Отслеживание достижений</h3>
+          <span class="icon-tile mb-4 tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.8L17 21l-1.5-7.5"/></svg></span>
+          <h3 class="text-xl font-semibold mb-3">Достижения</h3>
           <p class="text-gray-600">
-            Празднуйте каждую веху: значки достижений и понятная динамика роста мотивируют.
+            Получайте значки за новые навыки и смотрите, сколько уже пройдено.
+          </p>
+        </div>
+        
+        <!-- Feature 7 -->
+        <div class="card text-center">
+          <span class="icon-tile mb-4 tone-care"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8.5h6M10 8.5V5.5a2 2 0 0 1 4 0v3M9.5 8.5C8.5 9 8 10 8 11v8a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-8c0-1-.5-2-1.5-2.5M8 13.5h3M8 17h3"/></svg></span>
+          <h3 class="text-xl font-semibold mb-3">Быстрые записи</h3>
+          <p class="text-gray-600">
+            Отмечайте кормления, подгузники и сон одним касанием и смотрите записи за последние 30 дней.
+          </p>
+        </div>
+        
+        <!-- Feature 8 -->
+        <div class="card text-center">
+          <span class="icon-tile mb-4 tone-rest"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/></svg></span>
+          <h3 class="text-xl font-semibold mb-3">Звуки для сна</h3>
+          <p class="text-gray-600">
+            Белый шум и другие спокойные звуки с таймером, который их выключит.
+          </p>
+        </div>
+        
+        <!-- Feature 9 -->
+        <div class="card text-center">
+          <span class="icon-tile mb-4 tone-play"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <h3 class="text-xl font-semibold mb-3">Карточки достижений</h3>
+          <p class="text-gray-600">
+            Создайте карточку с фото и возрастом малыша и поделитесь ею с близкими.
           </p>
         </div>
       </div>
       
       <!-- Language Flags -->
       <div class="mt-16 text-center">
-        <p class="text-xl text-gray-600 mb-6">Доступно на 7 языках</p>
-        <div class="flex justify-center items-center gap-4 flex-wrap">
-          <div class="relative group">
-            <img src="../assets/images/flags/english-flag.png" alt="English" class="w-8 h-8 md:w-12 md:h-12 rounded shadow-sm hover:scale-110 transition-transform cursor-pointer">
-            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-              English
-            </div>
-          </div>
-          <div class="relative group">
-            <img src="../assets/images/flags/russian-flag.png" alt="Русский" class="w-8 h-8 md:w-12 md:h-12 rounded shadow-sm hover:scale-110 transition-transform cursor-pointer">
-            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-              Русский
-            </div>
-          </div>
-          <div class="relative group">
-            <img src="../assets/images/flags/french-flag.png" alt="Français" class="w-8 h-8 md:w-12 md:h-12 rounded shadow-sm hover:scale-110 transition-transform cursor-pointer">
-            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-              Français
-            </div>
-          </div>
-          <div class="relative group">
-            <img src="../assets/images/flags/german-flag.png" alt="Deutsch" class="w-8 h-8 md:w-12 md:h-12 rounded shadow-sm hover:scale-110 transition-transform cursor-pointer">
-            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-              Deutsch
-            </div>
-          </div>
-          <div class="relative group">
-            <img src="../assets/images/flags/spanish-flag.png" alt="Español" class="w-8 h-8 md:w-12 md:h-12 rounded shadow-sm hover:scale-110 transition-transform cursor-pointer">
-            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-              Español
-            </div>
-          </div>
-          <div class="relative group">
-            <img src="../assets/images/flags/turkish-flag.png" alt="Türkçe" class="w-8 h-8 md:w-12 md:h-12 rounded shadow-sm hover:scale-110 transition-transform cursor-pointer">
-            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-              Türkçe
-            </div>
-          </div>
-          <div class="relative group">
-            <img src="../assets/images/flags/polish-flag.png" alt="Polski" class="w-8 h-8 md:w-12 md:h-12 rounded shadow-sm hover:scale-110 transition-transform cursor-pointer">
-            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-              Polski
-            </div>
-          </div>
-        </div>
+        <p class="text-xl text-gray-600 mb-6">Приложение доступно на 11 языках</p>
+        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 max-w-2xl mx-auto text-lg font-medium text-gray-800">
+          <li lang="en">English</li>
+          <li lang="ru">Русский</li>
+          <li lang="fr">Français</li>
+          <li lang="de">Deutsch</li>
+          <li lang="es">Español</li>
+          <li lang="tr">Türkçe</li>
+          <li lang="pl">Polski</li>
+          <li lang="uk">Українська</li>
+          <li lang="pt">Português</li>
+          <li lang="ja">日本語</li>
+          <li lang="ko">한국어</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -798,10 +684,10 @@
     <div class="container-max">
       <div class="text-center mb-16">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-          Как начать за пару шагов
+          Как это работает
         </h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Начните отслеживать рост малыша всего за несколько минут.
+          Начать можно за несколько минут.
         </p>
       </div>
       
@@ -832,28 +718,28 @@
           </div>
           <h3 class="text-xl font-semibold mb-3">Получайте подсказки</h3>
           <p class="text-gray-600">
-            Персональные рекомендации, идеи и мотивация - на каждом этапе.
+            Советы и идеи, которые подходят малышу по возрасту.
           </p>
         </div>
       </div>
       
       <div class="text-center mt-12">
-        <button data-download-button data-location="how-it-works" class="btn-primary">
-          Начать сегодня
-        </button>
+        <a href="#download" data-download-button data-location="how-it-works" class="inline-block text-center btn-primary">
+          Скачать Magerly
+        </a>
       </div>
     </div>
   </section>
 
   <!-- App Screenshots Carousel Section -->
-  <section id="app-screenshots" class="section-padding bg-gradient-to-b from-gray-50 to-white">
+  <section id="app-screenshots" class="section-padding bg-sky-app">
     <div class="container-max">
       <div class="text-center mb-12">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-          Посмотрите интерфейс приложения
+          Загляните в приложение
         </h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Удобный и красивый интерфейс для спокойного отслеживания пути малыша
+          Листайте пальцем или стрелками.
         </p>
       </div>
 
@@ -862,34 +748,34 @@
         <div class="relative bg-white rounded-2xl shadow-2xl overflow-hidden" id="carousel-container">
           <!-- Carousel Track -->
           <div class="relative overflow-hidden bg-gradient-to-b from-blue-50 to-white" style="height: 600px;">
-            <div id="carousel-track" class="flex transition-transform duration-500 ease-out h-full" style="transform: translateX(0%);">
+            <div id="carousel-track" class="flex h-full overflow-x-auto snap-x snap-mandatory" tabindex="0" role="region" aria-label="Снимки экрана приложения">
               <!-- Slide 1 -->
-              <div class="carousel-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/1-ru.jpg" alt="Ежедневные советы экспертов - приложение Magerly с отслеживанием возраста и достижений" class="h-full object-contain" loading="lazy">
+              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
+                <img src="../assets/images/app-screenshot-1-ru.webp" alt="Главный экран на 7 неделе с интересным фактом" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
               </div>
               <!-- Slide 2 -->
-              <div class="carousel-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/2-ru.jpg" alt="Отслеживание вех развития - интерфейс приложения Magerly" class="h-full object-contain" loading="lazy">
+              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
+                <img src="../assets/images/app-screenshot-2-ru.webp" alt="Мама с малышом. Подписи: 300 советов, 1000+ навыков, 1000+ упражнений" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
               </div>
               <!-- Slide 3 -->
-              <div class="carousel-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/3-ru.jpg" alt="Хроника воспоминаний - сохраняйте важные моменты с Magerly" class="h-full object-contain" loading="lazy">
+              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
+                <img src="../assets/images/app-screenshot-3-ru.webp" alt="Календарь недель, раскрашенный по настроению малыша" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
               </div>
               <!-- Slide 4 -->
-              <div class="carousel-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/4-ru.jpg" alt="Персональные рекомендации - аналитика приложения Magerly" class="h-full object-contain" loading="lazy">
+              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
+                <img src="../assets/images/app-screenshot-4-ru.webp" alt="Животные фермы и звуки, которые они издают" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
               </div>
               <!-- Slide 5 -->
-              <div class="carousel-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/5-ru.jpg" alt="Отслеживание здоровья - мониторинг развития малыша" class="h-full object-contain" loading="lazy">
+              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
+                <img src="../assets/images/app-screenshot-5-ru.webp" alt="Профиль малыша: вес, рост и прогресс навыков" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
               </div>
             </div>
           </div>
 
           <!-- Previous Button -->
           <button id="carousel-prev" 
-                  class="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-3 shadow-lg transition-all hover:shadow-xl"
-                  aria-label="Previous screenshot">
+                  class="aria-disabled:opacity-40 aria-disabled:cursor-default absolute left-4 top-1/2 transform -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-3 shadow-lg transition-all hover:shadow-xl"
+                  aria-label="Предыдущий снимок экрана">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
             </svg>
@@ -897,8 +783,8 @@
 
           <!-- Next Button -->
           <button id="carousel-next" 
-                  class="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-3 shadow-lg transition-all hover:shadow-xl"
-                  aria-label="Next screenshot">
+                  class="aria-disabled:opacity-40 aria-disabled:cursor-default absolute right-4 top-1/2 transform -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full p-3 shadow-lg transition-all hover:shadow-xl"
+                  aria-label="Следующий снимок экрана">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
             </svg>
@@ -907,65 +793,9 @@
 
         <!-- CTA -->
         <div class="text-center mt-12">
-          <p class="text-gray-600 mb-4">Готовы попробовать Magerly?</p>
-          <button data-download-button data-location="carousel-cta" class="btn-primary">
-            Скачать приложение сейчас
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section id="testimonials" class="section-padding bg-primary-50">
-    <div class="container-max">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-          Родители о Magerly
-        </h2>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Что говорят родители о своем опыте с Magerly.
-        </p>
-      </div>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="card">
-          <p class="text-gray-600 mb-4">
-            «С Magerly мне спокойнее: подсказки по вехам помогают понимать, к чему готовиться дальше»
-          </p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 bg-gray-300 rounded-full mr-3"></div>
-            <div>
-              <div class="font-semibold">Sarah M.</div>
-              <div class="text-sm text-gray-600">Мама одного ребенка</div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="card">
-          <p class="text-gray-600 mb-4">
-            «Удобно делиться новостями с бабушками и дедушками, а графики очень помогают на приёмах у врача»
-          </p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 bg-gray-300 rounded-full mr-3"></div>
-            <div>
-              <div class="font-semibold">Michael R.</div>
-              <div class="text-sm text-gray-600">Папа двоих детей</div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="card">
-          <p class="text-gray-600 mb-4">
-            «Как молодой маме, Magerly придал уверенности: советы действительно полезные!»
-          </p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 bg-gray-300 rounded-full mr-3"></div>
-            <div>
-              <div class="font-semibold">Jessica L.</div>
-              <div class="text-sm text-gray-600">Молодая мама</div>
-            </div>
-          </div>
+          <a href="#download" data-download-button data-location="carousel-cta" class="inline-block text-center btn-primary">
+            Скачать Magerly
+          </a>
         </div>
       </div>
     </div>
@@ -976,10 +806,10 @@
     <div class="container-max">
       <div class="text-center mb-16">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-          Простая и понятная стоимость
+          Цены
         </h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Отслеживайте развитие бесплатно. При желании переходите на премиум - без рекламы и с поддержкой дальнейшей разработки.
+          Следить за развитием можно бесплатно. Премиум убирает рекламу и помогает развивать приложение.
         </p>
       </div>
 
@@ -987,92 +817,91 @@
         <!-- Free Plan -->
         <div class="card border-2 border-gray-200 relative">
           <div class="text-center mb-8">
-            <h3 class="text-2xl font-bold text-gray-900 mb-2">Бесплатный план</h3>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Бесплатно</h3>
             <div class="flex items-baseline justify-center">
-              <span class="text-5xl font-bold text-primary-600">$0</span>
-              <span class="text-gray-600 ml-2">/месяц</span>
+              <span class="text-5xl font-bold tabular-nums text-primary-600">$0</span>
             </div>
           </div>
 
           <ul class="space-y-4 mb-8">
             <li class="flex items-start">
-              <span class="text-2xl mr-3">📅</span>
+              <span class="icon-tile mr-4 tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></span>
               <div>
                 <strong class="text-gray-900">Ежедневные рекомендации по возрасту</strong>
-                <p class="text-sm text-gray-600 mt-1">Короткие персональные советы на каждый день - поддерживают развитие с рождения до двух лет.</p>
+                <p class="text-sm text-gray-600 mt-1">Короткие советы на каждый день, с рождения до двух лет.</p>
               </div>
             </li>
             <li class="flex items-start">
-              <span class="text-2xl mr-3">✨</span>
+              <span class="icon-tile mr-4 tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15.5l2.2 2.2 4-4.2"/></svg></span>
               <div>
                 <strong class="text-gray-900">Отслеживание вех развития</strong>
-                <p class="text-sm text-gray-600 mt-1">Помогаем понимать, чего ожидать дальше, и мягко направляем с еженедельными целями и задачами.</p>
+                <p class="text-sm text-gray-600 mt-1">Чего ждать на каждой неделе, с целями и заданиями.</p>
               </div>
             </li>
             <li class="flex items-start">
-              <span class="text-2xl mr-3">💡</span>
+              <span class="icon-tile mr-4 tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18.5h5M10.5 21.5h3M9.5 15.5c0-1-.4-1.6-1.1-2.3a5.5 5.5 0 1 1 7.2 0c-.7.7-1.1 1.3-1.1 2.3z"/></svg></span>
               <div>
-                <strong class="text-gray-900">Экспертные рекомендации</strong>
-                <p class="text-sm text-gray-600 mt-1">Материалы основаны на научных данных и проверены специалистами - надежная опора для родителей.</p>
+                <strong class="text-gray-900">Советы по возрасту</strong>
+                <p class="text-sm text-gray-600 mt-1">Об играх, сне и развитии на каждую неделю. Это общая информация, а не медицинская консультация.</p>
               </div>
             </li>
             <li class="flex items-start">
-              <span class="text-2xl mr-3">❤️</span>
+              <span class="icon-tile mr-4 tone-care"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9.2A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.5C20.5 15 12 20 12 20z"/></svg></span>
               <div>
-                <strong class="text-gray-900">Крепче связь «родитель - малыш»</strong>
-                <p class="text-sm text-gray-600 mt-1">Идеи занятий и небольшие ритуалы помогают укреплять эмоциональную связь и стимулировать развитие.</p>
+                <strong class="text-gray-900">Время вместе</strong>
+                <p class="text-sm text-gray-600 mt-1">Идеи занятий и небольших ритуалов, которые вас сближают.</p>
               </div>
             </li>
           </ul>
 
-          <button data-download-button data-location="pricing-free" class="w-full btn-primary">
-            Начать бесплатно
-          </button>
+          <a href="#download" data-download-button data-location="pricing-free" class="inline-block text-center w-full btn-primary">
+            Скачать бесплатно
+          </a>
         </div>
 
         <!-- Premium Plan -->
         <div class="card border-2 border-primary-600 relative ring-2 ring-primary-100 transform md:scale-105">
           <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-            <span class="bg-primary-600 text-white px-4 py-1 rounded-full text-sm font-semibold">Самый популярный</span>
+            <span class="bg-primary-600 text-white px-4 py-1 rounded-full text-sm font-semibold">Без рекламы</span>
           </div>
 
           <div class="text-center mb-8 pt-4">
             <h3 class="text-2xl font-bold text-gray-900 mb-2">Премиум</h3>
             <div class="flex items-baseline justify-center">
-              <span class="text-5xl font-bold text-primary-600">$1.99</span>
+              <span class="text-5xl font-bold tabular-nums text-primary-600">$1.99</span>
               <span class="text-gray-600 ml-2">/месяц</span>
             </div>
-            <p class="text-gray-600 text-sm mt-2">Или выгоднее по годовой подписке</p>
+            <p class="text-gray-600 text-sm mt-2">Годовая подписка выгоднее</p>
           </div>
 
           <ul class="space-y-4 mb-8">
             <li class="flex items-start">
-              <span class="text-2xl mr-3">🎁</span>
+              <span class="icon-tile mr-4 tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
               <div>
                 <strong class="text-gray-900">Все из бесплатного</strong>
-                <p class="text-sm text-gray-600 mt-1">Ежедневные рекомендации, достижения, экспертные советы и активности для укрепления связи.</p>
+                <p class="text-sm text-gray-600 mt-1">Ежедневные рекомендации, достижения, советы и активности для укрепления связи.</p>
               </div>
             </li>
             <li class="flex items-start">
-              <span class="text-2xl mr-3">🚫</span>
+              <span class="icon-tile mr-4 tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></span>
               <div>
                 <strong class="text-gray-900">Без рекламы</strong>
-                <p class="text-sm text-gray-600 mt-1">Никаких отвлечений. Чистый интерфейс, где все внимание - малышу.</p>
+                <p class="text-sm text-gray-600 mt-1">Ничто не отвлекает от малыша.</p>
               </div>
             </li>
           </ul>
 
           <!-- Why go Premium Info -->
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
-            <h4 class="text-sm font-semibold text-gray-900 mb-2">💡 Зачем премиум?</h4>
+            <h4 class="text-sm font-semibold text-gray-900 mb-2">Зачем премиум?</h4>
             <p class="text-sm text-gray-700 leading-relaxed">
-              Мы хотим, чтобы Magerly оставалась доступной для всех. Премиум помогает развивать продукт и поддерживать семьи по всему миру. Оформляйте без риска - отменить можно в любой момент.
+              Magerly остается бесплатным для всех. Премиум оплачивает новые функции и помогает поддерживать семьи по всему миру. Отменить можно в любой момент.
             </p>
           </div>
 
-          <button data-download-button data-location="pricing-premium" class="w-full bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-primary-700 transition-colors">
-            Перейти на премиум
-          </button>
+          <a href="#download" data-download-button data-location="pricing-premium" class="inline-block text-center w-full btn-primary">
+            Скачать и подключить в приложении
+          </a>
         </div>
       </div>
 
@@ -1086,91 +915,88 @@
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
           Часто задаваемые вопросы
         </h2>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Здесь собраны ответы на самые частые вопросы о Magerly и отслеживании развития малыша.
-        </p>
       </div>
       
       <div class="grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
-        <div class="card">
-          <button class="faq-question w-full text-left flex justify-between items-center py-2" data-target="faq-1">
-            <span class="font-semibold">Magerly бесплатно использовать?</span>
-            <span class="faq-icon">▼</span>
-          </button>
-          <div id="faq-1" class="faq-answer hidden pt-4 text-gray-600">
-            Да, Magerly предлагает надежную бесплатную версию со всеми необходимыми функциями отслеживания. Также доступна премиум‑подписка.
+        <details class="card">
+          <summary class="faq-question w-full text-left flex justify-between items-center py-2">
+            <span class="font-semibold">Magerly бесплатный?</span>
+            <svg class="faq-icon w-5 h-5 ml-4 flex-shrink-0 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="pt-4 text-gray-600">
+            Да. В бесплатной версии есть все необходимое для отслеживания, и она показывает рекламу. Премиум-подписка убирает рекламу.
           </div>
-        </div>
+        </details>
         
-        <div class="card">
-          <button class="faq-question w-full text-left flex justify-between items-center py-2" data-target="faq-2">
-            <span class="font-semibold">Насколько точны прогнозы роста?</span>
-            <span class="faq-icon">▼</span>
-          </button>
-          <div id="faq-2" class="faq-answer hidden pt-4 text-gray-600">
-            Прогнозы основаны на стандартах ВОЗ и проверенных исследованиях. Каждый малыш уникален, поэтому советы приложения дополняют, а не заменяют врачебные рекомендации.
+        <details class="card">
+          <summary class="faq-question w-full text-left flex justify-between items-center py-2">
+            <span class="font-semibold">Как работают графики роста?</span>
+            <svg class="faq-icon w-5 h-5 ml-4 flex-shrink-0 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="pt-4 text-gray-600">
+            Вы вводите рост и вес, а Magerly показывает их на графиках по стандартам роста ВОЗ от рождения до 24 месяцев. Приложение не предсказывает будущий рост. Каждый малыш развивается в своем темпе, поэтому графики дополняют, а не заменяют рекомендации врача.
           </div>
-        </div>
+        </details>
         
-        <div class="card">
-          <button class="faq-question w-full text-left flex justify-between items-center py-2" data-target="faq-4">
+        <details class="card">
+          <summary class="faq-question w-full text-left flex justify-between items-center py-2">
             <span class="font-semibold">Безопасны ли данные моего ребенка?</span>
-            <span class="faq-icon">▼</span>
-          </button>
-          <div id="faq-4" class="faq-answer hidden pt-4 text-gray-600">
-            Да. Все данные хранятся только на вашем устройстве - мы не отправляем их на внешние серверы. Реклама показывается через AdMob, но данные малыша не передаются третьим лицам без вашего согласия.
+            <svg class="faq-icon w-5 h-5 ml-4 flex-shrink-0 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="pt-4 text-gray-600">
+            Введенные данные хранятся на вашем устройстве. Начиная с версии 1.3.0 облачная копия необязательна и выключена, пока вы сами ее не включите. Версии 1.2.0 и более ранние загружали копию профиля автоматически. Рекламные и платежные сервисы получают технические данные, но не профиль ребенка. Как удалить облачную копию, описано в Политике конфиденциальности.
           </div>
-        </div>
+        </details>
         
-        <div class="card">
-          <button class="faq-question w-full text-left flex justify-between items-center py-2" data-target="faq-5">
+        <details class="card">
+          <summary class="faq-question w-full text-left flex justify-between items-center py-2">
             <span class="font-semibold">Можно ли начать, если малышу уже несколько месяцев?</span>
-            <span class="faq-icon">▼</span>
-          </button>
-          <div id="faq-5" class="faq-answer hidden pt-4 text-gray-600">
-            Конечно. Укажите дату рождения - и Magerly предложит рекомендации именно под текущий этап развития малыша.
+            <svg class="faq-icon w-5 h-5 ml-4 flex-shrink-0 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="pt-4 text-gray-600">
+            Да. Укажите дату рождения, и Magerly начнет с текущей недели и советов для этого этапа.
           </div>
-        </div>
+        </details>
         
-        <div class="card">
-          <button class="faq-question w-full text-left flex justify-between items-center py-2" data-target="faq-6">
+        <details class="card">
+          <summary class="faq-question w-full text-left flex justify-between items-center py-2">
             <span class="font-semibold">Чем Magerly отличается от других приложений?</span>
-            <span class="faq-icon">▼</span>
-          </button>
-          <div id="faq-6" class="faq-answer hidden pt-4 text-gray-600">
-            В отличие от универсальных приложений, Magerly дает спокойные и точные подсказки - только то, что нужно, в нужный момент, чтобы поддержать вас в первые годы.
+            <svg class="faq-icon w-5 h-5 ml-4 flex-shrink-0 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="pt-4 text-gray-600">
+            Magerly спокойный и не перегружает: он показывает советы для той недели, на которой сейчас малыш.
           </div>
-        </div>
+        </details>
         
-        <div class="card">
-          <button class="faq-question w-full text-left flex justify-between items-center py-2" data-target="faq-7">
+        <details class="card">
+          <summary class="faq-question w-full text-left flex justify-between items-center py-2">
             <span class="font-semibold">Заменяет ли Magerly визиты к педиатру?</span>
-            <span class="faq-icon">▼</span>
-          </button>
-          <div id="faq-7" class="faq-answer hidden pt-4 text-gray-600">
-            Нет. Это вспомогательный инструмент, а не медицинское приложение. Он предлагает ежедневные подсказки и напоминания, но не заменяет консультации специалистов.
+            <svg class="faq-icon w-5 h-5 ml-4 flex-shrink-0 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="pt-4 text-gray-600">
+            Нет. Magerly не медицинское приложение. Советы и напоминания основаны на обычном ходе развития и не заменяют консультаций. Если что-то беспокоит, обратитесь к врачу.
           </div>
-        </div>
+        </details>
         
-        <div class="card">
-          <button class="faq-question w-full text-left flex justify-between items-center py-2" data-target="faq-8">
-            <span class="font-semibold">Подойдет ли Magerly для молодых родителей?</span>
-            <span class="faq-icon">▼</span>
-          </button>
-          <div id="faq-8" class="faq-answer hidden pt-4 text-gray-600">
-            Да! Magerly создан для тех, кто впервые проходит этот путь. Пошаговые, понятные подсказки и небольшие задачи без лишней перегрузки.
+        <details class="card">
+          <summary class="faq-question w-full text-left flex justify-between items-center py-2">
+            <span class="font-semibold">Подойдет ли Magerly, если это первый ребенок?</span>
+            <svg class="faq-icon w-5 h-5 ml-4 flex-shrink-0 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="pt-4 text-gray-600">
+            Да. Magerly создан для тех, кто проходит этот путь впервые: понятные советы на каждый день и небольшие задания.
           </div>
-        </div>
+        </details>
         
-        <div class="card">
-          <button class="faq-question w-full text-left flex justify-between items-center py-2" data-target="faq-9">
+        <details class="card">
+          <summary class="faq-question w-full text-left flex justify-between items-center py-2">
             <span class="font-semibold">Какие советы дает приложение?</span>
-            <span class="faq-icon">▼</span>
-          </button>
-          <div id="faq-9" class="faq-answer hidden pt-4 text-gray-600">
-            Вы получаете научно обоснованные рекомендации, адаптированные под точный возраст малыша: от идей игр и укрепления связи до моторики и сна. Коротко, по делу и полезно.
+            <svg class="faq-icon w-5 h-5 ml-4 flex-shrink-0 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="pt-4 text-gray-600">
+            Короткие советы для возраста малыша: близость, игры, моторика и сон.
           </div>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1180,39 +1006,39 @@
     <div class="container-max">
       <div class="text-center mb-12">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Из нашего блога</h2>
-        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Экспертные советы, руководства по вехам развития и научно обоснованные рекомендации</p>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Советы и руководства по вехам развития</p>
       </div>
       <div class="grid md:grid-cols-3 gap-8">
         <a href="/ru/blog/baby-walking-milestones.html" class="card hover:shadow-xl transition-shadow group">
-          <div class="aspect-video bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg mb-4 flex items-center justify-center">
-            <img src="/assets/images/blog/baby-walking-milestones-ru.jpg" class="w-full rounded-xl object-fit">
+          <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-4 flex items-center justify-center">
+            <img src="/assets/images/blog/baby-walking-milestones-ru-640.webp" alt="" class="w-full rounded-xl object-cover" width="640" height="360" loading="lazy">
           </div>
-          <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-3">Вехи развития</span>
+          <span class="topic-chip tone-grow mb-3">Вехи развития</span>
           <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Когда ребенок начинает ходить?</h3>
           <p class="text-gray-600 text-sm mb-4">Узнайте типичные сроки начала ходьбы и как безопасно поощрять первые шаги.</p>
-          <span class="text-xs text-gray-400">8 мин чтения</span>
+          <span class="text-xs text-gray-500">8 мин чтения</span>
         </a>
         <a href="/ru/blog/first-year-milestones-month-by-month.html" class="card hover:shadow-xl transition-shadow group">
           <div class="aspect-video bg-gradient-to-br from-yellow-100 to-orange-100 rounded-lg mb-4 flex items-center justify-center">
-            <img src="/assets/images/blog/first-year-milestones-month-by-month-ru.jpg" class="w-full rounded-xl object-fill">
+            <img src="/assets/images/blog/first-year-milestones-month-by-month-ru-640.webp" alt="" class="w-full rounded-xl object-fill" width="640" height="360" loading="lazy">
           </div>
-          <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-3">Развитие</span>
+          <span class="topic-chip tone-grow mb-3">Развитие</span>
           <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Развитие ребенка по месяцам</h3>
           <p class="text-gray-600 text-sm mb-4">Полное руководство о том, чему научится ваш малыш от рождения до первого дня рождения.</p>
-          <span class="text-xs text-gray-400">12 мин чтения</span>
+          <span class="text-xs text-gray-500">12 мин чтения</span>
         </a>
         <a href="/ru/blog/baby-sleep-schedule-by-age.html" class="card hover:shadow-xl transition-shadow group">
-          <div class="aspect-video bg-gradient-to-br from-indigo-100 to-blue-100 rounded-lg mb-4 flex items-center justify-center">
-            <img src="/assets/images/blog/baby-sleep-schedule-by-age-ru.jpg" class="w-full rounded-xl object-fill">
+          <div class="aspect-video bg-gradient-to-br from-primary-100 to-blue-100 rounded-lg mb-4 flex items-center justify-center">
+            <img src="/assets/images/blog/baby-sleep-schedule-by-age-ru-640.webp" alt="" class="w-full rounded-xl object-fill" width="640" height="360" loading="lazy">
           </div>
-          <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-3">Сон</span>
+          <span class="topic-chip tone-rest mb-3">Сон</span>
           <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Режим сна ребенка по возрасту</h3>
           <p class="text-gray-600 text-sm mb-4">Рекомендации по сну для каждого возраста и мягкие стратегии для спокойных ночей.</p>
-          <span class="text-xs text-gray-400">9 мин чтения</span>
+          <span class="text-xs text-gray-500">9 мин чтения</span>
         </a>
       </div>
       <div class="text-center mt-10">
-        <a href="/ru/blog/" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition-colors">
+        <a href="/ru/blog/" class="inline-flex items-center min-h-[44px] text-primary-600 font-semibold hover:text-primary-700 transition-colors">
           Все статьи
           <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
         </a>
@@ -1227,13 +1053,13 @@
         Готовы начать?
       </h2>
       <p class="text-xl text-white mb-8 max-w-2xl mx-auto">
-        Присоединяйтесь к сообществу из 300+ родителей, которые уже доверяют Magerly.
+        Magerly помогает следить за ростом малыша и отмечать каждую веху.
       </p>
       
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <button data-download-button data-location="final-cta" class="btn-primary bg-white text-primary-600">
+        <a href="#download" data-download-button data-location="final-cta" class="inline-block text-center btn-primary bg-white text-primary-600">
           Скачать бесплатно
-        </button>
+        </a>
         <a href="./privacy.html" class="inline-flex items-center justify-center px-8 py-3 rounded-lg font-semibold border-2 border-white text-white hover:bg-white hover:text-primary-600 transition-colors">
           Политика конфиденциальности
         </a>
@@ -1248,7 +1074,7 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
         <div>
           <div class="flex items-center space-x-2 mb-4">
-            <img src="../assets/images/icon.png" alt="Magerly Logo" class="w-8 h-8 rounded-full">
+            <img src="../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
             <span class="text-xl font-bold">Magerly</span>
           </div>
           <p class="text-gray-400 mb-4">
@@ -1256,28 +1082,28 @@
           </p>
           <div class="flex space-x-4">
             <a href="https://www.facebook.com/groups/981598013945421" 
-               class="text-gray-400 hover:text-white transition-colors" 
-               aria-label="Join Magerly Facebook Community Group"
+               class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" 
+               aria-label="Группа Magerly в Facebook"
                target="_blank" 
                rel="noopener noreferrer">
-              <span role="img" aria-hidden="true">📘</span>
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3a16 16 0 0 0-2.2-.2c-2.3 0-3.9 1.4-3.9 3.9v2.5H8v3h2.5V21z"/></svg>
             </a>
             <a href="https://www.instagram.com/magerlygrowingtogether" 
-               class="text-gray-400 hover:text-white transition-colors" 
-               aria-label="Follow @magerlygrowingtogether on Instagram"
+               class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" 
+               aria-label="Magerly в Instagram"
                target="_blank" 
                rel="noopener noreferrer">
-              <span role="img" aria-hidden="true">📷</span>
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path stroke-linecap="round" d="M16.6 7.4h.01"/></svg>
             </a>
           </div>
         </div>
         
         <div>
-          <h4 class="font-semibold mb-4">Продукт</h4>
+          <h3 class="font-semibold mb-4">Продукт</h3>
           <ul class="space-y-2 text-sm text-gray-400">
             <li><a href="#features" class="hover:text-white transition-colors">Функции</a></li>
             <li><a href="#how-it-works" class="hover:text-white transition-colors">Как это работает</a></li>
-            <li><a href="#app-screenshots" class="hover:text-white transition-colors">Интерфейс</a></li>
+            <li><a href="#app-screenshots" class="hover:text-white transition-colors">Скриншоты</a></li>
             <li><a href="/ru/blog/" class="hover:text-white transition-colors">Блог</a></li>
             <li><a href="#pricing" class="hover:text-white transition-colors">Цены</a></li>
             <li><a href="#faq" class="hover:text-white transition-colors">Вопросы</a></li>
@@ -1285,7 +1111,7 @@
         </div>
         
         <div>
-          <h4 class="font-semibold mb-4">Правовая информация</h4>
+          <h3 class="font-semibold mb-4">Правовая информация</h3>
           <ul class="space-y-2 text-sm text-gray-400">
             <li><a href="./privacy.html" class="hover:text-white transition-colors">Политика конфиденциальности</a></li>
             <li><a href="./terms.html" class="hover:text-white transition-colors">Условия использования</a></li>
@@ -1293,7 +1119,7 @@
         </div>
         
         <div>
-          <h3 class="font-semibold mb-4">Languages</h3>
+          <h3 class="font-semibold mb-4">Языки</h3>
           <ul class="space-y-2 text-gray-400">
             <li><a href="/" class="hover:text-white transition-colors">English</a></li>
             <li><a href="/ru/index.html" class="hover:text-white transition-colors">Русский</a></li>
@@ -1309,76 +1135,6 @@
 
   <!-- Scripts -->
   <script type="module" src="../js/main.js"></script>
-  
-  <!-- FAQ Toggle Script -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const faqQuestions = document.querySelectorAll('.faq-question');
-      
-      faqQuestions.forEach(question => {
-        question.addEventListener('click', function() {
-          const targetId = this.dataset.target;
-          const answer = document.getElementById(targetId);
-          const icon = this.querySelector('.faq-icon');
-          
-          if (answer.classList.contains('hidden')) {
-            answer.classList.remove('hidden');
-            icon.textContent = '▲';
-          } else {
-            answer.classList.add('hidden');
-            icon.textContent = '▼';
-          }
-        });
-      });
-      
-      // Mobile menu functionality
-      const mobileMenuButton = document.getElementById('mobile-menu-button');
-      const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-      const mobileMenuClose = document.getElementById('mobile-menu-close');
-      
-      mobileMenuButton?.addEventListener('click', () => {
-        mobileMenuOverlay.classList.remove('hidden');
-      });
-      
-      mobileMenuClose?.addEventListener('click', () => {
-        mobileMenuOverlay.classList.add('hidden');
-      });
-      
-      mobileMenuOverlay?.addEventListener('click', (e) => {
-        if (e.target === mobileMenuOverlay) {
-          mobileMenuOverlay.classList.add('hidden');
-        }
-      });
-
-      // Language selector functionality
-      const languageSelector = document.getElementById('language-selector');
-      const languageToggle = document.getElementById('language-toggle');
-      const languageDropdown = document.getElementById('language-dropdown');
-
-      languageToggle?.addEventListener('click', function() {
-        languageDropdown.classList.toggle('hidden');
-      });
-
-      // Close dropdown when clicking outside
-      document.addEventListener('click', function(event) {
-        if (!languageSelector.contains(event.target) && !languageToggle.contains(event.target)) {
-          languageDropdown.classList.add('hidden');
-        }
-      });
-
-      // Save language preference when user clicks language links
-      document.querySelectorAll('a[href="/"], a[href="/ru/index.html"]').forEach(link => {
-        link.addEventListener('click', function(e) {
-          const href = this.getAttribute('href');
-          if (href === '/') {
-            localStorage.setItem('magerly_language', 'en');
-          } else if (href.includes('/ru/')) {
-            localStorage.setItem('magerly_language', 'ru');
-          }
-        });
-      });
-    });
-  </script>
 </body>
 </html>
 

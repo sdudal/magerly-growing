@@ -20,7 +20,7 @@
   <meta property="og:url" content="https://magerly.com/ru/terms.html">
   <meta property="og:title" content="Условия использования — Magerly">
   <meta property="og:description" content="Правила пользования приложением Magerly для родителей малышей.">
-  <meta property="og:image" content="https://magerly.com/og-preview.png">
+  <meta property="og:image" content="https://magerly.com/og-preview-ru.png">
   <meta property="og:image:alt" content="Magerly — приложение для развития ребенка">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,26 +31,15 @@
   <meta property="twitter:url" content="https://magerly.com/ru/terms.html">
   <meta property="twitter:title" content="Условия использования — Magerly">
   <meta property="twitter:description" content="Условия использования приложения Magerly: подписки, конфиденциальность, права и ответственность.">
-  <meta property="twitter:image" content="https://magerly.com/twitter-card.png">
+  <meta property="twitter:image" content="https://magerly.com/twitter-card-ru.png">
   <meta property="twitter:image:alt" content="Magerly — приложение для родителей">
   <meta name="twitter:creator" content="@magerly">
   
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-27QDM88JLM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-27QDM88JLM', {
-      'anonymize_ip': true,
-      'cookie_flags': 'SameSite=None;Secure'
-    });
-  </script>
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css">
   
   <!-- Styles -->
   <link rel="stylesheet" href="../css/style.css">
@@ -59,19 +48,20 @@
   <link rel="icon" type="image/png" href="../assets/images/icon.png">
 </head>
 <body class="bg-gray-50">
+  <a href="#main-content" class="skip-link">Перейти к содержимому</a>
   <!-- Navigation -->
   <header>
-    <nav class="bg-white shadow-sm" role="navigation" aria-label="Main navigation">
+    <nav class="bg-white shadow-sm" role="navigation" aria-label="Основная навигация">
       <div class="container-max">
-        <div class="flex justify-between items-center py-4 px-4 md:px-0">
-          <a href="./index.html" class="flex items-center space-x-2 flex-shrink-0" aria-label="Magerly Homepage">
-            <img src="../assets/images/icon.png" alt="Baby milestone icon" class="w-8 h-8">
+        <div class="flex justify-between items-center py-4 gutter">
+          <a href="./index.html" class="flex items-center space-x-2 flex-shrink-0" aria-label="Главная страница Magerly">
+            <img src="../assets/images/icon.png" alt="" class="w-8 h-8" width="32" height="32">
             <span class="text-xl font-bold text-primary-600">Magerly</span>
           </a>
           
           <div class="flex items-center space-x-6">
-            <a href="/ru/blog/" class="text-gray-600 hover:text-primary-600 transition-colors text-sm md:text-base">Блог</a>
-            <a href="./index.html" class="text-primary-600 hover:text-primary-700 transition-colors text-sm md:text-base whitespace-nowrap" aria-label="Вернуться на главную">
+            <a href="/ru/blog/" class="inline-flex items-center min-h-[44px] text-gray-600 hover:text-primary-600 transition-colors text-sm md:text-base">Блог</a>
+            <a href="./index.html" class="inline-flex items-center min-h-[44px] text-primary-600 hover:text-primary-700 transition-colors text-sm md:text-base whitespace-nowrap" aria-label="Вернуться на главную">
               ← На главную
             </a>
           </div>
@@ -81,15 +71,15 @@
   </header>
 
   <!-- Main Content -->
-  <main class="section-padding">
-    <div class="container-max max-w-4xl">
+  <main id="main-content" class="section-padding">
+    <div class="container-max max-w-3xl">
       <div class="bg-white rounded-xl shadow-lg p-8 lg:p-12">
         <header class="text-center mb-12">
           <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
             Условия использования
           </h1>
           <p class="text-lg text-gray-600">
-            Дата вступления в силу: 14 апреля 2025
+            Дата вступления в силу: 30 декабря 2026
           </p>
         </header>
 
@@ -103,14 +93,14 @@
           <section>
             <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Обзор</h2>
             <p class="text-gray-600 leading-relaxed">
-              Magerly — мобильное приложение с образовательной и развивающей поддержкой для родителей малышей. В приложении — ежедневные советы, недельные задачи и удобные инструменты отслеживания вех.
+              Magerly — мобильное приложение с образовательной и развивающей поддержкой для родителей малышей. В приложении — ежедневные советы, недельные задачи, отслеживание вех, графики роста и простые записи.
             </p>
           </section>
 
           <section>
             <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Подписки и платежи</h2>
             <p class="text-gray-600 leading-relaxed">
-              В премиум‑версии доступны дополнительные возможности по автопродаваемой подписке. Подписка продлевается автоматически, если ее не отменить минимум за 24 часа до окончания текущего периода. Управлять подпиской можно в настройках Apple ID или Google Play.
+              Приложение бесплатное и показывает рекламу. Необязательная подписка с автоматическим продлением отключает рекламу; остальные функции не меняются. Цена и период оплаты показаны до покупки. Подписка продлевается автоматически, если ее не отменить минимум за 24 часа до окончания текущего периода. Управлять подпиской можно в настройках Apple ID или Google Play.
             </p>
           </section>
 
@@ -191,7 +181,7 @@
 
           <div class="bg-gradient-to-r from-primary-50 to-primary-100 p-6 rounded-lg text-center">
             <p class="text-primary-800 text-lg">
-              Спасибо, что выбираете Magerly 💛
+              Спасибо, что выбираете Magerly
             </p>
             <p class="text-primary-700 mt-2">
               Мы рады быть частью вашего родительского пути
@@ -204,9 +194,9 @@
           <h3 class="text-xl font-semibold text-gray-900 mb-4">
             Готовы начать путь роста вашего малыша?
           </h3>
-          <button data-download-button data-location="terms-cta" class="btn-primary">
+          <a href="/ru/#download" data-download-button data-location="terms-cta" class="inline-block text-center btn-primary">
             Скачать Magerly
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -216,7 +206,7 @@
   <footer class="bg-gray-900 text-white py-8">
     <div class="container-max text-center">
       <div class="flex items-center justify-center space-x-2 mb-4">
-        <img src="../assets/images/icon.png" alt="Baby milestone icon" class="w-8 h-8">
+        <img src="../assets/images/icon.png" alt="" class="w-8 h-8" width="32" height="32">
         <span class="text-xl font-bold">Magerly</span>
       </div>
       <p class="text-gray-400">

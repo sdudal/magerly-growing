@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Блог о развитии ребенка | Magerly - Советы экспертов и руководства по вехам</title>
+  <title>Блог о развитии ребенка | Magerly - Советы и руководства по вехам</title>
 
-  <meta name="description" content="Экспертные статьи о вехах развития ребенка, таблицах роста, режиме сна и советах по развитию. Научно обоснованные руководства от команды Magerly.">
+  <meta name="description" content="Статьи о вехах развития ребенка, таблицах роста, режиме сна и советах по развитию. Руководства для родителей от команды Magerly.">
   <meta name="keywords" content="блог о развитии ребенка, советы родителям, руководство по вехам, рост младенца, сон ребенка, развитие малыша">
   <meta name="author" content="Magerly">
   <meta name="robots" content="index, follow">
@@ -18,9 +18,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://magerly.com/ru/blog/">
   <meta property="og:title" content="Блог о развитии ребенка | Magerly">
-  <meta property="og:description" content="Экспертные статьи о вехах развития, таблицах роста, режиме сна и советах по развитию ребенка.">
-  <meta property="og:image" content="https://magerly.com/og-preview.png">
-  <meta property="og:image:alt" content="Блог Magerly - экспертные статьи о развитии ребенка">
+  <meta property="og:description" content="Статьи о вехах развития, таблицах роста, режиме сна и советах по развитию ребенка.">
+  <meta property="og:image" content="https://magerly.com/og-preview-ru.png">
+  <meta property="og:image:alt" content="Приложение Magerly с календарем по неделям">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Magerly">
@@ -30,25 +30,13 @@
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://magerly.com/ru/blog/">
   <meta property="twitter:title" content="Блог о развитии ребенка | Magerly">
-  <meta property="twitter:description" content="Экспертные статьи о вехах развития, таблицах роста, режиме сна и советах по развитию ребенка.">
-  <meta property="twitter:image" content="https://magerly.com/twitter-card.png">
+  <meta property="twitter:description" content="Статьи о вехах развития, таблицах роста, режиме сна и советах по развитию ребенка.">
+  <meta property="twitter:image" content="https://magerly.com/twitter-card-ru.png">
   <meta property="twitter:image:alt" content="Блог приложения Magerly для родителей">
   <meta name="twitter:creator" content="@magerly">
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-27QDM88JLM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-27QDM88JLM', {
-      'anonymize_ip': true,
-      'cookie_flags': 'SameSite=None;Secure'
-    });
-  </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/fonts.css">
 
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="icon" href="../../assets/images/icon.png">
@@ -59,7 +47,7 @@
     "@type": "Blog",
     "@id": "https://magerly.com/ru/blog/#blog",
     "name": "Блог Magerly о развитии ребенка",
-    "description": "Экспертные статьи о вехах развития ребенка, таблицах роста, режиме сна и советах по развитию.",
+    "description": "Статьи о вехах развития ребенка, таблицах роста, режиме сна и советах по развитию.",
     "url": "https://magerly.com/ru/blog/",
     "inLanguage": "ru",
     "publisher": {
@@ -349,13 +337,13 @@
   <header>
     <nav class="bg-white shadow-sm fixed w-full top-0 z-50 header-sticky" role="navigation" aria-label="Основная навигация">
     <div class="container-max">
-      <div class="flex justify-between items-center py-4 px-4 md:px-0">
+      <div class="flex justify-between items-center py-4 gutter">
         <a href="/ru/" class="flex items-center space-x-2" aria-label="Главная страница Magerly">
-          <img src="../../assets/images/icon.png" alt="Логотип Magerly" class="w-8 h-8 rounded-full">
+          <img src="../../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
           <span class="text-xl font-bold text-primary-600">Magerly</span>
         </a>
 
-        <div class="hidden md:flex space-x-8">
+        <div class="hidden md:flex space-x-5 lg:space-x-8">
           <a href="/ru/#features" class="text-gray-600 hover:text-primary-600 transition-colors">Возможности</a>
           <a href="/ru/#how-it-works" class="text-gray-600 hover:text-primary-600 transition-colors">Как это работает</a>
           <a href="/ru/blog/" class="text-primary-600 font-semibold">Блог</a>
@@ -365,25 +353,26 @@
           <div class="relative" id="language-selector">
             <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
                     aria-label="Выбрать язык"
-                    id="language-toggle">
-              <img src="../../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+                    id="language-toggle"
+                    aria-expanded="false" aria-controls="language-dropdown">
+              <img src="../../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
               <span class="hidden sm:inline text-sm font-medium">Русский</span>
             </button>
             <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg hidden z-50" id="language-dropdown">
               <a href="/blog/" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 first:rounded-t-lg transition-colors">
-                <img src="../../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+                <img src="../../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
                 <span>English</span>
               </a>
               <a href="/ru/blog/" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 last:rounded-b-lg transition-colors">
-                <img src="../../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+                <img src="../../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
                 <span>Русский</span>
               </a>
             </div>
           </div>
-          <button data-download-button data-location="header" class="btn-primary">Скачать</button>
+          <a href="/ru/#download" data-download-button data-location="header" class="inline-block text-center btn-primary">Скачать</a>
         </div>
 
-        <button data-download-button data-location="mobile-header" class="md:hidden btn-primary px-6 py-2.5">Скачать</button>
+        <a href="/ru/#download" data-download-button data-location="mobile-header" class="inline-block text-center md:hidden btn-primary px-6 py-2.5">Скачать</a>
 
         <button class="md:hidden p-2" id="mobile-menu-button"
                 aria-expanded="false"
@@ -398,13 +387,13 @@
     </nav>
   </header>
 
-  <div class="md:hidden fixed inset-0 z-40 bg-black bg-opacity-50 hidden"
+  <div class="md:hidden fixed inset-0 z-[60] bg-black bg-opacity-50 hidden"
        id="mobile-menu-overlay"
        aria-hidden="true"
        aria-modal="true"
        role="dialog"
        aria-labelledby="mobile-menu-title">
-    <div class="bg-white w-64 h-full p-6" role="document">
+    <div class="bg-white w-64 h-full p-6 overflow-y-auto" role="document">
       <div class="flex justify-between items-center mb-8">
         <span id="mobile-menu-title" class="text-xl font-bold text-primary-600">Magerly</span>
         <button id="mobile-menu-close" class="p-2" aria-label="Закрыть меню">
@@ -419,20 +408,20 @@
         <a href="/ru/blog/" class="block py-2 text-primary-600 font-semibold">Блог</a>
       </nav>
       <div class="mb-4 pb-4 border-b border-gray-200">
-        <h4 class="text-xs font-semibold text-gray-500 uppercase mb-2">Язык</h4>
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Язык</p>
         <div class="space-y-2">
           <a href="/blog/" class="flex items-center space-x-2 py-2 text-gray-600 hover:text-primary-600">
-            <img src="../../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+            <img src="../../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
             <span>English</span>
           </a>
           <a href="/ru/blog/" class="flex items-center space-x-2 py-2 text-primary-600 font-semibold">
-            <img src="../../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+            <img src="../../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
             <span>Русский</span>
           </a>
         </div>
       </div>
       <div class="space-y-2">
-        <h4 class="text-xs font-semibold text-gray-500 uppercase mb-2">Правовая информация</h4>
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Правовая информация</p>
         <a href="/ru/privacy.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Политика конфиденциальности</a>
         <a href="/ru/terms.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Условия использования</a>
       </div>
@@ -443,30 +432,30 @@
     <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white section-padding">
       <div class="container-max text-center">
         <h1 class="text-4xl lg:text-5xl font-bold mb-4">Блог Magerly</h1>
-        <p class="text-xl text-primary-100 max-w-2xl mx-auto">Экспертные советы, руководства по вехам развития и научно обоснованные рекомендации для первых лет вашего малыша</p>
+        <p class="text-xl text-white max-w-2xl mx-auto">Советы и руководства по вехам развития для первых лет вашего малыша</p>
       </div>
     </section>
 
     <section class="section-padding">
       <div class="container-max">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-                              <a href="./preparing-toddler-for-new-baby.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/preparing-toddler-for-new-baby-ru.jpg" alt="Беременный родитель и малыш вместе рассматривают маленькую сложенную одежду для новорождённого в спокойной спальне" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Семья</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Как подготовить малыша к рождению младшего ребёнка</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Честная подготовка, устойчивые ритуалы и способы помочь малышу адаптироваться до и после рождения младшего ребёнка.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-18">18 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
+        <div class="post-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+                              <a href="./preparing-toddler-for-new-baby.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/preparing-toddler-for-new-baby-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" fetchpriority="high"></div><span class="topic-chip tone-play mb-2">Семья</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Как подготовить малыша к рождению младшего ребёнка</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Честная подготовка, устойчивые ритуалы и способы помочь малышу адаптироваться до и после рождения младшего ребёнка.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-18">18 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
 
-          <a href="./toddler-language-development-18-24-months.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-language-development-18-24-months-ru.jpg" alt="Родитель читает с малышом около 20 месяцев, который показывает пальцем на картинку в плотной книге" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Речь</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Развитие речи малыша от 18 до 24 месяцев</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Как меняется общение от 18 до 24 месяцев и как поддерживать слова, жесты и понимание в обычной жизни.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-15">15 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
+          <a href="./toddler-language-development-18-24-months.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-language-development-18-24-months-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy"></div><span class="topic-chip tone-grow mb-2">Речь</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Развитие речи малыша от 18 до 24 месяцев</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Как меняется общение от 18 до 24 месяцев и как поддерживать слова, жесты и понимание в обычной жизни.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-15">15 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
 
-          <a href="./toddler-picky-eating-guide.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-picky-eating-guide-ru.jpg" alt="Малыш исследует тарелку с разной полезной едой, пока родитель спокойно ест рядом и показывает пример" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Питание</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Избирательность в еде у малыша: меньше давления, больше уверенности</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Режим, повторные знакомства и стратегии без давления, которые помогают ребёнку увереннее относиться к еде.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-12">12 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
+          <a href="./toddler-picky-eating-guide.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-picky-eating-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy"></div><span class="topic-chip tone-care mb-2">Питание</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Избирательность в еде у малыша: меньше давления, больше уверенности</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Режим, повторные знакомства и стратегии без давления, которые помогают ребёнку увереннее относиться к еде.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-12">12 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
 
-          <a href="./parallel-play-for-toddlers.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/parallel-play-for-toddlers-ru.jpg" alt="Два малыша играют рядом отдельными наборами деревянных кубиков, а взрослые спокойно наблюдают" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Социальное развитие</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Параллельная игра у малышей: учимся рядом с другими детьми</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Почему игра рядом важна и как поддержать первые социальные навыки без преждевременного требования делиться.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-09">9 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
+          <a href="./parallel-play-for-toddlers.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/parallel-play-for-toddlers-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy"></div><span class="topic-chip tone-play mb-2">Социальное развитие</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Параллельная игра у малышей: учимся рядом с другими детьми</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Почему игра рядом важна и как поддержать первые социальные навыки без преждевременного требования делиться.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-09">9 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
 
-          <a href="./toddler-tantrums-guide.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-tantrums-guide-ru.jpg" alt="Расстроенный малыш безопасно сидит рядом с упавшими кубиками, а спокойный взрослый остаётся рядом на уровне глаз" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Эмоциональное развитие</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Истерики у малыша: спокойный подход к сильным эмоциям и границам</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Почему возникают истерики, как действовать в моменте и почему спокойные границы помогают развитию регуляции.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-06">6 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
+          <a href="./toddler-tantrums-guide.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-tantrums-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy"></div><span class="topic-chip tone-rest mb-2">Эмоциональное развитие</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Истерики у малыша: спокойный подход к сильным эмоциям и границам</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Почему возникают истерики, как действовать в моменте и почему спокойные границы помогают развитию регуляции.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-06">6 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
 <a href="./baby-first-shoes-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-first-shoes-guide-ru.jpg" alt="Родитель помогает стоящему малышу примерить лёгкую гибкую первую обувь у дивана" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-first-shoes-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Первая обувь малыша: когда она нужна и как выбрать</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Когда обувь становится полезной, как выглядит гибкая посадка и как часто проверять быстро растущую стопу.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-09-03">3 сентября 2026</time>
               <span class="mx-2">&middot;</span>
               <span>3 мин чтения</span>
@@ -474,13 +463,13 @@
           </a>
 
           <a href="./traveling-with-a-baby.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/traveling-with-a-baby-ru.jpg" alt="Родитель собирает практичную сумку с вещами, пока малыш безопасно играет рядом в светлой комнате" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/traveling-with-a-baby-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Семья</span>
+            <span class="topic-chip tone-play mb-2">Семья</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Путешествие с малышом: практичное руководство по подготовке</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Чек-лист транспорта, кормления, сна, аптечки, безопасности жилья и гибкого режима.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-31">31 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 мин чтения</span>
@@ -488,13 +477,13 @@
           </a>
 
           <a href="./baby-carrier-safety.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-carrier-safety-ru.jpg" alt="Родитель несёт малыша высоко и вертикально в эргорюкзаке, лицо ребёнка полностью видно" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-carrier-safety-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Безопасность</span>
+            <span class="topic-chip tone-care mb-2">Безопасность</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Безопасность переноски для малыша: посадка, дыхание и движение</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как сохранить свободное дыхание, проверить посадку и застёжки и безопасно двигаться с малышом.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-28">28 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>3 мин чтения</span>
@@ -502,13 +491,13 @@
           </a>
 
           <a href="./high-chair-safety.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/high-chair-safety-ru.jpg" alt="Малыш пристёгнут ремнями в устойчивом стульчике, а родитель предлагает ложку рядом" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/high-chair-safety-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Безопасность</span>
+            <span class="topic-chip tone-care mb-2">Безопасность</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Безопасный стульчик для кормления: чек-лист на каждый приём пищи</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Короткая проверка устойчивости, ремней, расположения и наблюдения дома и вне дома.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-25">25 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>3 мин чтения</span>
@@ -516,13 +505,13 @@
           </a>
 
           <a href="./teaching-baby-to-drink-from-cup.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/teaching-baby-to-drink-from-cup-ru.jpg" alt="Подросший малыш сидит ровно в стульчике и с помощью взрослого пьёт из маленькой открытой чашки" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/teaching-baby-to-drink-from-cup-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Питание</span>
+            <span class="topic-chip tone-care mb-2">Питание</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Как научить малыша пить из чашки: спокойно и без страха пролить</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Признаки готовности, безопасная поза и простая практика с открытой чашкой или трубочкой примерно с шести месяцев.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-22">22 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>3 мин чтения</span>
@@ -530,13 +519,13 @@
           </a>
 
           <a href="./baby-nap-transitions.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-nap-transitions-ru.jpg" alt="Родитель тихо читает рядом с сонным малышом и пустой кроваткой в спокойной детской" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-nap-transitions-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Сон</span>
+            <span class="topic-chip tone-rest mb-2">Сон</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Переход между дневными снами: как мягко изменить режим малыша</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как распознать изменение режима, действовать постепенно и сохранить безопасные условия сна.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-19">19 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 мин чтения</span>
@@ -544,13 +533,13 @@
           </a>
 
           <a href="./co-regulation-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/co-regulation-for-babies-ru.jpg" alt="Родитель спокойно держит и утешает немного расстроенного малыша у светлого окна" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/co-regulation-for-babies-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Самочувствие</span>
+            <span class="topic-chip tone-rest mb-2">Самочувствие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Совместная регуляция малыша: как спокойствие растёт в контакте</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как голос, ритм, прикосновения и предсказуемый уход помогают малышу возвращаться к спокойствию.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-16">16 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>3 мин чтения</span>
@@ -558,13 +547,13 @@
           </a>
 
           <a href="./baby-overstimulation-signs.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-overstimulation-signs-ru.jpg" alt="Малыш отворачивается от яркой игрушки, а родитель замечает сигнал в спокойной светлой комнате" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-overstimulation-signs-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Самочувствие</span>
+            <span class="topic-chip tone-rest mb-2">Самочувствие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Признаки перевозбуждения у малыша: как заметить и помочь</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как понять, что впечатлений стало слишком много, и спокойно помочь малышу восстановиться.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-13">13 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 мин чтения</span>
@@ -572,13 +561,13 @@
           </a>
 
           <a href="./baby-hearing-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-hearing-development-ru.jpg" alt="Малыш лежит на мягком коврике и слушает небольшой деревянный колокольчик рядом" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-hearing-development-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Развитие слуха у малыша: что он слышит и как поддержать навык</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как меняется реакция на звук, какие игры поддерживают слух и когда нужна дополнительная проверка.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-10">10 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 мин чтения</span>
@@ -586,26 +575,26 @@
           </a>
 
           <a href="./newborn-bonding-activities.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/newborn-bonding-activities-ru.jpg" alt="Родитель в светлой одежде держит новорождённого на кровати и мягко смотрит ему в глаза" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/newborn-bonding-activities-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Как укрепить связь с новорождённым: простые занятия без давления</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как укреплять близость через прикосновения, голос, кормление, зрительный контакт и обычный ежедневный уход.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-07">7 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 мин чтения</span>
             </div>
           </a>
 <a href="./screen-free-activities-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/screen-free-activities-for-babies-ru.jpg" alt="Малыш играет со стаканчиками и плотными книжками, пока родитель читает рядом в светлой комнате" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/screen-free-activities-for-babies-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Игры</span>
+            <span class="topic-chip tone-play mb-2">Игры</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Игры без экранов для малышей: простые идеи на каждый день</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Песенки, книги, игра на полу и простые бытовые идеи, которые помогают сделать день с малышом связанным и без экранов.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-04">4 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -614,12 +603,12 @@
 
           <a href="./babyproofing-checklist-by-room.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/babyproofing-checklist-by-room-ru.jpg" alt="Ползающий малыш исследует аккуратную гостиную, а родитель остается рядом на полу" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/babyproofing-checklist-by-room-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Безопасность</span>
+            <span class="topic-chip tone-care mb-2">Безопасность</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Чек-лист по безопасности дома для малыша: комната за комнатой</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Практичный чек-лист по комнатам, который оставляет место для исследования и помогает снизить бытовые риски.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-01">1 августа 2026</time>
               <span class="mx-2">&middot;</span>
               <span>9 мин чтения</span>
@@ -628,12 +617,12 @@
 
           <a href="./baby-gestures-and-pointing.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-orange-100 to-rose-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-gestures-and-pointing-ru.jpg" alt="Малыш указывает на картинку с животным в большой книге, а родитель улыбается и отвечает" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-gestures-and-pointing-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Общение</span>
+            <span class="topic-chip tone-grow mb-2">Общение</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Жесты и указательный жест малыша: первые способы делиться смыслом</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как замечать, поддерживать и мягко развивать жесты и указание в раннем общении малыша.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-29">29 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -641,13 +630,13 @@
           </a>
 
           <a href="./cause-and-effect-play-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/cause-and-effect-play-for-babies-ru.jpg" alt="Малыш опускает большие мягкие кубики в широкую тканевую корзину, рядом наблюдает родитель" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/cause-and-effect-play-for-babies-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Игры на причину и следствие для малышей: простое исследование каждый день</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Безопасные игры «урони, положи, потряси, повтори», которые дают любопытному малышу пространство для открытий.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-26">26 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -656,12 +645,12 @@
 
           <a href="./object-permanence-games-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-cyan-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/object-permanence-games-for-babies-ru.jpg" alt="Родитель играет с малышом в ку-ку, а ребенок тянется к игрушке под легкой тканью" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/object-permanence-games-for-babies-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Игры на постоянство предметов: ку-ку и простые поиски для малыша</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Ку-ку, простые поиски и ежедневные игры, которые поддерживают раннюю память и любопытство без спешки.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-23">23 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -670,12 +659,12 @@
 
           <a href="./outdoor-activities-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-lime-100 to-emerald-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/outdoor-activities-for-babies-ru.jpg" alt="Родитель и малыш сидят вместе на пледе в тени зеленого парка" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/outdoor-activities-for-babies-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Игры</span>
+            <span class="topic-chip tone-play mb-2">Игры</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Прогулки и игры на улице с малышом: простые идеи для совместного исследования</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Легкие идеи для прогулок с малышом: любопытство, контакт, движение и спокойный семейный ритм.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-20">20 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -684,12 +673,12 @@
 
           <a href="./baby-massage-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-sky-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-massage-guide-ru.jpg" alt="Родитель мягко массирует ножки расслабленного бодрствующего малыша на мягком пледе" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-massage-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Контакт</span>
+            <span class="topic-chip tone-play mb-2">Контакт</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Массаж для малыша: мягкие прикосновения, сигналы и простой ритуал</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Короткий массаж по сигналам ребенка: спокойный момент, понятные признаки паузы и простые правила безопасности.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-17">17 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -698,12 +687,12 @@
 
           <a href="./baby-diaper-rash-prevention.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-rose-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-diaper-rash-prevention-ru.jpg" alt="Родитель мягко меняет подгузник улыбающемуся малышу на чистом мягком коврике" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-diaper-rash-prevention-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Уход</span>
+            <span class="topic-chip tone-care mb-2">Уход</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Как предотвратить опрелости у малыша: мягкий ежедневный уход</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Практичный мягкий уход за кожей под подгузником и понятные признаки, когда стоит обратиться к врачу.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-14">14 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -712,12 +701,12 @@
 
           <a href="./starting-daycare-with-a-baby.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/starting-daycare-with-a-baby-ru.jpg" alt="Родитель тепло передает малыша улыбающемуся воспитателю в светлой группе для малышей" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/starting-daycare-with-a-baby-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Семья</span>
+            <span class="topic-chip tone-play mb-2">Семья</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Как начать ходить в детский сад с малышом: мягкий план адаптации</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Спокойный план для первых дней, привычных ритуалов, коротких прощаний и общения с воспитателями.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-11">11 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -726,12 +715,12 @@
 
           <a href="./baby-first-tooth-care.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-amber-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-first-tooth-care-ru.jpg" alt="Родитель мягко чистит первые зубы малыша маленькой мягкой щеткой" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-first-tooth-care-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Зубы</span>
+            <span class="topic-chip tone-care mb-2">Зубы</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Уход за первыми зубами малыша: чистка, питание и первый визит к стоматологу</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Мягкий и понятный ритуал для десен, первых зубов, вечерней чистки и знакомства со стоматологом.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-08">8 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -741,12 +730,12 @@
 
           <a href="./baby-daily-routine-by-age.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-blue-100 to-sky-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-daily-routine-by-age-ru.jpg" alt="Родитель и малыш во время спокойного режима дня с книгами, игрушками и предметами ухода" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-daily-routine-by-age-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Режим</span>
+            <span class="topic-chip tone-rest mb-2">Режим</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Режим дня малыша по возрасту</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Соберите мягкий ежедневный ритм для сна, кормления, игр, прогулок и развития без жесткого расписания.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-05">5 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -755,12 +744,12 @@
 
           <a href="./baby-safe-sleep-environment.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-safe-sleep-environment-ru.jpg" alt="Малыш спит на спине в безопасной пустой кроватке, рядом находится родитель" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-safe-sleep-environment-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Безопасный сон</span>
+            <span class="topic-chip tone-rest mb-2">Безопасный сон</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Безопасный сон малыша</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Чек-лист для сна на спине, ровной поверхности, пустой кроватки, дневного сна, поездок и моментов сильной усталости.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-01">1 июля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -769,12 +758,12 @@
 
           <a href="./baby-music-and-movement-activities.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-amber-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-music-and-movement-activities-ru.jpg" alt="Родитель хлопает и поет с малышом во время мягкой музыкальной игры" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-music-and-movement-activities-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Игры</span>
+            <span class="topic-chip tone-play mb-2">Игры</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Музыка и движение для малышей</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Песни, ритм, хлопки, покачивание, танцы и звуковые игры для контакта, внимания, речи и движения.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-27">27 июня 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -783,12 +772,12 @@
 
           <a href="./baby-social-smile-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-rose-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-social-smile-development-ru.jpg" alt="Малыш улыбается родителю во время теплой игры лицом к лицу" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-social-smile-development-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Эмоции</span>
+            <span class="topic-chip tone-rest mb-2">Эмоции</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Социальная улыбка малыша</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Чем социальная улыбка отличается от ранней рефлекторной улыбки и как мягко поддерживать контакт и общение.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-24">24 июня 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -797,12 +786,12 @@
 
           <a href="./when-do-babies-sit-up.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-cyan-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/when-do-babies-sit-up-ru.jpg" alt="Малыш тренируется сидеть на мягком коврике, рядом родитель для поддержки" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/when-do-babies-sit-up-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Вехи развития</span>
+            <span class="topic-chip tone-grow mb-2">Вехи развития</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Когда ребенок начинает сидеть?</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Этапы сидения с поддержкой и без, признаки готовности, безопасная практика и ситуации, которые стоит обсудить с педиатром.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-21">21 июня 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -812,12 +801,12 @@
 
           <a href="./baby-fine-motor-skills.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-cyan-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-fine-motor-skills-ru.jpg" alt="Малыш тренирует мелкую моторику с пирамидкой рядом с родителем" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-fine-motor-skills-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Мелкая моторика малыша</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">От первых попыток схватить игрушку до пинцетного захвата: как мягко поддерживать развитие рук и координации.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-17">17 июня 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -826,12 +815,12 @@
 
           <a href="./sensory-play-ideas-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-lime-100 to-emerald-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/sensory-play-ideas-for-babies-ru.jpg" alt="Малыш исследует безопасные сенсорные предметы, мягкие кубики и ткани" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/sensory-play-ideas-for-babies-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Игры</span>
+            <span class="topic-chip tone-play mb-2">Игры</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Сенсорные игры для малышей</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Идеи сенсорных игр по возрасту: текстуры, звуки, движение, вода и простые предметы, которые есть дома.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-14">14 июня 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -839,13 +828,13 @@
           </a>
 
           <a href="./baby-vision-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-sky-100 to-violet-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-vision-development-ru.jpg" alt="Малыш смотрит на контрастные карточки для развития зрения рядом с родителем" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-sky-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-vision-development-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Развитие зрения малыша</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как зрение меняется от первых контрастов и лиц до отслеживания, узнавания и координации рук и глаз.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-11">11 июня 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -854,12 +843,12 @@
 
           <a href="./baby-separation-anxiety-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-rose-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-separation-anxiety-guide-ru.jpg" alt="Спокойный малыш с близким взрослым, пока родитель машет рукой у двери" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-separation-anxiety-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Эмоции</span>
+            <span class="topic-chip tone-rest mb-2">Эмоции</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Тревога разлуки у малыша</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Почему малыш плачет при расставании, как помогает предсказуемый ритуал и когда стоит обратиться за поддержкой.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-07">7 июня 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -867,13 +856,13 @@
           </a>
 
           <a href="./reading-to-babies-language-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-fuchsia-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/reading-to-babies-language-development-ru.jpg" alt="Родитель читает яркую картонную книжку улыбающемуся малышу" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/reading-to-babies-language-development-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Речь</span>
+            <span class="topic-chip tone-grow mb-2">Речь</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Чтение малышу</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Как превратить книжки в теплый ритуал, который поддерживает звуки, слова, внимание и близость.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-03">3 июня 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -881,13 +870,13 @@
           </a>
 
           <a href="./best-parenting-apps-2026.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-fuchsia-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/best-parenting-apps-2026-ru.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/best-parenting-apps-2026-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Приложения</span>
+            <span class="topic-chip tone-grow mb-2">Приложения</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">10 лучших приложений для родителей в 2026 году</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Сравнение приложений для отслеживания вех, сна, роста, ежедневных записей и поддержки родителей.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-05-31">31 мая 2026</time>
               <span class="mx-2">&middot;</span>
               <span>15 мин чтения</span>
@@ -896,12 +885,12 @@
 
           <a href="./baby-led-weaning-complete-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-amber-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-led-weaning-complete-guide-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-led-weaning-complete-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Питание</span>
+            <span class="topic-chip tone-care mb-2">Питание</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Прикорм BLW: полное руководство для начинающих</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Признаки готовности, безопасные первые продукты, разница между рвотным рефлексом и удушьем, а также идеи блюд.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-05-22">22 мая 2026</time>
               <span class="mx-2">&middot;</span>
               <span>9 мин чтения</span>
@@ -909,13 +898,13 @@
           </a>
 
           <a href="./baby-sleep-regression-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-indigo-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-sleep-regression-guide-ru.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-sleep-regression-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Сон</span>
+            <span class="topic-chip tone-rest mb-2">Сон</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Регресс сна у ребенка: возраст, признаки и советы</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Почему регресс сна случается, в каком возрасте его ждать и как мягко поддержать режим малыша.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-05-12">12 мая 2026</time>
               <span class="mx-2">&middot;</span>
               <span>9 мин чтения</span>
@@ -924,12 +913,12 @@
 
           <a href="./when-do-babies-start-crawling.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/when-do-babies-start-crawling-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/when-do-babies-start-crawling-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Вехи развития</span>
+            <span class="topic-chip tone-grow mb-2">Вехи развития</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Когда ребенок начинает ползать? Этапы и советы</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">От первых попыток движения до уверенного ползания: этапы, сроки и безопасные способы тренировки.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-05-03">3 мая 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 мин чтения</span>
@@ -937,13 +926,13 @@
           </a>
 
           <a href="./baby-rolling-over-milestones.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-purple-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-rolling-over-milestones-ru.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-rolling-over-milestones-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Вехи развития</span>
+            <span class="topic-chip tone-grow mb-2">Вехи развития</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Когда ребенок начинает переворачиваться? Полное руководство</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Типичные сроки переворотов, признаки готовности и безопасные способы поддержать этот важный моторный навык.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-26">26 апреля 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 мин чтения</span>
@@ -952,13 +941,13 @@
 
           <a href="./baby-walking-milestones.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Happy baby taking first steps while holding parent's hands in a bright living room. Warm, cheerful colors. -->
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-walking-milestones-ru.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-walking-milestones-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Вехи развития</span>
+            <span class="topic-chip tone-grow mb-2">Вехи развития</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Когда ребенок начинает ходить? Полное руководство</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Узнайте типичные сроки начала ходьбы, ранние признаки готовности и как безопасно поощрять первые шаги.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-25">25 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>8 мин чтения</span>
@@ -967,12 +956,12 @@
 
           <a href="./baby-growth-chart-percentiles.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-green-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-growth-chart-percentiles-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-growth-chart-percentiles-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Рост</span>
+            <span class="topic-chip tone-grow mb-2">Рост</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Таблица роста ребенка: Что означают перцентили</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Разберитесь в таблицах роста и перцентилях. Узнайте, что означают цифры и когда обратиться к педиатру.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-23">23 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>7 мин чтения</span>
@@ -981,12 +970,12 @@
 
           <a href="./first-year-milestones-month-by-month.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-yellow-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/first-year-milestones-month-by-month-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/first-year-milestones-month-by-month-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Развитие ребенка по месяцам: Первый год жизни</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Подробное помесячное руководство о том, чему научится ваш малыш, от рефлексов новорожденного до навыков первого дня рождения.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-20">20 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>12 мин чтения</span>
@@ -995,12 +984,12 @@
 
           <a href="./how-to-track-baby-growth.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-pink-100 to-rose-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/how-to-track-baby-growth-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/how-to-track-baby-growth-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Советы</span>
+            <span class="topic-chip tone-grow mb-2">Советы</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Как отслеживать рост ребенка: Советы для родителей</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Практические советы о том, что отслеживать, как часто измерять и какие инструменты использовать.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-18">18 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>6 мин чтения</span>
@@ -1008,13 +997,13 @@
           </a>
 
           <a href="./baby-sleep-schedule-by-age.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-indigo-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-sleep-schedule-by-age-ru.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-sleep-schedule-by-age-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Сон</span>
+            <span class="topic-chip tone-rest mb-2">Сон</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Режим сна ребенка по возрасту: Чего ожидать</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Рекомендации по сну для каждого возраста, расписание дневного сна и мягкие стратегии для ночного отдыха.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-15">15 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>9 мин чтения</span>
@@ -1022,13 +1011,13 @@
           </a>
 
           <a href="./baby-talking-language-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-fuchsia-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-talking-language-development-ru.jpg" class="w-full h-full rounded-lg object-cover"/>
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-talking-language-development-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Речь</span>
+            <span class="topic-chip tone-grow mb-2">Речь</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Когда ребенок начинает говорить? Этапы развития речи</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">От гуления до первых слов: этапы развития речи и увлекательные занятия для стимуляции языковых навыков.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-12">12 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>8 мин чтения</span>
@@ -1037,12 +1026,12 @@
 
           <a href="./baby-nutrition-breastfeeding-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-amber-100 to-yellow-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-nutrition-breastfeeding-guide-ru.jpg" class="w-full h-full rounded-lg object-cover"/>
+              <img src="/assets/images/blog/baby-nutrition-breastfeeding-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Питание</span>
+            <span class="topic-chip tone-care mb-2">Питание</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Питание и грудное вскармливание: Руководство на первый год</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Все о кормлении малыша от рождения до 12 месяцев, включая советы по грудному вскармливанию и введению прикорма.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-10">10 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>10 мин чтения</span>
@@ -1051,12 +1040,12 @@
 
           <a href="./baby-teething-timeline.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-cyan-100 to-sky-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-teething-timeline-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-teething-timeline-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Здоровье</span>
+            <span class="topic-chip tone-care mb-2">Здоровье</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Прорезывание зубов: Признаки, симптомы и помощь</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Узнайте, когда ожидать каждый зуб, распознавайте симптомы и откройте безопасные способы облегчения.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-08">8 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>7 мин чтения</span>
@@ -1066,12 +1055,12 @@
           <a href="./tummy-time-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Baby doing tummy time on a colorful play mat with toys nearby -->
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-green-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/tummy-time-guide-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/tummy-time-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Развитие</span>
+            <span class="topic-chip tone-grow mb-2">Развитие</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Время на животике: Когда начинать и как сделать его веселым</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Все о времени на животике: почему оно важно, длительность по возрасту и как заинтересовать малыша.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-05">5 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>7 мин чтения</span>
@@ -1080,12 +1069,12 @@
 
           <a href="./baby-bath-safety.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-sky-100 to-cyan-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-bath-safety-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-bath-safety-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Безопасность</span>
+            <span class="topic-chip tone-care mb-2">Безопасность</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Купание малыша: Безопасность и веселые занятия по возрасту</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Безопасные практики купания от губки для новорожденных до ванночки для малышей, плюс веселые занятия.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-03">3 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>6 мин чтения</span>
@@ -1094,12 +1083,12 @@
 
           <a href="./postpartum-recovery-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-rose-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/postpartum-recovery-guide-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/postpartum-recovery-guide-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Здоровье мамы</span>
+            <span class="topic-chip tone-care mb-2">Здоровье мамы</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Восстановление после родов: Понедельное руководство для мам</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Понедельное руководство по физическому и эмоциональному восстановлению, советы по уходу за собой.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-01">1 апреля 2026</time>
               <span class="mx-2">·</span>
               <span>10 мин чтения</span>
@@ -1108,12 +1097,12 @@
 
           <a href="./best-developmental-toys-by-age.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-orange-100 to-red-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/best-developmental-toys-by-age-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/best-developmental-toys-by-age-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Игры</span>
+            <span class="topic-chip tone-play mb-2">Игры</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Лучшие развивающие игрушки для малышей: 0-12 месяцев</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Рекомендации игрушек по возрасту для развития моторики, когнитивных и сенсорных навыков от рождения до года.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-03-28">28 марта 2026</time>
               <span class="mx-2">·</span>
               <span>8 мин чтения</span>
@@ -1122,12 +1111,12 @@
 
           <a href="./baby-vaccination-schedule.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-teal-100 to-emerald-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-vaccination-schedule-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-vaccination-schedule-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Здоровье</span>
+            <span class="topic-chip tone-care mb-2">Здоровье</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Календарь прививок для детей: Полное руководство</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Рекомендуемый график вакцинации, чего ожидать на приеме и как справляться с побочными эффектами.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-03-25">25 марта 2026</time>
               <span class="mx-2">·</span>
               <span>9 мин чтения</span>
@@ -1136,12 +1125,12 @@
 
           <a href="./potty-training-readiness-signs.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-lime-100 to-green-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/potty-training-readiness-signs-ru.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/potty-training-readiness-signs-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Вехи развития</span>
+            <span class="topic-chip tone-grow mb-2">Вехи развития</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Когда начинать приучение к горшку: Признаки готовности</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Распознайте готовность малыша, выберите подходящий подход и преодолейте распространенные трудности.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-03-22">22 марта 2026</time>
               <span class="mx-2">·</span>
               <span>8 мин чтения</span>
@@ -1155,10 +1144,10 @@
     <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white section-padding">
       <div class="container-max text-center">
         <h2 class="text-3xl font-bold mb-4">Отслеживайте каждую веху с Magerly</h2>
-        <p class="text-primary-100 max-w-xl mx-auto mb-8">Скачайте бесплатное приложение для записи вех развития, просмотра графиков роста и получения ежедневных экспертных советов.</p>
-        <button data-download-button data-location="blog-cta" class="bg-white text-primary-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-primary-50 transition-colors">
+        <p class="text-white max-w-xl mx-auto mb-8">Скачайте бесплатное приложение для записи вех развития, просмотра графиков роста и получения ежедневных советов.</p>
+        <a href="/ru/#download" data-download-button data-location="blog-cta" class="inline-block text-center bg-white text-primary-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-primary-50 transition-colors">
           Скачать бесплатно
-        </button>
+        </a>
       </div>
     </section>
   </main>
@@ -1168,16 +1157,16 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
         <div>
           <div class="flex items-center space-x-2 mb-4">
-            <img src="../../assets/images/icon.png" alt="Логотип Magerly" class="w-8 h-8 rounded-full">
+            <img src="../../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
             <span class="text-xl font-bold">Magerly</span>
           </div>
           <p class="text-gray-400 mb-4">Ваш надежный помощник в отслеживании вех роста малыша и празднования каждого драгоценного момента.</p>
           <div class="flex space-x-4">
-            <a href="https://www.facebook.com/groups/981598013945421" class="text-gray-400 hover:text-white transition-colors" aria-label="Присоединиться к сообществу Magerly в Facebook" target="_blank" rel="noopener noreferrer">
-              <span role="img" aria-hidden="true">📘</span>
+            <a href="https://www.facebook.com/groups/981598013945421" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Присоединиться к сообществу Magerly в Facebook" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3a16 16 0 0 0-2.2-.2c-2.3 0-3.9 1.4-3.9 3.9v2.5H8v3h2.5V21z"/></svg>
             </a>
-            <a href="https://www.instagram.com/magerlygrowingtogether" class="text-gray-400 hover:text-white transition-colors" aria-label="Подписаться на @magerlygrowingtogether в Instagram" target="_blank" rel="noopener noreferrer">
-              <span role="img" aria-hidden="true">📷</span>
+            <a href="https://www.instagram.com/magerlygrowingtogether" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Подписаться на @magerlygrowingtogether в Instagram" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path stroke-linecap="round" d="M16.6 7.4h.01"/></svg>
             </a>
           </div>
         </div>
@@ -1208,7 +1197,7 @@
       </div>
       <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
         <p class="text-gray-400 text-sm" data-copyright-year>© 2026 Magerly. Все права защищены.</p>
-        <p class="text-gray-400 text-sm mt-4 md:mt-0">Сделано с ❤️ для родителей по всему миру</p>
+        <p class="text-gray-400 text-sm mt-4 md:mt-0">Сделано с любовью для родителей по всему миру</p>
       </div>
     </div>
   </footer>

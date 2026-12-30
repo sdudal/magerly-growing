@@ -21,7 +21,7 @@
   <meta property="og:title" content="Terms of Service - Magerly Baby Development App">
   <meta property="og:description" content="Terms and conditions for using Magerly baby development app. Clear, fair terms for parents using our milestone tracking application.">
   <meta property="og:image" content="https://magerly.com/og-preview.png">
-  <meta property="og:image:alt" content="Magerly - Baby development tracking app with expert-backed milestone tracking">
+  <meta property="og:image:alt" content="Magerly - Baby development tracking app">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Magerly">
@@ -32,25 +32,13 @@
   <meta property="twitter:title" content="Terms of Service - Magerly Baby Development App">
   <meta property="twitter:description" content="Terms and conditions for using Magerly baby development app. Clear, fair terms for parents using our milestone tracking application.">
   <meta property="twitter:image" content="https://magerly.com/twitter-card.png">
-  <meta property="twitter:image:alt" content="Magerly baby tracking app - 4.8 rating, 10,000+ families">
+  <meta property="twitter:image:alt" content="Magerly - baby development tracking app">
   <meta name="twitter:creator" content="@magerly">
   
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-27QDM88JLM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-27QDM88JLM', {
-      'anonymize_ip': true,
-      'cookie_flags': 'SameSite=None;Secure'
-    });
-  </script>
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/fonts.css">
   
   <!-- Styles -->
   <link rel="stylesheet" href="./css/style.css">
@@ -59,13 +47,14 @@
   <link rel="icon" type="image/png" href="./assets/images/icon.png">
 </head>
 <body class="bg-gray-50">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Navigation -->
   <header>
     <nav class="bg-white shadow-sm" role="navigation" aria-label="Main navigation">
       <div class="container-max">
-        <div class="flex justify-between items-center py-4 px-4 md:px-0">
+        <div class="flex justify-between items-center py-4 gutter">
           <a href="./index.html" class="flex items-center space-x-2" aria-label="Magerly Homepage">
-            <img src="./assets/images/icon.png" alt="Baby milestone icon" class="w-8 h-8">
+            <img src="./assets/images/icon.png" alt="" class="w-8 h-8" width="32" height="32">
             <span class="text-xl font-bold text-primary-600">Magerly</span>
           </a>
           
@@ -81,15 +70,15 @@
   </header>
 
   <!-- Main Content -->
-  <main class="section-padding">
-    <div class="container-max max-w-4xl">
+  <main id="main-content" class="section-padding">
+    <div class="container-max max-w-3xl">
       <div class="bg-white rounded-xl shadow-lg p-8 lg:p-12">
         <header class="text-center mb-12">
           <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
             Terms of Use
           </h1>
           <p class="text-lg text-gray-600">
-            Effective Date: April 14, 2025
+            Effective Date: December 30, 2026
           </p>
         </header>
 
@@ -103,14 +92,14 @@
           <section>
             <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Overview</h2>
             <p class="text-gray-600 leading-relaxed">
-              Magerly is a mobile application that provides educational and developmental support for parents of infants and toddlers. The app offers daily tips, weekly tasks, and milestone tracking tools to help you monitor and celebrate your baby's growth journey.
+              Magerly is a mobile application that provides educational and developmental support for parents of infants and toddlers. The app offers daily tips, weekly tasks, milestone tracking, growth charts and simple logs to help you monitor and celebrate your baby's growth journey.
             </p>
           </section>
 
           <section>
             <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Subscriptions & Payments</h2>
             <p class="text-gray-600 leading-relaxed">
-              Magerly offers auto-renewable subscriptions for premium features. Your subscription will automatically renew unless cancelled at least 24 hours before the end of the current period. You may manage or cancel your subscription via your Apple ID settings or Google Play account settings.
+              The app is free and shows ads. An optional auto-renewable subscription removes the ads; all other features are the same. The price and billing period are shown before you buy. Your subscription will automatically renew unless cancelled at least 24 hours before the end of the current period. You may manage or cancel your subscription via your Apple ID settings or Google Play account settings.
             </p>
           </section>
 
@@ -205,7 +194,7 @@
 
           <div class="bg-gradient-to-r from-primary-50 to-primary-100 p-6 rounded-lg text-center">
             <p class="text-primary-800 text-lg">
-              Thank you for using Magerly 💛
+              Thank you for using Magerly
             </p>
             <p class="text-primary-700 mt-2">
               We're honored to be part of your parenting journey
@@ -218,9 +207,9 @@
           <h3 class="text-xl font-semibold text-gray-900 mb-4">
             Ready to Start Your Baby's Growth Journey?
           </h3>
-          <button data-download-button data-location="terms-cta" class="btn-primary">
+          <a href="/#download" data-download-button data-location="terms-cta" class="inline-block text-center btn-primary">
             Download Magerly Now
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -230,7 +219,7 @@
   <footer class="bg-gray-900 text-white py-8">
     <div class="container-max text-center">
       <div class="flex items-center justify-center space-x-2 mb-4">
-        <img src="./assets/images/icon.png" alt="Magerly Logo" class="w-8 h-8 rounded-full">
+        <img src="./assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
         <span class="text-xl font-bold">Magerly</span>
       </div>
       <p class="text-gray-400" data-copyright-year>

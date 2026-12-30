@@ -4,10 +4,144 @@
 const CONFIG = {
   appStoreUrl: 'https://apps.apple.com/app/magerly/id6738126809',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.xxdsv.GrowingTogether',
-  apiBaseUrl: window.location.hostname === 'localhost' 
-    ? 'http://localhost:3000/api' 
-    : 'https://api.magerly.com',
 };
+
+// Google Analytics loads only after the visitor accepts it. The choice stays in this browser.
+const GA_ID = 'G-27QDM88JLM';
+const CONSENT_KEY = 'magerly_analytics_consent';
+
+const CONSENT_TEXT = {
+  en: {
+    label: 'Analytics choice',
+    text: 'May we use Google Analytics cookies to see how the site is used? The site works the same either way.',
+    accept: 'Accept',
+    decline: 'Decline',
+    policy: 'Privacy Policy',
+    policyUrl: '/privacy.html#website',
+    settings: 'Cookie settings',
+  },
+  ru: {
+    label: 'Выбор аналитики',
+    text: 'Можно использовать файлы cookie Google Analytics, чтобы понимать, как пользуются сайтом? Сайт работает одинаково в обоих случаях.',
+    accept: 'Разрешить',
+    decline: 'Отклонить',
+    policy: 'Политика конфиденциальности',
+    policyUrl: '/ru/privacy.html#website',
+    settings: 'Настройки cookie',
+  },
+};
+
+const analytics = {
+  readChoice() {
+    try {
+      return localStorage.getItem(CONSENT_KEY);
+    } catch {
+      return null;
+    }
+  },
+
+  saveChoice(choice) {
+    try {
+      localStorage.setItem(CONSENT_KEY, choice);
+    } catch {
+      // Storage is blocked: the choice lasts for this page only.
+    }
+  },
+
+  load() {
+    window[`ga-disable-${GA_ID}`] = false;
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { cookie_flags: 'SameSite=Lax;Secure' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(script);
+  },
+
+  stop() {
+    window[`ga-disable-${GA_ID}`] = true;
+    const host = window.location.hostname;
+    document.cookie.split(';').forEach((cookie) => {
+      const name = cookie.split('=')[0].trim();
+      if (!name.startsWith('_ga')) return;
+      const expired = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+      document.cookie = expired;
+      document.cookie = `${expired}; domain=.${host}`;
+    });
+  },
+
+  init() {
+    this.text = document.documentElement.lang === 'ru' ? CONSENT_TEXT.ru : CONSENT_TEXT.en;
+    this.addSettingsButton();
+    const choice = this.readChoice();
+    if (choice === 'granted') this.load();
+    else if (choice !== 'denied') this.showBanner();
+  },
+
+  choose(choice) {
+    this.saveChoice(choice);
+    if (choice === 'granted') this.load();
+    else this.stop();
+    document.getElementById('analytics-consent')?.remove();
+  },
+
+  showBanner() {
+    if (document.getElementById('analytics-consent')) return;
+    const { label, text, accept, decline, policy, policyUrl } = this.text;
+    const banner = document.createElement('section');
+    banner.id = 'analytics-consent';
+    banner.setAttribute('aria-label', label);
+    banner.className =
+      'max-h-[60vh] overflow-y-auto fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg p-4';
+    banner.innerHTML = `
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center gap-4">
+        <p class="text-sm text-gray-700 flex-1">
+          ${text} <a href="${policyUrl}" class="text-primary-600 underline">${policy}</a>
+        </p>
+        <div class="flex gap-3">
+          <button type="button" data-consent="denied" class="flex-1 px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${decline}</button>
+          <button type="button" data-consent="granted" class="flex-1 px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${accept}</button>
+        </div>
+      </div>
+    `;
+    banner.querySelectorAll('[data-consent]').forEach((button) => {
+      button.addEventListener('click', () => this.choose(button.dataset.consent));
+    });
+    document.body.appendChild(banner);
+  },
+
+  // Lets visitors change their mind later, from the footer of any page.
+  addSettingsButton() {
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'block mx-auto mt-4 min-h-[44px] px-3 text-sm text-gray-400 underline hover:text-white';
+    button.textContent = this.text.settings;
+    button.addEventListener('click', () => {
+      this.showBanner();
+      document.querySelector('#analytics-consent [data-consent]')?.focus();
+    });
+    footer.appendChild(button);
+  },
+};
+
+// Reads "YYYY-MM-DD" as a day in the visitor's own time zone. new Date(text) would read it
+// as UTC, which is the previous day in the Americas.
+function parseLocalDate(value) {
+  const [year, month, day] = String(value).slice(0, 10).split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function formatLocalDate(date) {
+  const pad = (number) => String(number).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
 
 // Utility functions
 const utils = {
@@ -28,351 +162,231 @@ const utils = {
     return 'desktop';
   },
 
-  // Calculate baby age from birth date
-  calculateBabyAge(birthDate) {
-    const now = new Date();
-    const birth = new Date(birthDate);
-    const diffTime = Math.abs(now - birth);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    
-    const years = Math.floor(diffDays / 365);
-    const months = Math.floor((diffDays % 365) / 30);
-    const days = diffDays % 30;
-    
-    return { years, months, days };
-  },
-
-  // Format baby age for display
-  formatBabyAge(age) {
-    const parts = [];
-    if (age.years > 0) parts.push(`${age.years} year${age.years !== 1 ? 's' : ''}`);
-    if (age.months > 0) parts.push(`${age.months} month${age.months !== 1 ? 's' : ''}`);
-    if (age.days > 0) parts.push(`${age.days} day${age.days !== 1 ? 's' : ''}`);
-    
-    return parts.join(', ') || '0 days';
-  },
-
   // Enhanced Google Analytics 4 event tracking
   trackEvent(eventName, properties = {}) {
-    // Log to console for debugging (remove in production if needed)
-    console.log('📊 GA4 Event:', eventName, properties);
-    
-    // Send to Google Analytics 4
-    if (typeof gtag !== 'undefined') {
-      gtag('event', eventName, properties);
-    } else {
-      console.warn('⚠️ Google Analytics (gtag) not loaded. Event not tracked:', eventName);
-    }
+    // gtag exists only after the visitor has accepted analytics
+    if (typeof window.gtag === 'function') window.gtag('event', eventName, properties);
   },
   
-  // Enhanced download button tracking with more details
-  trackDownload(platform, location, userAgent = null) {
-    const detectedDevice = this.detectPlatform();
-    
-    this.trackEvent('download_app', {
-      // Primary metrics
-      platform: platform,                    // 'ios' or 'android'
-      button_location: location,             // 'hero', 'calculator', etc.
-      
-      // User context
-      detected_device: detectedDevice,       // What device user is on
-      user_agent: userAgent || navigator.userAgent.substring(0, 100),
-      
-      // Session info
-      page_url: window.location.href,
-      page_title: document.title,
-      timestamp: new Date().toISOString(),
-      
-      // For ecommerce tracking (app is free)
-      value: 0,
-      currency: 'USD',
-      
-      // Custom dimensions
-      is_mobile: /iPhone|iPad|iPod|Android/i.test(navigator.userAgent),
-      screen_width: window.innerWidth,
-      screen_height: window.innerHeight
-    });
-    
-    // Also track as a conversion event for easier GA4 reporting
-    this.trackEvent('download_button_click', {
-      platform: platform,
-      location: location
-    });
-  },
-
-  // Smooth scroll to element
-  scrollToElement(elementId) {
-    const element = document.getElementById(elementId);
-    if (element) {
-      element.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  }
 };
 
 // App initialization
-document.addEventListener('DOMContentLoaded', function() {
-  console.log('Magerly website loaded');
-  
-  // Initialize platform-specific download buttons
-  initDownloadButtons();
-  
-  // Initialize age calculator if present
-  initAgeCalculator();
-  
-  // Initialize smooth scrolling for navigation
-  initSmoothScrolling();
-  
-  // Initialize footer functionality
-  initFooter();
-  
-  // Add visual enhancements
-  addAppPreviewImages();
-  addInteractiveAnimations();
-  
-  // Initialize carousel
-  initCarousel();
-  
-  // Track page view
-  utils.trackEvent('page_view', {
-    page_title: document.title,
-    page_location: window.location.href
+document.addEventListener('DOMContentLoaded', () => {
+  // Each part starts on its own, so a failure in one does not stop the others
+  [
+    analytics.init.bind(analytics),
+    initDownloadLinks,
+    initAgeCalculator,
+    initSmoothScrolling,
+    initLanguageMenu,
+    initFooter,
+    initCarousel,
+  ].forEach((start) => {
+    try {
+      start();
+    } catch (error) {
+      console.error(error);
+    }
   });
 });
 
-// Add app preview images
-function addAppPreviewImages() {
-  const mockupContainer = document.querySelector('[role="img"][aria-label*="mockup"]');
-  if (mockupContainer) {
-    
-    // Replace placeholder with more detailed preview
-    mockupContainer.innerHTML = `
-      <div class="space-y-6">
-        <div class="text-center">
-          <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
-            M
-          </div>
-          <h3 class="text-xl font-bold text-gray-800 mb-2">Magerly App</h3>
-          <p class="text-sm text-gray-600 mb-6">Track • Learn • Celebrate</p>
-        </div>
-        
-        <div class="space-y-3 text-gray-700">
-          <div class="flex items-center space-x-3 p-2 bg-white rounded-lg shadow-sm cursor-pointer">
-            <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white text-lg" >📊</div>
-            <div class="flex-1">
-              <div class="font-semibold text-sm">Growth Tracking</div>
-              <div class="text-xs text-gray-600">Height, weight & milestones</div>
-            </div>
-            <div class="text-green-500 text-xs">✓</div>
-          </div>
-          
-          <div class="flex items-center space-x-3 p-2 bg-white rounded-lg shadow-sm cursor-pointer">
-            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-white text-lg" >🎯</div>
-            <div class="flex-1">
-              <div class="font-semibold text-sm">Smart Reminders</div>
-              <div class="text-xs text-gray-600">Never miss important stages</div>
-            </div>
-            <div class="text-blue-500 text-xs">NEW</div>
-          </div>
-          
-          <div class="flex items-center space-x-3 p-2 bg-white rounded-lg shadow-sm cursor-pointer">
-            <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center text-white text-lg" >📸</div>
-            <div class="flex-1">
-              <div class="font-semibold text-sm">Memory Timeline</div>
-              <div class="text-xs text-gray-600">Photos & precious moments</div>
-            </div>
-            <div class="text-purple-500 text-xs">❤️</div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-}
-
-// Add more interactive animations throughout the site
-function addInteractiveAnimations() {
-  // Functionality disabled - no animations
-}
-
-// Enhanced download button functionality with smart device detection
-function initDownloadButtons() {
+// Download links lead to the store buttons at the top of the home page.
+// On a phone they open its own store directly.
+function initDownloadLinks() {
   const platform = utils.detectPlatform();
+  const storeUrl = { ios: CONFIG.appStoreUrl, android: CONFIG.playStoreUrl }[platform];
   
-  // Initialize smart app store buttons
-  initSmartAppStoreButtons(platform);
-  
-  // Initialize all download buttons with click handlers
-  const downloadButtons = document.querySelectorAll('[data-download-button]');
-  
-  downloadButtons.forEach(button => {
-    button.addEventListener('click', function(e) {
-      e.preventDefault();
-      
-      const buttonPlatform = button.dataset.platform || platform;
-      let downloadUrl;
-      let storeName;
-      
-      if (buttonPlatform === 'ios') {
-        downloadUrl = CONFIG.appStoreUrl;
-        storeName = 'App Store';
-      } else if (buttonPlatform === 'android') {
-        downloadUrl = CONFIG.playStoreUrl;
-        storeName = 'Play Store';
-      } else {
-        // Generic button - choose based on detected platform
-        if (platform === 'ios') {
-          downloadUrl = CONFIG.appStoreUrl;
-          storeName = 'App Store';
-        } else if (platform === 'android') {
-          downloadUrl = CONFIG.playStoreUrl;
-          storeName = 'Play Store';
-        } else {
-        downloadUrl = CONFIG.appStoreUrl;
-        storeName = 'App Store';
-        }
-      }
-      
-      // Track download button click
-      utils.trackEvent('download_button_click', {
-        platform: buttonPlatform,
-        detected_platform: platform,
-        store: storeName,
-        button_location: button.dataset.location || 'unknown'
-      });
-      
-      // Open store in new tab
-      window.open(downloadUrl, '_blank', 'noopener,noreferrer');
-    });
-  });
-}
-
-function initSmartAppStoreButtons(platform) {
-  const iosBtn = document.getElementById('ios-download-btn');
-  const androidBtn = document.getElementById('android-download-btn');
-  const genericBtn = document.getElementById('generic-download-btn');
-  
-  if (!iosBtn || !androidBtn || !genericBtn) return;
-  
-  // App Store URLs
-  const IOS_APP_URL = 'https://apps.apple.com/app/magerly/id6738126809';
-  const ANDROID_APP_URL = 'https://play.google.com/store/apps/details?id=com.xxdsv.GrowingTogether';
-  
-  // Add click handlers to open app stores with enhanced tracking
-  iosBtn.addEventListener('click', function() {
-    const location = this.dataset.location || 'unknown';
-    
-    // Enhanced tracking
-    utils.trackDownload('ios', location);
-    
-    // Legacy tracking for backwards compatibility
-    utils.trackEvent('download_button_click', {
-      platform: 'ios',
-      location: location,
-      button_id: this.id
-    });
-    
-    // Open App Store
-    window.open(IOS_APP_URL, '_blank');
-  });
-  
-  androidBtn.addEventListener('click', function() {
-    const location = this.dataset.location || 'unknown';
-    
-    // Enhanced tracking
-    utils.trackDownload('android', location);
-    
-    // Legacy tracking for backwards compatibility
-    utils.trackEvent('download_button_click', {
-      platform: 'android',
-      location: location,
-      button_id: this.id
-    });
-    
-    // Open Google Play
-    window.open(ANDROID_APP_URL, '_blank');
-  });
-  
-  genericBtn.addEventListener('click', function() {
-    // Redirect to appropriate store based on device
-    const detectedPlatform = utils.detectPlatform();
-    const url = detectedPlatform === 'ios' ? IOS_APP_URL : 
-                detectedPlatform === 'android' ? ANDROID_APP_URL : 
-                IOS_APP_URL; // Default to iOS
-    
-    const location = 'generic';
-    
-    // Enhanced tracking
-    utils.trackDownload(detectedPlatform, location);
-    
-    // Legacy tracking
-    utils.trackEvent('download_button_click', {
-      platform: detectedPlatform,
-      location: location,
-      button_id: this.id
-    });
-    
-    // Open store
-    window.open(url, '_blank');
-  });
-  
-  // Smart display logic based on platform
-  if (platform === 'ios') {
-    // Show iOS button prominently, hide others
-    iosBtn.classList.remove('hidden');
-    iosBtn.classList.add('primary-cta');
-    androidBtn.classList.add('hidden');
-    genericBtn.classList.add('hidden');
-    
-    // Add priority styling
-    iosBtn.classList.add('ring-2', 'ring-yellow-400', 'ring-opacity-50');
-    
-    // Update iOS button text for emphasis
-    const iosText = iosBtn.querySelector('.text-lg');
-    if (iosText) iosText.textContent = 'App Store';
-    
-  } else if (platform === 'android') {
-    // Show Android button prominently, hide others
-    androidBtn.classList.remove('hidden');
-    androidBtn.classList.add('primary-cta');
-    iosBtn.classList.add('hidden');
-    genericBtn.classList.add('hidden');
-    
-    // Add priority styling
-    androidBtn.classList.add('ring-2', 'ring-yellow-400', 'ring-opacity-50');
-    
-    // Update Android button text for emphasis
-    const androidText = androidBtn.querySelector('.text-lg');
-    if (androidText) androidText.textContent = 'Google Play';
-    
-  } else {
-    // Desktop - show both buttons equally
-    if (window.innerWidth >= 640) { // sm breakpoint
-      iosBtn.classList.remove('hidden');
-      androidBtn.classList.remove('hidden');
-      genericBtn.classList.add('hidden');
-    } else {
-      // Mobile fallback - show generic button
-      iosBtn.classList.add('hidden');
-      androidBtn.classList.add('hidden');
-      genericBtn.classList.remove('hidden');
+  document.querySelectorAll('[data-download-button]').forEach((link) => {
+    if (storeUrl && !link.dataset.platform) {
+      link.href = storeUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
     }
-  }
-  
-  // Add accessibility labels
-  iosBtn.setAttribute('aria-label', 'Download Magerly on the App Store for iPhone and iPad');
-  androidBtn.setAttribute('aria-label', 'Get Magerly on Google Play for Android devices');
-  genericBtn.setAttribute('aria-label', 'Download Magerly mobile app for your device');
-
+    
+    link.addEventListener('click', () => {
+      utils.trackEvent('download_button_click', {
+        platform: link.dataset.platform || platform,
+        detected_platform: platform,
+        button_location: link.dataset.location || 'unknown',
+      });
+    });
+  });
 }
 
-function getVisibleButtons(buttons) {
-  return buttons
-    .filter(btn => !btn.classList.contains('hidden'))
-    .map(btn => btn.id)
-    .join(',');
-}
+// Icons for the calculator results, drawn like the ones in the page
+const ICONS = {
+  smile: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.2 4.2 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  move: '<circle cx="12" cy="4.5" r="2"/><path d="M12 8.5v5.5M12 14l-3.5 6.5M12 14l3.5 6.5M6.5 10l5.5-1.5 5.5 1.5"/>',
+  speech: '<path d="M4.5 5h15a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H12l-5 4v-4H4.5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
+  list: '<path d="M4 6.5L5.5 8 8 5M4 13l1.5 1.5L8 11.5M4 19.5L5.5 21 8 18M12 6.5h8M12 13h8M12 19.5h8"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+};
+const icon = (name, size) =>
+  `<svg class="${size} flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+// Text of the age calculator. English milestone names, descriptions and tips are in the
+// class below; the Russian ones are here under the English name.
+const plural = (locale, forms) => {
+  const rules = new Intl.PluralRules(locale);
+  return (count) => `${count} ${forms[rules.select(count)] || forms.other}`;
+};
+
+const CALCULATOR_TEXT = {
+  en: {
+    years: plural('en', { one: 'year', other: 'years' }),
+    months: plural('en', { one: 'month', other: 'months' }),
+    weeks: plural('en', { one: 'week', other: 'weeks' }),
+    days: plural('en', { one: 'day', other: 'days' }),
+    and: 'and',
+    bornToday: 'Born today',
+    totalDays: (days) => `${days} old`,
+    nextMilestone: 'Next milestone',
+    invalidDate: 'Enter the full birth date: day, month and year.',
+    futureDate: 'This date is in the future. Enter the day your baby was born.',
+    tooOld: 'This calculator works for children up to 5 years old.',
+    recalculate: 'Recalculate',
+    saved: 'The date is saved on this device for your next visit.',
+    changeDate: 'Change date',
+    clearData: 'Delete date',
+    cleared: 'The date was deleted.',
+    noMilestones: 'We have no typical milestones for this age. Every child develops at their own pace.',
+    likelyAchieved: 'Typical now',
+    comingSoon: 'Coming next',
+    ownPace: 'These are typical ages, not a test. If something worries you, ask your doctor.',
+    showTips: 'Show tips',
+    howToEncourage: 'How you can help:',
+    defaultTip:
+      'Every baby develops at their own pace. Give your baby love, encouragement and activities that fit the age.',
+    messages: {
+      underSixMonths: 'A good time to start: record milestones from the very first weeks.',
+      underOneYear: 'A lot changes this year. See which skills to look for each week.',
+      underTwoYears: "Follow your toddler's growth and celebrate every achievement.",
+      older: 'You can look back at the first two years week by week.',
+    },
+    milestones: {},
+  },
+  ru: {
+    years: plural('ru', { one: 'год', few: 'года', many: 'лет', other: 'года' }),
+    months: plural('ru', { one: 'месяц', few: 'месяца', many: 'месяцев', other: 'месяца' }),
+    weeks: plural('ru', { one: 'неделя', few: 'недели', many: 'недель', other: 'недели' }),
+    days: plural('ru', { one: 'день', few: 'дня', many: 'дней', other: 'дня' }),
+    and: 'и',
+    bornToday: 'Родился сегодня',
+    totalDays: (days) => `Всего ${days}`,
+    nextMilestone: 'Следующая веха',
+    invalidDate: 'Введите дату рождения полностью: день, месяц и год.',
+    futureDate: 'Эта дата еще не наступила. Введите день, когда родился малыш.',
+    tooOld: 'Калькулятор рассчитан на детей до 5 лет.',
+    recalculate: 'Пересчитать',
+    saved: 'Дата сохранена на этом устройстве до следующего раза.',
+    changeDate: 'Изменить дату',
+    clearData: 'Удалить дату',
+    cleared: 'Дата удалена.',
+    noMilestones: 'Для этого возраста у нас нет типичных навыков. Каждый ребенок развивается в своем темпе.',
+    likelyAchieved: 'Обычно сейчас',
+    comingSoon: 'Дальше',
+    ownPace: 'Это обычные сроки, а не экзамен. Если что-то беспокоит, спросите врача.',
+    showTips: 'Советы',
+    howToEncourage: 'Как помочь:',
+    defaultTip: 'Каждый малыш развивается в своем темпе. Дарите ему любовь, поддержку и подходящие по возрасту занятия.',
+    messages: {
+      underSixMonths: 'Хорошее время начать: отмечайте навыки с первых недель.',
+      underOneYear: 'В этот год меняется многое. Смотрите, каких навыков ждать на каждой неделе.',
+      underTwoYears: 'Следите за ростом малыша и радуйтесь каждому достижению.',
+      older: 'Можно вернуться к первым двум годам неделя за неделей.',
+    },
+    milestones: {
+      'First Smiles': {
+        title: 'Первые улыбки',
+        description: 'Малыш улыбается в ответ и радуется знакомым лицам.',
+        ageRange: '6-8 недель',
+        tip: 'Чаще разговаривайте с малышом, смотрите ему в глаза и улыбайтесь. Играйте в «ку-ку» и радуйтесь его попыткам улыбнуться.',
+      },
+      'Head Control': {
+        title: 'Удержание головы',
+        description: 'Малыш ровно держит голову, когда его поддерживают, и во время игр на животе.',
+        ageRange: '2-4 месяца',
+        tip: 'Чаще выкладывайте малыша на живот под присмотром. Поддерживайте его во время кормления и игр, чтобы мышцы шеи крепли.',
+      },
+      'Rolling Over': {
+        title: 'Перевороты',
+        description: 'Малыш учится переворачиваться с живота на спину, а затем со спины на живот.',
+        ageRange: '4-6 месяцев',
+        tip: 'Выкладывайте малыша на живот и кладите интересные игрушки чуть дальше, чем он может достать. Всегда будьте рядом и выбирайте безопасную поверхность.',
+      },
+      'Sitting Supported': {
+        title: 'Сидение с поддержкой',
+        description: 'Малыш сидит с опорой и хорошо держит равновесие.',
+        ageRange: '4-7 месяцев',
+        tip: 'Во время тренировок поддерживайте малыша подушками. Показывайте игрушки на уровне глаз, чтобы развивать равновесие и мышцы туловища.',
+      },
+      Babbling: {
+        title: 'Лепет',
+        description: 'Малыш соединяет согласные и гласные: «ба-ба», «да-да».',
+        ageRange: '5-8 месяцев',
+        tip: 'Отвечайте на лепет, повторяйте звуки малыша и предлагайте новые. Читайте вместе и рассказывайте, что вы делаете.',
+      },
+      'Sitting Independently': {
+        title: 'Самостоятельное сидение',
+        description: 'Малыш сидит без поддержки по несколько минут.',
+        ageRange: '6-9 месяцев',
+        tip: 'Устраивайте короткие тренировки, положив игрушки рядом. Не торопитесь и радуйтесь даже небольшим успехам.',
+      },
+      Crawling: {
+        title: 'Ползание',
+        description: 'Малыш передвигается на четвереньках, по-пластунски или сидя.',
+        ageRange: '7-11 месяцев',
+        tip: 'Подготовьте безопасное место для ползания и кладите любимые игрушки чуть дальше. Опуститесь на пол и ползайте вместе!',
+      },
+      'Pulling to Stand': {
+        title: 'Вставание у опоры',
+        description: 'Малыш встает на ноги, держась за мебель.',
+        ageRange: '8-12 месяцев',
+        tip: 'Пусть рядом будет устойчивая мебель подходящей высоты. Закройте острые углы и сделайте место безопасным на случай падений.',
+      },
+      'First Words': {
+        title: 'Первые слова',
+        description: 'Малыш осознанно говорит первые слова, например «мама» или «папа».',
+        ageRange: '10-14 месяцев',
+        tip: 'Чаще повторяйте слова, отвечайте на попытки общаться и читайте каждый день. Называйте предметы и действия в течение дня.',
+      },
+      Walking: {
+        title: 'Ходьба',
+        description: 'Малыш делает первые самостоятельные шаги без поддержки.',
+        ageRange: '12-18 месяцев',
+        tip: 'Поощряйте ходьбу вдоль мебели, дайте устойчивую игрушку-каталку и следите, чтобы пол был безопасным. Не используйте ходунки.',
+      },
+      'Two-Word Phrases': {
+        title: 'Фразы из двух слов',
+        description: 'Малыш соединяет два слова, чтобы сказать, чего он хочет, например «дай пить».',
+        ageRange: '18-24 месяца',
+        tip: 'Дополняйте отдельные слова малыша описаниями. Читайте книги с простыми предложениями и повторяйте ключевые фразы.',
+      },
+      Running: {
+        title: 'Бег',
+        description: 'Малыш уверенно бегает и редко падает.',
+        ageRange: '20-30 месяцев',
+        tip: 'Найдите безопасные места для подвижных игр. Ходите в парки и на открытые площадки, где можно бегать и развивать координацию.',
+      },
+      'Potty Training': {
+        title: 'Приучение к горшку',
+        description: 'Малыш показывает готовность к горшку и может сообщить о своих потребностях.',
+        ageRange: '24-36 месяцев',
+        tip: 'Следите за признаками готовности, придерживайтесь режима и спокойно относитесь к неудачам. Радуйтесь маленьким успехам!',
+      },
+      'Playing with Others': {
+        title: 'Игры с другими детьми',
+        description: 'Ребенок играет вместе с другими детьми и делится игрушками.',
+        ageRange: '30-42 месяца',
+        tip: 'Устраивайте встречи с детьми, ходите на площадки и показывайте на своем примере, как делиться и помогать. Хвалите за дружелюбие.',
+      },
+    },
+  },
+};
+
+const scrollMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 // Enhanced Age Calculator with Milestones
 class BabyAgeCalculator {
@@ -381,50 +395,62 @@ class BabyAgeCalculator {
     this.birthDateInput = document.getElementById('baby-birth-date');
     this.resultsContainer = document.getElementById('age-calculator-results');
     this.errorContainer = document.getElementById('birth-date-error');
-    this.returnVisitorWelcome = document.getElementById('return-visitor-welcome');
     
-    this.milestoneDatabase = this.loadMilestoneDatabase();
+    this.text = document.documentElement.lang === 'ru' ? CALCULATOR_TEXT.ru : CALCULATOR_TEXT.en;
+    this.milestoneDatabase = this.loadMilestoneDatabase().map((milestone) => {
+      const translation = this.text.milestones[milestone.title];
+      return { ...milestone, tip: this.getMilestoneTips(milestone.title), ...translation };
+    });
     this.init();
   }
   
   init() {
     if (!this.form || !this.birthDateInput) return;
     
+    // Our own messages are in the page's language; the browser's may not be
+    this.form.noValidate = true;
     this.form.addEventListener('submit', this.handleSubmit.bind(this));
-    this.birthDateInput.addEventListener('change', this.handleDateChange.bind(this));
+    this.birthDateInput.addEventListener('input', () => this.showError(''));
     
-    // Load stored data for returning visitors
-    this.loadStoredData();
+    this.birthDateInput.min = formatLocalDate(this.earliestDate());
+    this.birthDateInput.max = formatLocalDate(new Date());
     
-    // Set max date to today
-    this.birthDateInput.max = new Date().toISOString().split('T')[0];
+    this.restoreSavedDate();
+  }
+  
+  earliestDate() {
+    const today = new Date();
+    return new Date(today.getFullYear() - 5, today.getMonth(), today.getDate());
   }
   
   handleSubmit(event) {
     event.preventDefault();
     
-    const birthDate = new Date(this.birthDateInput.value);
-    if (this.validateDate(birthDate)) {
-      this.showLoadingState();
-      
-      // Add small delay for better UX
-      setTimeout(() => {
-        const age = this.calculatePreciseAge(birthDate);
-        this.displayResults(age);
-        this.storeData(birthDate);
-        this.trackCalculatorUsage(age);
-      }, 300);
+    const birthDate = parseLocalDate(this.birthDateInput.value);
+    const error = this.getDateError(birthDate);
+    this.showError(error);
+    if (error) {
+      this.resultsContainer.classList.add('hidden');
+      this.birthDateInput.focus();
+      return;
     }
+    
+    this.displayResults(birthDate);
+    this.announce(
+      ['baby-age-display', 'next-milestone-preview']
+        .map((id) => document.getElementById(id)?.textContent)
+        .filter(Boolean)
+        .join('. ')
+    );
+    this.playEntrance();
+    this.resultsContainer.scrollIntoView({ behavior: scrollMotion(), block: 'nearest' });
+    utils.trackEvent('calculator_used');
   }
   
-  handleDateChange() {
-    // Hide error when user starts typing
-    this.hideError();
-    
-    // Hide return visitor welcome
-    if (this.returnVisitorWelcome) {
-      this.returnVisitorWelcome.classList.add('hidden');
-    }
+  // Read out by screen readers
+  announce(message) {
+    const status = document.getElementById('age-calculator-status');
+    if (status) status.textContent = message;
   }
   
   calculatePreciseAge(birthDate) {
@@ -432,8 +458,10 @@ class BabyAgeCalculator {
     const birth = new Date(birthDate);
     
     // Calculate total days
-    const diffTime = today - birth;
-    const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    // Compare calendar days, so clock changes do not add or lose a day
+    const dayNumber = (date) =>
+      Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / (1000 * 60 * 60 * 24);
+    const totalDays = dayNumber(today) - dayNumber(birth);
     
     // Calculate years, months, days
     let years = today.getFullYear() - birth.getFullYear();
@@ -443,7 +471,8 @@ class BabyAgeCalculator {
     if (days < 0) {
       months--;
       const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-      days += prevMonth.getDate();
+      // Born on the 31st, last month was shorter
+      days = Math.max(0, days + prevMonth.getDate());
     }
     
     if (months < 0) {
@@ -464,147 +493,62 @@ class BabyAgeCalculator {
     };
   }
   
-  validateDate(date) {
-    const today = new Date();
-    const fiveYearsAgo = new Date();
-    fiveYearsAgo.setFullYear(today.getFullYear() - 5);
-    
-    if (isNaN(date.getTime())) {
-      this.showError('Please enter a valid birth date');
-      return false;
-    }
-    
-    if (date > today) {
-      this.showError('Birth date cannot be in the future');
-      return false;
-    }
-    
-    if (date < fiveYearsAgo) {
-      this.showError('This calculator is designed for babies up to 5 years old');
-      return false;
-    }
-    
-    this.hideError();
-    return true;
+  getDateError(date) {
+    if (isNaN(date.getTime())) return this.text.invalidDate;
+    if (date > new Date()) return this.text.futureDate;
+    if (date < this.earliestDate()) return this.text.tooOld;
+    return '';
   }
   
-  showLoadingState() {
-    const button = document.getElementById('calculate-baby-age');
-    const icon = document.getElementById('calculate-icon');
-    const text = document.getElementById('calculate-text');
-    
-    if (button && icon && text) {
-      button.disabled = true;
-      icon.textContent = '⏳';
-      text.textContent = 'Calculating...';
-    }
-  }
-  
-  displayResults(age) {
-    // Store age globally for CTA tracking
-    window.calculatedAge = age;
-    
-    // Hide return visitor welcome
-    if (this.returnVisitorWelcome) {
-      this.returnVisitorWelcome.classList.add('hidden');
-    }
-    
-    // Reset button state
+  displayResults(birthDate) {
+    const age = this.calculatePreciseAge(birthDate);
     this.resetButtonState();
-    
-    // Format age display
     this.updateAgeDisplay(age);
-    
-    // Display relevant milestones
     this.displayMilestones(age);
-    
-    // Update personalized message
     this.updatePersonalizedMessage(age);
     
-    // Add data management options
-    this.addDataManagementOptions();
+    // Say the date is saved only when it is: private browsing can block storage
+    document.getElementById('data-management-options')?.remove();
+    if (this.storeData(birthDate)) this.addDataManagementOptions();
     
-    // Show results with enhanced animation
     this.resultsContainer.classList.remove('hidden');
-    this.resultsContainer.classList.add('animate-fade-in-up');
-    
-    // Add celebration animation for new calculations
-    this.showCelebrationAnimation();
-    
-    // Scroll to results
-    setTimeout(() => {
-      this.resultsContainer.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'nearest' 
-      });
-    }, 100);
   }
   
   addDataManagementOptions() {
-    // Add change date and clear data options
-    const existingOptions = document.getElementById('data-management-options');
-    if (existingOptions) {
-      existingOptions.remove();
-    }
-    
     const optionsDiv = document.createElement('div');
     optionsDiv.id = 'data-management-options';
-    optionsDiv.className = 'mt-4 p-3 bg-gray-50 rounded-lg border-l-4 border-blue-400';
+    optionsDiv.className = 'mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200';
     optionsDiv.innerHTML = `
-      <div class="flex items-center justify-between">
-        <div class="flex items-center space-x-2 text-sm text-gray-700">
-          <span>💾</span>
-          <span>We've saved your baby's birthday for next time</span>
-        </div>
-        <div class="flex items-center space-x-3">
-          <button onclick="document.getElementById('baby-birth-date').focus(); document.getElementById('baby-birth-date').select()" 
-                  class="text-blue-600 hover:text-blue-800 text-xs underline transition-colors">
-            Change Date
-          </button>
-          <button onclick="window.babyAgeCalculator?.clearStoredData()" 
-                  class="text-red-600 hover:text-red-800 text-xs underline transition-colors"
-                  title="Clear saved data and start fresh">
-            Clear Data
-          </button>
+      <div class="flex flex-wrap items-center justify-between gap-x-4">
+        <p class="text-sm text-gray-700">${this.text.saved}</p>
+        <div class="flex flex-wrap gap-x-4">
+          <button type="button" data-action="change" class="min-h-[44px] text-primary-700 text-sm underline">${this.text.changeDate}</button>
+          <button type="button" data-action="clear" class="min-h-[44px] text-red-700 text-sm underline">${this.text.clearData}</button>
         </div>
       </div>
     `;
     
     this.resultsContainer.appendChild(optionsDiv);
-    
-    // Make calculator instance globally accessible
-    window.babyAgeCalculator = this;
+    optionsDiv.querySelector('[data-action="change"]').addEventListener('click', () => this.birthDateInput.focus());
+    optionsDiv.querySelector('[data-action="clear"]').addEventListener('click', () => this.clearStoredData());
   }
   
-  showCelebrationAnimation() {
-    // Create floating confetti-style elements
-    const celebrations = ['🎉', '✨', '🌟', '💫', '🎊'];
-    const calculatorSection = document.getElementById('age-calculator');
+  // Plays the entrance only after a click, not when a saved date is restored
+  playEntrance() {
+    this.resultsContainer.classList.remove('is-new');
+    void this.resultsContainer.offsetWidth; // restarts it when the date is changed
+    this.resultsContainer.classList.add('is-new');
+  }
+  
+  formatAge(age) {
+    const { years, months, weeks, days, and, bornToday } = this.text;
+    const join = (...parts) => parts.filter(Boolean).join(` ${and} `);
+    const fullWeeks = Math.floor(age.days / 7);
     
-    for (let i = 0; i < 5; i++) {
-      setTimeout(() => {
-        const emoji = celebrations[Math.floor(Math.random() * celebrations.length)];
-        const element = document.createElement('div');
-        element.textContent = emoji;
-        element.className = 'fixed text-2xl pointer-events-none z-10';
-        element.style.left = Math.random() * 100 + '%';
-        element.style.top = '50%';
-        element.style.transform = 'translateY(-50%)';
-        
-        calculatorSection.appendChild(element);
-        
-        // Animate and remove
-        setTimeout(() => {
-          element.style.transition = 'all 2s ease-out';
-          element.style.transform = 'translateY(-200px) scale(0.3)';
-          element.style.opacity = '0';
-          
-          setTimeout(() => {
-            element.remove();
-          }, 2000);
-        }, 100);
-      }, i * 200);
-    }
+    if (age.years > 0) return join(years(age.years), age.months > 0 && months(age.months));
+    if (age.months > 0) return join(months(age.months), age.days > 7 && weeks(fullWeeks));
+    if (age.days >= 7) return join(weeks(fullWeeks), age.days % 7 > 0 && days(age.days % 7));
+    return age.days > 0 ? days(age.days) : bornToday;
   }
   
   updateAgeDisplay(age) {
@@ -614,43 +558,15 @@ class BabyAgeCalculator {
     
     if (!ageDisplay || !exactAgeDisplay) return;
     
-    // Format main age text
-    let ageText = '';
-    if (age.years > 0) {
-      ageText = `${age.years} year${age.years !== 1 ? 's' : ''}`;
-      if (age.months > 0) {
-        ageText += ` and ${age.months} month${age.months !== 1 ? 's' : ''}`;
-      }
-    } else if (age.months > 0) {
-      ageText = `${age.months} month${age.months !== 1 ? 's' : ''}`;
-      if (age.days > 7) {
-        const weeks = Math.floor(age.days / 7);
-        ageText += ` and ${weeks} week${weeks !== 1 ? 's' : ''}`;
-      }
-    } else if (age.days > 0) {
-      if (age.days === 1) {
-        ageText = '1 day';
-      } else if (age.days < 7) {
-        ageText = `${age.days} days`;
-      } else {
-        const weeks = Math.floor(age.days / 7);
-        const remainingDays = age.days % 7;
-        ageText = `${weeks} week${weeks !== 1 ? 's' : ''}`;
-        if (remainingDays > 0) {
-          ageText += ` and ${remainingDays} day${remainingDays !== 1 ? 's' : ''}`;
-        }
-      }
-    } else {
-      ageText = 'Just born today! 🎉';
-    }
+    ageDisplay.textContent = this.formatAge(age);
+    exactAgeDisplay.textContent = age.totalDays ? this.text.totalDays(this.text.days(age.totalDays)) : '';
     
-    ageDisplay.textContent = ageText;
-    exactAgeDisplay.textContent = `That's ${age.totalDays} day${age.totalDays !== 1 ? 's' : ''} of precious moments!`;
-    
-    // Show next milestone preview
+    // Older children have no next milestone, so clear the one from an earlier date
     const nextMilestone = this.getNextMilestone(age.totalMonths);
-    if (nextMilestone && nextMilestonePreview) {
-      nextMilestonePreview.textContent = `Next milestone: ${nextMilestone.title} (${nextMilestone.ageRange})`;
+    if (nextMilestonePreview) {
+      nextMilestonePreview.textContent = nextMilestone
+        ? `${this.text.nextMilestone}: ${nextMilestone.title} (${nextMilestone.ageRange})`
+        : '';
     }
   }
   
@@ -663,60 +579,43 @@ class BabyAgeCalculator {
     if (relevantMilestones.length === 0) {
       milestoneContent.innerHTML = `
         <div class="text-center py-8 text-gray-500">
-          <div class="text-4xl mb-4">🌟</div>
-          <p>Every baby develops at their own pace. Keep celebrating the small moments!</p>
+          <p>${this.text.noMilestones}</p>
         </div>
       `;
       return;
     }
     
     milestoneContent.innerHTML = relevantMilestones.map((milestone, index) => `
-      <div class="milestone-card border-l-4 border-primary-400 bg-white p-4 rounded-r-lg shadow-sm cursor-pointer group"
-           
-           onclick="this.classList.toggle('expanded')">
-        <div class="flex items-start space-x-3">
-          <div class="text-2xl mt-1 group-hover:animate-bounce">${milestone.emoji}</div>
+      <div style="--order: ${index}" class="milestone-card relative border border-primary-200 bg-white p-4 rounded-lg shadow-sm group">
+        <div class="flex items-start space-x-4">
+          <span class="icon-tile tone-${milestone.tone}">${icon(milestone.icon, 'w-6 h-6')}</span>
           <div class="flex-1">
-            <h5 class="font-semibold text-gray-900 mb-1 group-hover:text-primary-600 transition-colors">${milestone.title}</h5>
+            <h3 id="milestone-title-${index}" class="font-semibold text-gray-900 mb-1 group-hover:text-primary-600 transition-colors">${milestone.title}</h3>
             <p class="text-gray-600 text-sm mb-2">${milestone.description}</p>
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-x-2">
               <span class="inline-block bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded-full font-medium">
                 ${milestone.ageRange}
               </span>
               <div class="flex items-center space-x-2">
                 ${milestone.isComplete ? 
-                  '<span class="text-green-600 text-xs font-medium">✓ Likely achieved</span>' : 
-                  '<span class="text-blue-600 text-xs font-medium">⏳ Coming soon</span>'
+                  `<span class="tone-grow inline-flex items-center gap-1 text-xs font-medium" style="color: var(--tone-ink)">${icon('check', 'milestone-check w-4 h-4')}${this.text.likelyAchieved}</span>` : 
+                  `<span class="tone-play inline-flex items-center gap-1 text-xs font-medium" style="color: var(--tone-ink)">${icon('clock', 'w-4 h-4')}${this.text.comingSoon}</span>`
                 }
-                <span class="text-gray-400 text-xs group-hover:text-primary-600 transition-colors">👆 Click for tips</span>
+                <button type="button" id="milestone-toggle-${index}" aria-expanded="false" aria-controls="milestone-tip-${index}"
+                        aria-labelledby="milestone-toggle-${index} milestone-title-${index}"
+                        class="milestone-toggle min-h-[44px] px-2 text-primary-700 text-sm font-medium underline underline-offset-2 after:absolute after:inset-0">${this.text.showTips}</button>
               </div>
             </div>
-            <div class="expanded-content hidden mt-3 p-3 bg-primary-50 rounded-lg border">
-              <h6 class="font-medium text-primary-800 mb-2">💡 How to encourage this milestone:</h6>
-              <p class="text-sm text-primary-700">${this.getMilestoneTips(milestone.title)}</p>
+            <div id="milestone-tip-${index}" class="expanded-content hidden relative mt-3 p-3 bg-primary-50 rounded-lg">
+              <h4 class="font-medium text-primary-800 mb-2">${this.text.howToEncourage}</h4>
+              <p class="text-sm text-primary-700">${milestone.tip}</p>
             </div>
           </div>
         </div>
       </div>
-    `).join('');
+    `).join('') + `<p class="text-sm text-gray-600">${this.text.ownPace}</p>`;
     
-    // Add click handlers for expanding milestone cards
-    setTimeout(() => {
-      document.querySelectorAll('.milestone-card').forEach(card => {
-        card.addEventListener('click', function() {
-          const expandedContent = this.querySelector('.expanded-content');
-          if (expandedContent.classList.contains('hidden')) {
-            expandedContent.classList.remove('hidden');
-            expandedContent.classList.add('animate-slide-down');
-            this.classList.add('expanded');
-          } else {
-            expandedContent.classList.add('hidden');
-            expandedContent.classList.remove('animate-slide-down');
-            this.classList.remove('expanded');
-          }
-        });
-      });
-    }, 500);
+    milestoneContent.querySelectorAll('.milestone-toggle').forEach(initDisclosure);
   }
   
   getMilestonesForAge(ageInMonths) {
@@ -748,29 +647,22 @@ class BabyAgeCalculator {
     const messageElement = document.getElementById('personalized-message');
     if (!messageElement) return;
     
-    let message = '';
-    if (age.totalMonths < 6) {
-      message = `Perfect timing! Track those precious early milestones and get expert guidance for your ${age.totalMonths}-month-old baby.`;
-    } else if (age.totalMonths < 12) {
-      message = `Your baby is in an exciting development phase! Get personalized insights for their ${age.totalMonths}-month milestones.`;
-    } else if (age.totalMonths < 24) {
-      message = `Toddler adventures ahead! Track your ${Math.floor(age.totalMonths/12)}-year-old's growth and celebrate every achievement.`;
-    } else {
-      message = `Keep celebrating your growing child! Get expert advice tailored for ${Math.floor(age.totalMonths/12)}-year-olds.`;
-    }
+    const { messages } = this.text;
+    let message = messages.older;
+    if (age.totalMonths < 6) message = messages.underSixMonths;
+    else if (age.totalMonths < 12) message = messages.underOneYear;
+    else if (age.totalMonths < 24) message = messages.underTwoYears;
     
     messageElement.textContent = message;
   }
   
   resetButtonState() {
     const button = document.getElementById('calculate-baby-age');
-    const icon = document.getElementById('calculate-icon');
     const text = document.getElementById('calculate-text');
     
-    if (button && icon && text) {
+    if (button && text) {
       button.disabled = false;
-      icon.textContent = '🎉';
-      text.textContent = 'Recalculate';
+      text.textContent = this.text.recalculate;
     }
   }
   
@@ -792,15 +684,16 @@ class BabyAgeCalculator {
       'Playing with Others': 'Arrange playdates, visit playgrounds, and model sharing and cooperation. Praise positive social interactions.'
     };
     
-    return tips[milestoneTitle] || 'Every baby develops at their own pace. Continue providing love, encouragement, and appropriate stimulation for healthy development.';
+    return tips[milestoneTitle] || this.text.defaultTip;
   }
   
   loadMilestoneDatabase() {
     return [
       {
         title: "First Smiles",
-        description: "Your baby should be showing social smiles and responding to familiar faces with joy.",
-        emoji: "😊",
+        description: "Your baby smiles back and responds to familiar faces with joy.",
+        icon: "smile",
+        tone: "play",
         ageRange: "6-8 weeks",
         minAgeMonths: 1.5,
         maxAgeMonths: 2
@@ -808,7 +701,8 @@ class BabyAgeCalculator {
       {
         title: "Head Control", 
         description: "Baby can hold their head steady when supported and during tummy time.",
-        emoji: "💪",
+        icon: "move",
+        tone: "grow",
         ageRange: "2-4 months",
         minAgeMonths: 2,
         maxAgeMonths: 4
@@ -816,7 +710,8 @@ class BabyAgeCalculator {
       {
         title: "Rolling Over",
         description: "Baby learns to roll from tummy to back, then back to tummy.",
-        emoji: "🤸‍♀️",
+        icon: "move",
+        tone: "grow",
         ageRange: "4-6 months", 
         minAgeMonths: 4,
         maxAgeMonths: 6
@@ -824,7 +719,8 @@ class BabyAgeCalculator {
       {
         title: "Sitting Supported",
         description: "Baby can sit with support and shows good balance when propped up.",
-        emoji: "🪑",
+        icon: "move",
+        tone: "grow",
         ageRange: "4-7 months",
         minAgeMonths: 4,
         maxAgeMonths: 7
@@ -832,7 +728,8 @@ class BabyAgeCalculator {
       {
         title: "Babbling",
         description: "Baby makes consonant-vowel combinations like 'ba-ba' or 'da-da'.",
-        emoji: "🗣️",
+        icon: "speech",
+        tone: "guide",
         ageRange: "5-8 months",
         minAgeMonths: 5,
         maxAgeMonths: 8
@@ -840,7 +737,8 @@ class BabyAgeCalculator {
       {
         title: "Sitting Independently", 
         description: "Baby can sit without support for several minutes at a time.",
-        emoji: "🧘‍♀️",
+        icon: "move",
+        tone: "grow",
         ageRange: "6-9 months",
         minAgeMonths: 6,
         maxAgeMonths: 9
@@ -848,7 +746,8 @@ class BabyAgeCalculator {
       {
         title: "Crawling",
         description: "Baby moves around by crawling, creeping, or bottom shuffling.",
-        emoji: "🐛",
+        icon: "move",
+        tone: "grow",
         ageRange: "7-11 months",
         minAgeMonths: 7,
         maxAgeMonths: 11
@@ -856,7 +755,8 @@ class BabyAgeCalculator {
       {
         title: "Pulling to Stand",
         description: "Baby pulls themselves up to standing position using furniture for support.",
-        emoji: "🧍‍♀️",
+        icon: "move",
+        tone: "grow",
         ageRange: "8-12 months", 
         minAgeMonths: 8,
         maxAgeMonths: 12
@@ -864,7 +764,8 @@ class BabyAgeCalculator {
       {
         title: "First Words",
         description: "Baby says their first meaningful words like 'mama' or 'dada' consistently.",
-        emoji: "👶",
+        icon: "speech",
+        tone: "guide",
         ageRange: "10-14 months",
         minAgeMonths: 10,
         maxAgeMonths: 14
@@ -872,7 +773,8 @@ class BabyAgeCalculator {
       {
         title: "Walking",
         description: "Baby takes their first independent steps without support.",
-        emoji: "👣",
+        icon: "move",
+        tone: "grow",
         ageRange: "12-18 months",
         minAgeMonths: 12,
         maxAgeMonths: 18
@@ -880,7 +782,8 @@ class BabyAgeCalculator {
       {
         title: "Two-Word Phrases",
         description: "Toddler combines two words to express needs, like 'more milk' or 'bye-bye'.",
-        emoji: "💬", 
+        icon: "speech",
+        tone: "guide", 
         ageRange: "18-24 months",
         minAgeMonths: 18,
         maxAgeMonths: 24
@@ -888,7 +791,8 @@ class BabyAgeCalculator {
       {
         title: "Running",
         description: "Toddler can run with confidence and rarely falls while moving fast.",
-        emoji: "🏃‍♀️",
+        icon: "move",
+        tone: "grow",
         ageRange: "20-30 months",
         minAgeMonths: 20,
         maxAgeMonths: 30
@@ -896,7 +800,8 @@ class BabyAgeCalculator {
       {
         title: "Potty Training",
         description: "Toddler shows readiness for potty training and can communicate their needs.",
-        emoji: "🚽",
+        icon: "list",
+        tone: "care",
         ageRange: "24-36 months",
         minAgeMonths: 24,
         maxAgeMonths: 36
@@ -904,7 +809,8 @@ class BabyAgeCalculator {
       {
         title: "Playing with Others",
         description: "Child engages in cooperative play and shares toys with other children.",
-        emoji: "🤝",
+        icon: "smile",
+        tone: "play",
         ageRange: "30-42 months",
         minAgeMonths: 30,
         maxAgeMonths: 42
@@ -914,141 +820,69 @@ class BabyAgeCalculator {
   
   storeData(birthDate) {
     try {
-      const data = {
-        birthDate: birthDate.toISOString(),
-        lastCalculated: new Date().toISOString(),
-        calculationCount: this.getCalculationCount() + 1
-      };
-      
-      localStorage.setItem('magerly_baby_data', JSON.stringify(data));
-      localStorage.setItem('magerly_calculator_used', Date.now().toString());
-    } catch (error) {
-      console.warn('Unable to store calculator data:', error);
+      localStorage.setItem('magerly_baby_data', JSON.stringify({ birthDate: formatLocalDate(birthDate) }));
+      return true;
+    } catch {
+      return false;
     }
   }
   
-  loadStoredData() {
-    try {
-      const storedData = localStorage.getItem('magerly_baby_data');
-      if (storedData) {
-        const data = JSON.parse(storedData);
-        const birthDate = new Date(data.birthDate);
-        
-        // Pre-fill the date input
-        this.birthDateInput.value = birthDate.toISOString().split('T')[0];
-        
-        // Show enhanced welcome message for returning visitors
-        if (this.returnVisitorWelcome && data.calculationCount > 0) {
-          this.showReturnVisitorExperience(data, birthDate);
-        }
-        
-        // Auto-calculate for seamless experience
-        if (data.calculationCount > 1) {
-          setTimeout(() => {
-            this.handleSubmit({ preventDefault: () => {} });
-          }, 1000);
-        }
-      }
-    } catch (error) {
-      console.warn('Unable to load stored calculator data:', error);
-    }
-  }
-  
-  showReturnVisitorExperience(data, birthDate) {
-    const age = this.calculatePreciseAge(birthDate);
-    const daysSinceLastCalc = Math.floor((Date.now() - new Date(data.lastCalculated)) / (1000 * 60 * 60 * 24));
-    
-    // Create enhanced welcome message
-    this.returnVisitorWelcome.innerHTML = `
-      <div class="flex items-start space-x-3">
-        <div class="text-2xl-gentle">👋</div>
-        <div class="flex-1">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-semibold text-green-800">Welcome back!</span>
-            <button onclick="this.closest('#return-visitor-welcome').classList.add('hidden'); document.getElementById('baby-birth-date').focus()" 
-                    class="text-green-600 hover:text-green-800 text-sm underline"
-                    aria-label="Change baby's birthday">
-              Change date
-            </button>
-          </div>
-          <p class="text-green-700 text-sm mb-2">
-            Your baby is now <strong>${this.formatAgeForWelcome(age)}</strong>
-            ${daysSinceLastCalc > 0 ? `(${daysSinceLastCalc} day${daysSinceLastCalc !== 1 ? 's' : ''} since your last visit!)` : ''}
-          </p>
-          <div class="flex items-center space-x-2 text-xs text-green-600">
-            <span>📊</span>
-            <span>Calculating updated milestones...</span>
-            <div class="animate-spin rounded-full h-3 w-3 border-b-2 border-green-600"></div>
-          </div>
-        </div>
-      </div>
-    `;
-    
-    this.returnVisitorWelcome.classList.remove('hidden');
-    
-    // Add slide-in animation
-    this.returnVisitorWelcome.classList.add('animate-slide-in-up');
-  }
-  
-  formatAgeForWelcome(age) {
-    if (age.years > 0) {
-      return `${age.years} year${age.years !== 1 ? 's' : ''} and ${age.months} month${age.months !== 1 ? 's' : ''} old`;
-    } else if (age.months > 0) {
-      return `${age.months} month${age.months !== 1 ? 's' : ''} old`;
-    } else {
-      return `${age.days} day${age.days !== 1 ? 's' : ''} old`;
-    }
-  }
-  
-  clearStoredData() {
+  removeStoredData() {
     try {
       localStorage.removeItem('magerly_baby_data');
       localStorage.removeItem('magerly_calculator_used');
-      if (this.returnVisitorWelcome) {
-        this.returnVisitorWelcome.classList.add('hidden');
-      }
-      this.birthDateInput.value = '';
-      this.resultsContainer.classList.add('hidden');
-      
-      // Show confirmation
-      const confirmation = document.createElement('div');
-      confirmation.className = 'fixed top-4 right-4 bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
-      confirmation.textContent = 'Data cleared! You can enter a new birthday.';
-      document.body.appendChild(confirmation);
-      
-      setTimeout(() => {
-        confirmation.remove();
-      }, 3000);
-      
-    } catch (error) {
-      console.warn('Unable to clear stored data:', error);
+    } catch {
+      // Storage is blocked, so nothing was saved
     }
   }
   
-  getCalculationCount() {
+  // Shows the saved result again, without moving the page
+  restoreSavedDate() {
+    let saved;
     try {
-      const storedData = localStorage.getItem('magerly_baby_data');
-      if (storedData) {
-        const data = JSON.parse(storedData);
-        return data.calculationCount || 0;
-      }
-    } catch (error) {
-      console.warn('Unable to get calculation count:', error);
+      saved = localStorage.getItem('magerly_baby_data');
+    } catch {
+      return;
     }
-    return 0;
+    if (!saved) return;
+    
+    let birthDate;
+    try {
+      birthDate = parseLocalDate(JSON.parse(saved).birthDate);
+    } catch {
+      birthDate = new Date(NaN);
+    }
+    
+    // Damaged, or the child is now over 5: start fresh
+    if (this.getDateError(birthDate)) {
+      this.removeStoredData();
+      return;
+    }
+    
+    this.birthDateInput.value = formatLocalDate(birthDate);
+    this.displayResults(birthDate);
+  }
+  
+  clearStoredData() {
+    this.removeStoredData();
+    this.birthDateInput.value = '';
+    this.resultsContainer.classList.add('hidden');
+    this.birthDateInput.focus();
+    this.announce(this.text.cleared);
+    
+    const confirmation = document.createElement('div');
+    confirmation.className = 'fixed top-4 inset-x-4 sm:left-auto bg-primary-700 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+    confirmation.setAttribute('aria-hidden', 'true');
+    confirmation.textContent = this.text.cleared;
+    document.body.appendChild(confirmation);
+    setTimeout(() => confirmation.remove(), 4000);
   }
   
   showError(message) {
-    if (this.errorContainer) {
-      this.errorContainer.textContent = message;
-      this.errorContainer.classList.remove('hidden');
-    }
-  }
-  
-  hideError() {
-    if (this.errorContainer) {
-      this.errorContainer.classList.add('hidden');
-    }
+    this.birthDateInput.setAttribute('aria-invalid', String(Boolean(message)));
+    if (!this.errorContainer) return;
+    this.errorContainer.textContent = message;
+    this.errorContainer.classList.toggle('hidden', !message);
   }
 }
 
@@ -1086,9 +920,6 @@ class NavigationController {
     // Initialize header scroll effects
     this.initScrollEffects();
     
-    // Initialize keyboard navigation
-    this.initKeyboardNavigation();
-    
   }
   
   initSmoothScrolling() {
@@ -1096,22 +927,25 @@ class NavigationController {
   
   navLinks.forEach(link => {
       link.addEventListener('click', (e) => {
-      e.preventDefault();
+        // Leave Ctrl, Shift and Cmd clicks to the browser
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         
         const targetId = link.getAttribute('href').substring(1);
         const targetElement = document.getElementById(targetId);
         
         if (targetElement) {
+          e.preventDefault();
+          
           // Close mobile menu if open
           this.closeMobileMenu();
           
           // Smooth scroll to target
           const headerHeight = this.header ? this.header.offsetHeight : 0;
-          const targetPosition = targetElement.offsetTop - headerHeight - 20;
+          const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
           
           window.scrollTo({
             top: targetPosition,
-            behavior: 'smooth'
+            behavior: scrollMotion()
           });
           
           // Update URL hash without jumping
@@ -1140,6 +974,8 @@ class NavigationController {
     this.mobileMenuButton.addEventListener('click', () => {
       this.toggleMobileMenu();
     });
+    
+    this.trapFocus();
     
     // Close menu when clicking outside
     this.mobileMenu.addEventListener('click', (e) => {
@@ -1186,8 +1022,8 @@ class NavigationController {
     this.mobileMenuButton.setAttribute('aria-expanded', 'true');
     this.isMenuOpen = true;
     
-    // Trap focus in mobile menu
-    this.trapFocus();
+    // Focus the first control when the menu opens
+    setTimeout(() => this.mobileMenu.querySelector('a, button')?.focus(), 100);
     
     // Track menu open
     utils.trackEvent('mobile_menu_opened');
@@ -1211,9 +1047,6 @@ class NavigationController {
     );
     const firstElement = focusableElements[0];
     const lastElement = focusableElements[focusableElements.length - 1];
-    
-    // Focus first element when menu opens
-    setTimeout(() => firstElement?.focus(), 100);
     
     // Handle tab navigation within menu
     this.mobileMenu.addEventListener('keydown', (e) => {
@@ -1292,18 +1125,40 @@ class NavigationController {
     sections.forEach(section => observer.observe(section));
   }
 
-  initKeyboardNavigation() {
-    const navLinks = document.querySelectorAll('nav a');
+}
 
-    navLinks.forEach(link => {
-      link.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          link.click();
-        }
-      });
-    });
-  }
+// A button that shows or hides the element named in its aria-controls
+function initDisclosure(button) {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  if (!panel) return;
+  
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('hidden', !open);
+  });
+}
+
+function initLanguageMenu() {
+  const selector = document.getElementById('language-selector');
+  const toggle = document.getElementById('language-toggle');
+  if (!selector || !toggle) return;
+  
+  initDisclosure(toggle);
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !selector.contains(e.target)) toggle.click();
+  });
+  selector.addEventListener('focusout', (e) => {
+    if (isOpen() && e.relatedTarget && !selector.contains(e.relatedTarget)) toggle.click();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      toggle.click();
+      toggle.focus();
+    }
+  });
 }
 
 function initSmoothScrolling() {
@@ -1311,104 +1166,26 @@ function initSmoothScrolling() {
   new NavigationController();
 }
 
-// Carousel functionality
-class CarouselController {
-  constructor() {
-    this.track = document.getElementById('carousel-track');
-    this.prevButton = document.getElementById('carousel-prev');
-    this.nextButton = document.getElementById('carousel-next');
-    this.container = document.getElementById('carousel-container');
-    this.slides = document.querySelectorAll('.carousel-slide');
-    this.currentSlide = 0;
-    this.totalSlides = this.slides.length;
-    this.itemsPerView = this.getItemsPerView();
-
-    this.init();
-  }
-
-  init() {
-    if (!this.track || !this.prevButton || !this.nextButton || this.totalSlides === 0) return;
-
-    // Set up button click handlers
-    this.prevButton.addEventListener('click', () => this.prevSlide());
-    this.nextButton.addEventListener('click', () => this.nextSlide());
-
-    // Handle window resize to update items per view
-    window.addEventListener('resize', () => {
-      const newItemsPerView = this.getItemsPerView();
-      if (newItemsPerView !== this.itemsPerView) {
-        this.itemsPerView = newItemsPerView;
-        this.updateCarousel();
-      }
-    });
-
-    // Auto-advance carousel every 8 seconds
-    setInterval(() => this.nextSlide(), 8000);
-
-    // Initialize display
-    this.updateCarousel();
-  }
-
-  getItemsPerView() {
-    // Determine items to show based on window width
-    const width = window.innerWidth;
-    if (width < 768) {
-      return 1; // Mobile: 1 item
-    } else if (width < 1024) {
-      return 2; // Tablet: 2 items
-    } else {
-      return 3; // Desktop: 3 items
-    }
-  }
-
-  goToSlide(n) {
-    this.currentSlide = Math.min(n, this.totalSlides - this.itemsPerView);
-    this.currentSlide = Math.max(0, this.currentSlide);
-    this.updateCarousel();
-  }
-
-  prevSlide() {
-    this.currentSlide = Math.max(0, this.currentSlide - 1);
-    this.updateCarousel();
-  }
-
-  nextSlide() {
-    const maxSlide = Math.max(0, this.totalSlides - this.itemsPerView);
-    this.currentSlide = Math.min(maxSlide, this.currentSlide + 1);
-    this.updateCarousel();
-  }
-
-  updateCarousel() {
-    // Calculate percentage offset based on items per view
-    const percentPerSlide = (100 / this.itemsPerView);
-    const offset = -this.currentSlide * percentPerSlide;
-    this.track.style.transform = `translateX(${offset}%)`;
-  }
-}
-
+// The carousel is a native scroll area: it can be swiped, and the buttons move it by one screenshot.
 function initCarousel() {
-  new CarouselController();
-}
-
-// Helper function to show messages
-function showMessage(messageDiv, message, type = 'info') {
-  if (!messageDiv) return;
+  const track = document.getElementById('carousel-track');
+  const prev = document.getElementById('carousel-prev');
+  const next = document.getElementById('carousel-next');
+  const slide = track?.querySelector('.carousel-slide');
+  if (!slide || !prev || !next) return;
   
-  const bgColor = type === 'error' ? 'bg-red-100' : 
-                  type === 'success' ? 'bg-green-100' : 'bg-blue-100';
-  const textColor = type === 'error' ? 'text-red-800' : 
-                    type === 'success' ? 'text-green-800' : 'text-blue-800';
+  const move = (step) => track.scrollBy({ left: step * slide.offsetWidth, behavior: scrollMotion() });
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
   
-  messageDiv.innerHTML = `
-    <div class="${bgColor} ${textColor} p-3 rounded-lg mb-4">
-      ${message}
-    </div>
-  `;
-  
-  // Auto-hide after 5 seconds
-  setTimeout(() => {
-    messageDiv.innerHTML = '';
-  }, 5000);
+  // aria-disabled keeps keyboard focus on the button at either end
+  const update = () => {
+    prev.setAttribute('aria-disabled', String(track.scrollLeft < 5));
+    next.setAttribute('aria-disabled', String(track.scrollLeft + track.clientWidth > track.scrollWidth - 5));
+  };
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }
 
 // Footer functionality
@@ -1451,7 +1228,7 @@ function initSocialMediaLinks() {
       // Add screen reader text for external links
       const srText = document.createElement('span');
       srText.className = 'sr-only';
-      srText.textContent = ' (opens in new tab)';
+      srText.textContent = document.documentElement.lang === 'ru' ? ' (откроется в новой вкладке)' : ' (opens in new tab)';
       link.appendChild(srText);
     }
     
@@ -1494,9 +1271,3 @@ function enhanceFooterAccessibility() {
     }
   });
 }
-
-// Export for use in other modules if needed
-window.MagerlyApp = {
-  utils,
-  CONFIG
-};

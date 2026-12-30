@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Baby Development Blog | Magerly - Expert Parenting Tips & Milestone Guides</title>
+  <title>Baby Development Blog | Magerly - Parenting Tips & Milestone Guides</title>
 
-  <meta name="description" content="Expert articles on baby milestones, growth charts, sleep schedules, and development tips. Evidence-based parenting guides from the Magerly team.">
+  <meta name="description" content="Articles on baby milestones, growth charts, sleep schedules, and development tips. Parenting guides from the Magerly team.">
   <meta name="keywords" content="baby development blog, parenting tips, baby milestones guide, infant growth articles, baby sleep tips, toddler development">
   <meta name="author" content="Magerly">
   <meta name="robots" content="index, follow">
@@ -18,9 +18,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://magerly.com/blog/">
   <meta property="og:title" content="Baby Development Blog | Magerly">
-  <meta property="og:description" content="Expert articles on baby milestones, growth charts, sleep schedules, and development tips.">
+  <meta property="og:description" content="Articles on baby milestones, growth charts, sleep schedules, and development tips.">
   <meta property="og:image" content="https://magerly.com/og-preview.png">
-  <meta property="og:image:alt" content="Magerly Blog - Expert baby development articles">
+  <meta property="og:image:alt" content="Magerly app with its week-by-week calendar">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Magerly">
@@ -30,21 +30,11 @@
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://magerly.com/blog/">
   <meta property="twitter:title" content="Baby Development Blog | Magerly">
-  <meta property="twitter:description" content="Expert articles on baby milestones, growth charts, sleep schedules, and development tips.">
+  <meta property="twitter:description" content="Articles on baby milestones, growth charts, sleep schedules, and development tips.">
   <meta property="twitter:image" content="https://magerly.com/twitter-card.png">
   <meta property="twitter:image:alt" content="Magerly baby tracking app blog">
   <meta name="twitter:creator" content="@magerly">
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-27QDM88JLM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-27QDM88JLM', {
-      'anonymize_ip': true,
-      'cookie_flags': 'SameSite=None;Secure'
-    });
-  </script>
 
   <link rel="stylesheet" href="../css/fonts.css">
 
@@ -57,7 +47,7 @@
     "@type": "Blog",
     "@id": "https://magerly.com/blog/#blog",
     "name": "Magerly Baby Development Blog",
-    "description": "Expert articles on baby milestones, growth charts, sleep schedules, and development tips.",
+    "description": "Articles on baby milestones, growth charts, sleep schedules, and development tips.",
     "url": "https://magerly.com/blog/",
     "inLanguage": "en",
     "publisher": {
@@ -259,7 +249,7 @@
       },
       {
         "@type": "BlogPosting",
-        "headline": "10 Best Parenting Apps in 2026 - Expert Reviewed",
+        "headline": "10 Best Parenting Apps in 2026 Compared",
         "url": "https://magerly.com/blog/best-parenting-apps-2026.html"
       },
       {
@@ -347,13 +337,13 @@
   <header>
     <nav class="bg-white shadow-sm fixed w-full top-0 z-50 header-sticky" role="navigation" aria-label="Main navigation">
     <div class="container-max">
-      <div class="flex justify-between items-center py-4 px-4 md:px-0">
+      <div class="flex justify-between items-center py-4 gutter">
         <a href="/" class="flex items-center space-x-2" aria-label="Magerly Homepage">
-          <img src="../assets/images/icon.png" alt="Magerly Logo" class="w-8 h-8 rounded-full">
+          <img src="../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
           <span class="text-xl font-bold text-primary-600">Magerly</span>
         </a>
 
-        <div class="hidden md:flex space-x-8">
+        <div class="hidden md:flex space-x-5 lg:space-x-8">
           <a href="/#features" class="text-gray-600 hover:text-primary-600 transition-colors">Features</a>
           <a href="/#how-it-works" class="text-gray-600 hover:text-primary-600 transition-colors">How It Works</a>
           <a href="/blog/" class="text-primary-600 font-semibold">Blog</a>
@@ -363,25 +353,26 @@
           <div class="relative" id="language-selector">
             <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
                     aria-label="Select language"
-                    id="language-toggle">
-              <img src="../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+                    id="language-toggle"
+                    aria-expanded="false" aria-controls="language-dropdown">
+              <img src="../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
               <span class="hidden sm:inline text-sm font-medium">English</span>
             </button>
             <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg hidden z-50" id="language-dropdown">
               <a href="/blog/" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 first:rounded-t-lg transition-colors">
-                <img src="../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+                <img src="../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
                 <span>English</span>
               </a>
               <a href="/ru/blog/" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 last:rounded-b-lg transition-colors">
-                <img src="../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+                <img src="../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
                 <span>Русский</span>
               </a>
             </div>
           </div>
-          <button data-download-button data-location="header" class="btn-primary">Download</button>
+          <a href="/#download" data-download-button data-location="header" class="inline-block text-center btn-primary">Download</a>
         </div>
 
-        <button data-download-button data-location="mobile-header" class="md:hidden btn-primary px-6 py-2.5">Download</button>
+        <a href="/#download" data-download-button data-location="mobile-header" class="inline-block text-center md:hidden btn-primary px-6 py-2.5">Download</a>
 
         <button class="md:hidden p-2" id="mobile-menu-button"
                 aria-expanded="false"
@@ -396,13 +387,13 @@
     </nav>
   </header>
 
-  <div class="md:hidden fixed inset-0 z-40 bg-black bg-opacity-50 hidden"
+  <div class="md:hidden fixed inset-0 z-[60] bg-black bg-opacity-50 hidden"
        id="mobile-menu-overlay"
        aria-hidden="true"
        aria-modal="true"
        role="dialog"
        aria-labelledby="mobile-menu-title">
-    <div class="bg-white w-64 h-full p-6" role="document">
+    <div class="bg-white w-64 h-full p-6 overflow-y-auto" role="document">
       <div class="flex justify-between items-center mb-8">
         <span id="mobile-menu-title" class="text-xl font-bold text-primary-600">Magerly</span>
         <button id="mobile-menu-close" class="p-2" aria-label="Close navigation menu">
@@ -417,20 +408,20 @@
         <a href="/blog/" class="block py-2 text-primary-600 font-semibold">Blog</a>
       </nav>
       <div class="mb-4 pb-4 border-b border-gray-200">
-        <h4 class="text-xs font-semibold text-gray-500 uppercase mb-2">Language</h4>
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Language</p>
         <div class="space-y-2">
           <a href="/blog/" class="flex items-center space-x-2 py-2 text-primary-600 font-semibold">
-            <img src="../assets/images/flags/english-flag.png" alt="English" class="w-5 h-5 rounded">
+            <img src="../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
             <span>English</span>
           </a>
           <a href="/ru/blog/" class="flex items-center space-x-2 py-2 text-gray-600 hover:text-primary-600">
-            <img src="../assets/images/flags/russian-flag.png" alt="Русский" class="w-5 h-5 rounded">
+            <img src="../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
             <span>Русский</span>
           </a>
         </div>
       </div>
       <div class="space-y-2">
-        <h4 class="text-xs font-semibold text-gray-500 uppercase mb-2">Legal</h4>
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Legal</p>
         <a href="/privacy.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Privacy Policy</a>
         <a href="/terms.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Terms of Service</a>
       </div>
@@ -441,30 +432,30 @@
     <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white section-padding">
       <div class="container-max text-center">
         <h1 class="text-4xl lg:text-5xl font-bold mb-4">Magerly Blog</h1>
-        <p class="text-xl text-primary-100 max-w-2xl mx-auto">Expert tips, milestone guides, and evidence-based advice for your baby's first years</p>
+        <p class="text-xl text-white max-w-2xl mx-auto">Tips and milestone guides for your baby's first years</p>
       </div>
     </section>
 
     <section class="section-padding">
       <div class="container-max">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-                              <a href="./preparing-toddler-for-new-baby.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/preparing-toddler-for-new-baby-en.jpg" alt="Pregnant parent and toddler looking together at a small folded baby garment in a calm bedroom" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Family Life</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Preparing a Toddler for a New Baby: Before and After Birth</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Honest preparation, protected routines, and practical ways to help a toddler adjust before and after a new sibling arrives.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-18">September 18, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
+        <div class="post-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+                              <a href="./preparing-toddler-for-new-baby.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/preparing-toddler-for-new-baby-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" fetchpriority="high"></div><span class="topic-chip tone-play mb-2">Family Life</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Preparing a Toddler for a New Baby: Before and After Birth</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Honest preparation, protected routines, and practical ways to help a toddler adjust before and after a new sibling arrives.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-18">September 18, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
 
-          <a href="./toddler-language-development-18-24-months.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-language-development-18-24-months-en.jpg" alt="Parent reading with a 20-month-old toddler who points to a picture in a board book" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Language</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Toddler Language Development From 18 to 24 Months</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">What communication may look like from 18 to 24 months and simple ways to support words, gestures, and understanding.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-15">September 15, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
+          <a href="./toddler-language-development-18-24-months.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-language-development-18-24-months-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy"></div><span class="topic-chip tone-grow mb-2">Language</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Toddler Language Development From 18 to 24 Months</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">What communication may look like from 18 to 24 months and simple ways to support words, gestures, and understanding.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-15">September 15, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
 
-          <a href="./toddler-picky-eating-guide.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-picky-eating-guide-en.jpg" alt="Toddler exploring a colorful plate of healthy foods while a parent models eating beside them" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Nutrition</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Toddler Picky Eating: Less Pressure, More Confident Meals</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Structured meals, repeated exposure, and lower-pressure strategies that help toddlers become more confident around food.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-12">September 12, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
+          <a href="./toddler-picky-eating-guide.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-picky-eating-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy"></div><span class="topic-chip tone-care mb-2">Nutrition</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Toddler Picky Eating: Less Pressure, More Confident Meals</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Structured meals, repeated exposure, and lower-pressure strategies that help toddlers become more confident around food.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-12">September 12, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
 
-          <a href="./parallel-play-for-toddlers.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/parallel-play-for-toddlers-en.jpg" alt="Two toddlers playing side by side with separate wooden blocks while caregivers watch nearby" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Social Development</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Parallel Play in Toddlers: Learning Beside Other Children</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Why side-by-side play matters and how to support early social skills without forcing sharing before toddlers are ready.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-09">September 9, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
+          <a href="./parallel-play-for-toddlers.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/parallel-play-for-toddlers-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy"></div><span class="topic-chip tone-play mb-2">Social Development</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Parallel Play in Toddlers: Learning Beside Other Children</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Why side-by-side play matters and how to support early social skills without forcing sharing before toddlers are ready.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-09">September 9, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
 
-          <a href="./toddler-tantrums-guide.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-tantrums-guide-en.jpg" alt="Disappointed toddler sitting safely by fallen blocks while a calm caregiver stays nearby at eye level" class="w-full h-full rounded-lg object-cover"></div><span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Emotional Development</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Toddler Tantrums: A Calm Guide to Big Feelings and Safe Limits</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Why tantrums happen, what to do in the moment, and how calm limits help toddlers build regulation over time.</p><div class="flex items-center text-xs text-gray-400"><time datetime="2026-09-06">September 6, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
+          <a href="./toddler-tantrums-guide.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/toddler-tantrums-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy"></div><span class="topic-chip tone-rest mb-2">Emotional Development</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Toddler Tantrums: A Calm Guide to Big Feelings and Safe Limits</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Why tantrums happen, what to do in the moment, and how calm limits help toddlers build regulation over time.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-06">September 6, 2026</time><span class="mx-2">&middot;</span><span>4 min read</span></div></a>
 <a href="./baby-first-shoes-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-first-shoes-guide-en.jpg" alt="Parent helping a standing toddler try on a lightweight flexible first shoe near a sofa" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-first-shoes-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Development</span>
+            <span class="topic-chip tone-grow mb-2">Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby’s First Shoes: When They Need Them and How to Choose</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">When shoes become useful, what flexible fit looks like, and how often to check fast-growing feet.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-09-03">September 3, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -472,13 +463,13 @@
           </a>
 
           <a href="./traveling-with-a-baby.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/traveling-with-a-baby-en.jpg" alt="Parent packing a practical diaper bag while a baby plays safely nearby in a bright room" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/traveling-with-a-baby-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Family Life</span>
+            <span class="topic-chip tone-play mb-2">Family Life</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Traveling With a Baby: A Practical Planning Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">A practical checklist for transport, feeding, sleep, health supplies, accommodation, and flexible routines.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-31">August 31, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -486,13 +477,13 @@
           </a>
 
           <a href="./baby-carrier-safety.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-carrier-safety-en.jpg" alt="Parent wearing a baby high and upright in a structured carrier with the baby face clearly visible" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-carrier-safety-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Safety</span>
+            <span class="topic-chip tone-care mb-2">Safety</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Carrier Safety: Fit, Airway, and Everyday Use</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">How to protect the airway, check fit and fasteners, move safely, and follow carrier limits every time.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-28">August 28, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -500,13 +491,13 @@
           </a>
 
           <a href="./high-chair-safety.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/high-chair-safety-en.jpg" alt="Baby secured with a harness in a stable high chair while a parent offers a spoon nearby" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/high-chair-safety-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Safety</span>
+            <span class="topic-chip tone-care mb-2">Safety</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">High Chair Safety: A Practical Checklist for Every Meal</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">A quick checklist for stability, harness use, placement, supervision, and safer meals at home or away.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-25">August 25, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -514,13 +505,13 @@
           </a>
 
           <a href="./teaching-baby-to-drink-from-cup.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/teaching-baby-to-drink-from-cup-en.jpg" alt="Older baby sitting upright in a high chair and drinking from a small open cup with help" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/teaching-baby-to-drink-from-cup-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Nutrition</span>
+            <span class="topic-chip tone-care mb-2">Nutrition</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Teaching a Baby to Drink From a Cup: A Calm, Mess-Friendly Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Readiness cues, safe positioning, and simple practice with an open or straw cup from around six months.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-22">August 22, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -528,13 +519,13 @@
           </a>
 
           <a href="./baby-nap-transitions.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-nap-transitions-en.jpg" alt="Parent reading quietly beside a sleepy baby near an empty crib in a calm nursery" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-nap-transitions-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Sleep</span>
+            <span class="topic-chip tone-rest mb-2">Sleep</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Nap Transitions: Moving Between Nap Schedules Gently</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Signs a nap schedule is changing, how to adjust gradually, and ways to protect bedtime and safe sleep.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-19">August 19, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -542,13 +533,13 @@
           </a>
 
           <a href="./co-regulation-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/co-regulation-for-babies-en.jpg" alt="Parent holding and calmly soothing a slightly fussy baby near a sunlit window" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/co-regulation-for-babies-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Wellbeing</span>
+            <span class="topic-chip tone-rest mb-2">Wellbeing</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Co-Regulation for Babies: Helping Calm Grow Through Connection</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">How babies borrow calm from a familiar adult through voice, rhythm, touch, and predictable care.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-16">August 16, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -556,13 +547,13 @@
           </a>
 
           <a href="./baby-overstimulation-signs.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-overstimulation-signs-en.jpg" alt="Baby turning away from a colorful toy while a parent notices the cue in a calm bright room" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-overstimulation-signs-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Wellbeing</span>
+            <span class="topic-chip tone-rest mb-2">Wellbeing</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Overstimulation Signs: How to Notice and Help</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Common signs that your baby needs less input, plus calm ways to reset without blaming yourself.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-13">August 13, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -570,13 +561,13 @@
           </a>
 
           <a href="./baby-hearing-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-hearing-development-en.jpg" alt="Baby lying on a soft mat and listening to a small wooden bell held safely nearby" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-hearing-development-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Development</span>
+            <span class="topic-chip tone-grow mb-2">Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Hearing Development: What Babies Notice and How to Respond</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">What babies may notice at different ages, playful listening ideas, and when to ask for a hearing check.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-10">August 10, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>4 min read</span>
@@ -584,26 +575,26 @@
           </a>
 
           <a href="./newborn-bonding-activities.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/newborn-bonding-activities-en.jpg" alt="Parent in soft neutral clothing cradling a newborn on a bright bed and making gentle eye contact" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/newborn-bonding-activities-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Development</span>
+            <span class="topic-chip tone-grow mb-2">Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Newborn Bonding Activities: Gentle Ways to Build Connection</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Simple ways to build connection through touch, voice, feeding, eye contact, and responsive everyday care.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-07">August 7, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>5 min read</span>
             </div>
           </a>
 <a href="./screen-free-activities-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/screen-free-activities-for-babies-en.jpg" alt="Baby playing with stacking cups and board books while a parent reads nearby in a bright room" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/screen-free-activities-for-babies-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Play</span>
+            <span class="topic-chip tone-play mb-2">Play</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Screen-Free Activities for Babies: Simple Play for Everyday Moments</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Songs, books, floor play, household helpers, and low-prep ideas for keeping everyday baby time connected and screen-free.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-04">August 4, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -612,12 +603,12 @@
 
           <a href="./babyproofing-checklist-by-room.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/babyproofing-checklist-by-room-en.jpg" alt="Crawling baby exploring a tidy living room while a parent stays close on the floor" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/babyproofing-checklist-by-room-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Safety</span>
+            <span class="topic-chip tone-care mb-2">Safety</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Babyproofing Checklist by Room: A Practical Home Safety Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">A practical room-by-room safety checklist that makes space for exploration without trying to make every moment risk-free.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-08-01">August 1, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>9 min read</span>
@@ -626,12 +617,12 @@
 
           <a href="./baby-gestures-and-pointing.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-orange-100 to-rose-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-gestures-and-pointing-en.jpg" alt="Baby pointing at an animal picture in a large book while a parent smiles and responds" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-gestures-and-pointing-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Communication</span>
+            <span class="topic-chip tone-grow mb-2">Communication</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Gestures and Pointing: Early Ways Babies Share Meaning</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">How to notice, answer, and gently encourage gestures and pointing as part of your baby’s early communication.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-29">July 29, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -639,13 +630,13 @@
           </a>
 
           <a href="./cause-and-effect-play-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/cause-and-effect-play-for-babies-en.jpg" alt="Baby dropping large soft blocks into a wide fabric container while a parent watches nearby" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/cause-and-effect-play-for-babies-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Learning</span>
+            <span class="topic-chip tone-grow mb-2">Learning</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Cause and Effect Play for Babies: Simple Games That Invite Discovery</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Safe, simple drop, fill, shake, and repeat games that give a curious baby room to discover what happens next.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-26">July 26, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -654,12 +645,12 @@
 
           <a href="./object-permanence-games-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-cyan-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/object-permanence-games-for-babies-en.jpg" alt="Parent playing peekaboo with a baby who reaches for a toy under a light cloth" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/object-permanence-games-for-babies-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Learning</span>
+            <span class="topic-chip tone-grow mb-2">Learning</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Object Permanence Games for Babies: Peekaboo and Beyond</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Peekaboo, hide-and-find, and everyday games that support early memory and curiosity without rushing a milestone.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-23">July 23, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -668,12 +659,12 @@
 
           <a href="./outdoor-activities-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-lime-100 to-emerald-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/outdoor-activities-for-babies-en.jpg" alt="Parent and baby sitting together on a shaded picnic blanket in a green park" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/outdoor-activities-for-babies-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Play</span>
+            <span class="topic-chip tone-play mb-2">Play</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Outdoor Activities for Babies: Simple Ways to Explore Together</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Easy outdoor ideas for babies that support curiosity, connection, movement, and a calmer family rhythm.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-20">July 20, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -682,12 +673,12 @@
 
           <a href="./baby-massage-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-sky-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-massage-guide-en.jpg" alt="Parent gently massaging a relaxed awake baby’s legs on a soft blanket" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-massage-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Connection</span>
+            <span class="topic-chip tone-play mb-2">Connection</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Massage Guide: Gentle Touch, Cues, and Simple Routines</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">A small, cue-led massage routine for calm moments, with clear signs to pause or stop.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-17">July 17, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -696,12 +687,12 @@
 
           <a href="./baby-diaper-rash-prevention.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-rose-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-diaper-rash-prevention-en.jpg" alt="Caregiver gently changing a happy baby on a clean soft changing mat" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-diaper-rash-prevention-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Baby Care</span>
+            <span class="topic-chip tone-care mb-2">Baby Care</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Diaper Rash Prevention: Gentle Everyday Care</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Practical, gentle diaper care for everyday comfort, with simple signs that deserve a clinician’s advice.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-14">July 14, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -710,12 +701,12 @@
 
           <a href="./starting-daycare-with-a-baby.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/starting-daycare-with-a-baby-en.jpg" alt="Parent warmly handing a baby to a smiling caregiver in a bright infant classroom" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/starting-daycare-with-a-baby-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Family Life</span>
+            <span class="topic-chip tone-play mb-2">Family Life</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Starting Daycare With a Baby: A Gentle Transition Plan</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">A calm transition plan for first days, familiar routines, short goodbyes, and communication with caregivers.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-11">July 11, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -724,12 +715,12 @@
 
           <a href="./baby-first-tooth-care.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-amber-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-first-tooth-care-en.jpg" alt="Parent gently brushing an older baby’s first teeth with a small soft toothbrush" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-first-tooth-care-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Oral Care</span>
+            <span class="topic-chip tone-care mb-2">Oral Care</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby First Tooth Care: Brushing, Feeding, and First Dental Visits</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">A practical, gentle routine for gums, first teeth, bedtime brushing, and planning your baby’s first dental visit.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-08">July 8, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -739,12 +730,12 @@
 
           <a href="./baby-daily-routine-by-age.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-blue-100 to-sky-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-daily-routine-by-age-en.jpg" alt="Parent and baby following a calm daily routine with books, toys, and nursery items" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-daily-routine-by-age-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Routines</span>
+            <span class="topic-chip tone-rest mb-2">Routines</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Daily Routine by Age</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Create gentle daily rhythms for sleep, feeding, play, outdoor time, and milestones without turning the day into a strict schedule.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-05">July 5, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -753,12 +744,12 @@
 
           <a href="./baby-safe-sleep-environment.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-safe-sleep-environment-en.jpg" alt="Baby sleeping on their back in a safe empty crib with a parent nearby" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-safe-sleep-environment-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Sleep Safety</span>
+            <span class="topic-chip tone-rest mb-2">Sleep Safety</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Safe Sleep Environment for Babies</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">A practical checklist for back sleeping, firm flat surfaces, empty cribs, room-sharing, naps, travel, and tired-parent moments.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-07-01">July 1, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -767,12 +758,12 @@
 
           <a href="./baby-music-and-movement-activities.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-amber-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-music-and-movement-activities-en.jpg" alt="Parent clapping and singing with a baby during gentle music and movement play" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-music-and-movement-activities-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Play</span>
+            <span class="topic-chip tone-play mb-2">Play</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Music and Movement Activities for Babies</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Simple songs, rhythm games, clapping, rocking, dancing, and sound play that support connection, attention, language, and movement.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-27">June 27, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -781,12 +772,12 @@
 
           <a href="./baby-social-smile-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-rose-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-social-smile-development-en.jpg" alt="Baby smiling at a parent during warm face-to-face play" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-social-smile-development-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Emotional Development</span>
+            <span class="topic-chip tone-rest mb-2">Emotional Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Social Smile Development</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Understand the difference between early reflex smiles and social smiles, plus gentle ways to support connection and communication.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-24">June 24, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -795,12 +786,12 @@
 
           <a href="./when-do-babies-sit-up.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-cyan-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/when-do-babies-sit-up-en.jpg" alt="Baby practicing sitting with a parent nearby for support on a soft play mat" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/when-do-babies-sit-up-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Milestones</span>
+            <span class="topic-chip tone-grow mb-2">Milestones</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">When Do Babies Sit Up?</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Learn the supported sitting stages, readiness signs, safe ways to practice, and when to bring concerns to your pediatrician.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-21">June 21, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -810,12 +801,12 @@
 
           <a href="./baby-fine-motor-skills.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-cyan-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-fine-motor-skills-en.jpg" alt="Baby practicing fine motor skills with stacking rings and a parent nearby" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-fine-motor-skills-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Development</span>
+            <span class="topic-chip tone-grow mb-2">Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Fine Motor Skills Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Follow hand skills from early grasping to pincer grasp, with simple play ideas that support coordination without pressure.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-17">June 17, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -824,12 +815,12 @@
 
           <a href="./sensory-play-ideas-for-babies.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-lime-100 to-emerald-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/sensory-play-ideas-for-babies-en.jpg" alt="Baby exploring safe sensory play objects with soft blocks and fabric textures" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/sensory-play-ideas-for-babies-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Play</span>
+            <span class="topic-chip tone-play mb-2">Play</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Sensory Play Ideas for Babies</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Age-by-age sensory play ideas using safe textures, sounds, movement, water, and everyday household objects.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-14">June 14, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -837,13 +828,13 @@
           </a>
 
           <a href="./baby-vision-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-sky-100 to-violet-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-vision-development-en.jpg" alt="Baby looking at high-contrast vision cards with a parent nearby" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-sky-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-vision-development-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Development</span>
+            <span class="topic-chip tone-grow mb-2">Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Vision Development</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Understand how newborn sight becomes tracking, focus, depth, and recognition through the first year.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-11">June 11, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -852,12 +843,12 @@
 
           <a href="./baby-separation-anxiety-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-rose-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-separation-anxiety-guide-en.jpg" alt="Calm baby with caregiver while parent waves goodbye in a cozy room" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-separation-anxiety-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Emotional Development</span>
+            <span class="topic-chip tone-rest mb-2">Emotional Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Separation Anxiety Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Why babies cry when parents leave, how object permanence fits in, and gentle routines that make goodbyes easier.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-07">June 7, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -865,13 +856,13 @@
           </a>
 
           <a href="./reading-to-babies-language-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-fuchsia-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/reading-to-babies-language-development-en.jpg" alt="Parent reading a colorful board book to a smiling baby in a cozy nursery" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/reading-to-babies-language-development-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Language</span>
+            <span class="topic-chip tone-grow mb-2">Language</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Reading to Babies</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">How to turn books into a simple bonding routine that supports sounds, words, attention, and early literacy.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-06-03">June 3, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -879,13 +870,13 @@
           </a>
 
           <a href="./best-parenting-apps-2026.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-fuchsia-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/best-parenting-apps-2026-en.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/best-parenting-apps-2026-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Parenting Apps</span>
-            <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">10 Best Parenting Apps in 2026 - Expert Reviewed</h2>
+            <span class="topic-chip tone-grow mb-2">Parenting Apps</span>
+            <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">10 Best Parenting Apps in 2026 Compared</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Compare top parenting apps for milestones, sleep, daily tracking, community support, pricing, pros, and cons.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-05-31">May 31, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>15 min read</span>
@@ -894,12 +885,12 @@
 
           <a href="./baby-led-weaning-complete-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-amber-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-led-weaning-complete-guide-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-led-weaning-complete-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Nutrition</span>
+            <span class="topic-chip tone-care mb-2">Nutrition</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby-Led Weaning: A Complete Beginner's Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Everything you need to know about self-feeding: readiness signs, safe first foods, choking prevention, and simple meal ideas.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-05-22">May 22, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>9 min read</span>
@@ -907,13 +898,13 @@
           </a>
 
           <a href="./baby-sleep-regression-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-indigo-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-sleep-regression-guide-en.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-sleep-regression-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Sleep</span>
+            <span class="topic-chip tone-rest mb-2">Sleep</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Sleep Regression: Ages, Signs &amp; Survival Tips</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Learn why sleep regressions happen, the ages they commonly appear, and gentle ways to support your baby's sleep routine.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-05-12">May 12, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>9 min read</span>
@@ -922,12 +913,12 @@
 
           <a href="./when-do-babies-start-crawling.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/when-do-babies-start-crawling-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/when-do-babies-start-crawling-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Milestones</span>
+            <span class="topic-chip tone-grow mb-2">Milestones</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">When Do Babies Start Crawling? Stages &amp; Tips</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">From early movement to hands-and-knees crawling, learn the stages, timing, and safe ways to encourage practice.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-05-03">May 3, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>8 min read</span>
@@ -935,13 +926,13 @@
           </a>
 
           <a href="./baby-rolling-over-milestones.html" class="card p-4 hover:shadow-xl transition-shadow group">
-            <div class="aspect-video bg-gradient-to-br from-purple-100 to-indigo-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-rolling-over-milestones-en.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-rolling-over-milestones-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Milestones</span>
+            <span class="topic-chip tone-grow mb-2">Milestones</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">When Do Babies Roll Over? Complete Development Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Discover the typical rolling timeline, signs your baby is ready, and how to safely encourage this exciting motor milestone.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-26">April 26, 2026</time>
               <span class="mx-2">&middot;</span>
               <span>7 min read</span>
@@ -950,13 +941,13 @@
 
           <a href="./baby-walking-milestones.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Happy baby taking first steps while holding parent's hands in a bright living room. Warm, cheerful colors. -->
-            <div class="aspect-video bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-walking-milestones-en.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-walking-milestones-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Milestones</span>
+            <span class="topic-chip tone-grow mb-2">Milestones</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">When Do Babies Start Walking? A Complete Milestone Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Learn the typical walking timeline, early signs your baby is ready, and how to safely encourage those first steps.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-25">April 25, 2026</time>
               <span class="mx-2">·</span>
               <span>8 min read</span>
@@ -966,12 +957,12 @@
           <a href="./baby-growth-chart-percentiles.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Pediatrician measuring baby's length on a growth chart, colorful clinic setting. -->
             <div class="aspect-video bg-gradient-to-br from-green-100 to-teal-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-growth-chart-percentiles-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-growth-chart-percentiles-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Growth</span>
+            <span class="topic-chip tone-grow mb-2">Growth</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Growth Chart: Understanding Percentiles and What They Mean</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Demystify growth charts and percentiles. Learn what the numbers mean and when to consult your pediatrician.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-23">April 23, 2026</time>
               <span class="mx-2">·</span>
               <span>7 min read</span>
@@ -981,12 +972,12 @@
           <a href="./first-year-milestones-month-by-month.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Collage of baby at different ages (1, 3, 6, 9, 12 months) with playful illustrations. -->
             <div class="aspect-video bg-gradient-to-br from-yellow-100 to-orange-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/first-year-milestones-month-by-month-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/first-year-milestones-month-by-month-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Development</span>
+            <span class="topic-chip tone-grow mb-2">Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">First Year Milestones: Month-by-Month Development Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">A comprehensive month-by-month guide to what your baby will learn, from newborn reflexes to first birthday skills.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-20">April 20, 2026</time>
               <span class="mx-2">·</span>
               <span>12 min read</span>
@@ -996,12 +987,12 @@
           <a href="./how-to-track-baby-growth.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Parent using a smartphone app to log baby measurements, baby playing nearby. Modern, cozy home. -->
             <div class="aspect-video bg-gradient-to-br from-pink-100 to-rose-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/how-to-track-baby-growth-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/how-to-track-baby-growth-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Tips</span>
+            <span class="topic-chip tone-grow mb-2">Tips</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">How to Track Your Baby's Growth: Tips for New Parents</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Practical advice on what to track, how often to measure, and the best tools to monitor your baby's development.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-18">April 18, 2026</time>
               <span class="mx-2">·</span>
               <span>6 min read</span>
@@ -1010,13 +1001,13 @@
 
           <a href="./baby-sleep-schedule-by-age.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Peaceful sleeping baby in a crib with soft moonlight, gentle night-time atmosphere. -->
-            <div class="aspect-video bg-gradient-to-br from-indigo-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-sleep-schedule-by-age-en.jpg" class="w-full h-full rounded-lg object-cover">
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-blue-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-sleep-schedule-by-age-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Sleep</span>
+            <span class="topic-chip tone-rest mb-2">Sleep</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Sleep Schedule by Age: What to Expect</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Age-by-age sleep guidelines, nap schedules, and gentle strategies to help your baby sleep through the night.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-15">April 15, 2026</time>
               <span class="mx-2">·</span>
               <span>9 min read</span>
@@ -1025,13 +1016,13 @@
 
           <a href="./baby-talking-language-development.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Toddler babbling happily with parent, colorful speech bubbles illustration overlay. -->
-            <div class="aspect-video bg-gradient-to-br from-violet-100 to-fuchsia-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-talking-language-development-en.jpg" class="w-full h-full rounded-lg object-cover"/>
+            <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/blog/baby-talking-language-development-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Language</span>
+            <span class="topic-chip tone-grow mb-2">Language</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">When Do Babies Start Talking? Language Milestones</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">From cooing to first words: understand the language milestones and discover fun activities to boost speech development.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-12">April 12, 2026</time>
               <span class="mx-2">·</span>
               <span>8 min read</span>
@@ -1041,12 +1032,12 @@
           <a href="./baby-nutrition-breastfeeding-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Mother breastfeeding or bottle-feeding baby in a warm kitchen setting, healthy food on table. -->
             <div class="aspect-video bg-gradient-to-br from-amber-100 to-yellow-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-nutrition-breastfeeding-guide-en.jpg" class="w-full h-full rounded-lg object-cover"/>
+              <img src="/assets/images/blog/baby-nutrition-breastfeeding-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Nutrition</span>
+            <span class="topic-chip tone-care mb-2">Nutrition</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Nutrition and Breastfeeding: A First Year Guide</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Everything about feeding your baby from birth to 12 months, including breastfeeding tips and introducing solids.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-10">April 10, 2026</time>
               <span class="mx-2">·</span>
               <span>10 min read</span>
@@ -1056,12 +1047,12 @@
           <a href="./baby-teething-timeline.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Smiling baby showing first teeth, with a teething toy, bright and playful setting. -->
             <div class="aspect-video bg-gradient-to-br from-cyan-100 to-sky-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-teething-timeline-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-teething-timeline-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Health</span>
+            <span class="topic-chip tone-care mb-2">Health</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Teething Timeline: Signs, Symptoms, and Relief</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Know when to expect each tooth, recognize teething symptoms, and discover safe relief methods for your little one.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-08">April 8, 2026</time>
               <span class="mx-2">·</span>
               <span>7 min read</span>
@@ -1071,12 +1062,12 @@
           <a href="./tummy-time-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Baby doing tummy time on a colorful play mat with toys nearby -->
             <div class="aspect-video bg-gradient-to-br from-emerald-100 to-green-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/tummy-time-guide-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/tummy-time-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Development</span>
+            <span class="topic-chip tone-grow mb-2">Development</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Tummy Time Guide: When to Start and How to Make It Fun</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Everything about tummy time: why it matters, age-appropriate durations, and creative ways to keep your baby engaged.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-05">April 5, 2026</time>
               <span class="mx-2">·</span>
               <span>7 min read</span>
@@ -1086,12 +1077,12 @@
           <a href="./baby-bath-safety.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Happy baby splashing in a small baby bathtub with rubber duck toys -->
             <div class="aspect-video bg-gradient-to-br from-sky-100 to-cyan-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-bath-safety-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-bath-safety-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Safety</span>
+            <span class="topic-chip tone-care mb-2">Safety</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Bath Time: Safety Tips and Fun Activities by Age</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Safe bathing practices from newborn sponge baths to toddler tub time, plus fun activities for every stage.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-03">April 3, 2026</time>
               <span class="mx-2">·</span>
               <span>6 min read</span>
@@ -1101,12 +1092,12 @@
           <a href="./postpartum-recovery-guide.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: New mother resting peacefully with baby, warm and supportive home environment -->
             <div class="aspect-video bg-gradient-to-br from-rose-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/postpartum-recovery-guide-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/postpartum-recovery-guide-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Wellness</span>
+            <span class="topic-chip tone-care mb-2">Wellness</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Postpartum Recovery: A Week-by-Week Guide for New Moms</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Week-by-week physical and emotional recovery guide, self-care tips, and when to seek help after childbirth.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-04-01">April 1, 2026</time>
               <span class="mx-2">·</span>
               <span>10 min read</span>
@@ -1116,12 +1107,12 @@
           <a href="./best-developmental-toys-by-age.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Colorful age-appropriate baby toys arranged by developmental stage -->
             <div class="aspect-video bg-gradient-to-br from-orange-100 to-red-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/best-developmental-toys-by-age-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/best-developmental-toys-by-age-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Play</span>
+            <span class="topic-chip tone-play mb-2">Play</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Best Developmental Toys for Babies by Age: 0-12 Months</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Age-by-age toy recommendations that support motor, cognitive, and sensory development from birth to one year.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-03-28">March 28, 2026</time>
               <span class="mx-2">·</span>
               <span>8 min read</span>
@@ -1131,12 +1122,12 @@
           <a href="./baby-vaccination-schedule.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Pediatrician with baby and parent in a friendly clinic setting -->
             <div class="aspect-video bg-gradient-to-br from-teal-100 to-emerald-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/baby-vaccination-schedule-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/baby-vaccination-schedule-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Health</span>
+            <span class="topic-chip tone-care mb-2">Health</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Vaccination Schedule: A Complete Guide for Parents</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Understand the recommended vaccination timeline, what to expect at each visit, and how to manage side effects.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-03-25">March 25, 2026</time>
               <span class="mx-2">·</span>
               <span>9 min read</span>
@@ -1146,12 +1137,12 @@
           <a href="./potty-training-readiness-signs.html" class="card p-4 hover:shadow-xl transition-shadow group">
             <!-- IMAGE: Toddler sitting on a small colorful potty chair looking proud -->
             <div class="aspect-video bg-gradient-to-br from-lime-100 to-green-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-              <img src="/assets/images/blog/potty-training-readiness-signs-en.jpg" class="w-full h-full rounded-lg object-cover">
+              <img src="/assets/images/blog/potty-training-readiness-signs-en-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" loading="lazy">
             </div>
-            <span class="inline-block text-xs font-semibold text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-2">Milestones</span>
+            <span class="topic-chip tone-grow mb-2">Milestones</span>
             <h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">When to Start Potty Training: Readiness Signs and Tips</h2>
             <p class="text-gray-600 text-sm leading-relaxed mb-3">Recognize when your toddler is ready, choose the right approach, and navigate common potty training challenges.</p>
-            <div class="flex items-center text-xs text-gray-400">
+            <div class="flex items-center text-xs text-gray-500">
               <time datetime="2026-03-22">March 22, 2026</time>
               <span class="mx-2">·</span>
               <span>8 min read</span>
@@ -1165,10 +1156,10 @@
     <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white section-padding">
       <div class="container-max text-center">
         <h2 class="text-3xl font-bold mb-4">Track Every Milestone with Magerly</h2>
-        <p class="text-primary-100 max-w-xl mx-auto mb-8">Download the free app to log milestones, view growth charts, and get daily expert tips tailored to your baby's age.</p>
-        <button data-download-button data-location="blog-cta" class="bg-white text-primary-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-primary-50 transition-colors">
+        <p class="text-white max-w-xl mx-auto mb-8">Download the free app to log milestones, view growth charts, and get daily tips tailored to your baby's age.</p>
+        <a href="/#download" data-download-button data-location="blog-cta" class="inline-block text-center bg-white text-primary-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-primary-50 transition-colors">
           Download Free
-        </button>
+        </a>
       </div>
     </section>
   </main>
@@ -1178,16 +1169,16 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
         <div>
           <div class="flex items-center space-x-2 mb-4">
-            <img src="../assets/images/icon.png" alt="Magerly Logo" class="w-8 h-8 rounded-full">
+            <img src="../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
             <span class="text-xl font-bold">Magerly</span>
           </div>
           <p class="text-gray-400 mb-4">Your trusted companion for tracking baby growth milestones and celebrating every precious moment.</p>
           <div class="flex space-x-4">
-            <a href="https://www.facebook.com/groups/981598013945421" class="text-gray-400 hover:text-white transition-colors" aria-label="Join Magerly Facebook Community Group" target="_blank" rel="noopener noreferrer">
-              <span role="img" aria-hidden="true">📘</span>
+            <a href="https://www.facebook.com/groups/981598013945421" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Join Magerly Facebook Community Group" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3a16 16 0 0 0-2.2-.2c-2.3 0-3.9 1.4-3.9 3.9v2.5H8v3h2.5V21z"/></svg>
             </a>
-            <a href="https://www.instagram.com/magerlygrowingtogether" class="text-gray-400 hover:text-white transition-colors" aria-label="Follow @magerlygrowingtogether on Instagram" target="_blank" rel="noopener noreferrer">
-              <span role="img" aria-hidden="true">📷</span>
+            <a href="https://www.instagram.com/magerlygrowingtogether" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Follow @magerlygrowingtogether on Instagram" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path stroke-linecap="round" d="M16.6 7.4h.01"/></svg>
             </a>
           </div>
         </div>
@@ -1218,7 +1209,7 @@
       </div>
       <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
         <p class="text-gray-400 text-sm" data-copyright-year>© 2026 Magerly. All rights reserved.</p>
-        <p class="text-gray-400 text-sm mt-4 md:mt-0">Made with ❤️ for parents everywhere</p>
+        <p class="text-gray-400 text-sm mt-4 md:mt-0">Made with love for parents everywhere</p>
       </div>
     </div>
   </footer>
