@@ -16,7 +16,7 @@ Added comprehensive Open Graph and Twitter Card meta tags to all pages of the Ma
    - Optimized for Twitter's aspect ratio
    - Includes rating stats and family count
 
-3. **`public/README-SOCIAL-IMAGES.md`**
+3. **`docs/README-SOCIAL-IMAGES.md`**
    - Comprehensive documentation for social media images
    - Instructions for converting SVG to PNG if needed
    - Testing guidelines for social media platforms
@@ -118,7 +118,7 @@ Both preview images include:
 
 ## Converting SVG to PNG (Optional)
 
-While SVG files are included and work on most platforms, some social media sites prefer raster images. See `public/README-SOCIAL-IMAGES.md` for conversion instructions using:
+While SVG files are included and work on most platforms, some social media sites prefer raster images. See `docs/README-SOCIAL-IMAGES.md` for conversion instructions using:
 - Online tools (CloudConvert)
 - ImageMagick (command line)
 - Node.js (sharp package)
@@ -182,7 +182,7 @@ SVG images are supported by:
 
 4. **Optional: Convert to PNG**
    - If you notice SVG rendering issues on any platform
-   - Follow instructions in `public/README-SOCIAL-IMAGES.md`
+   - Follow instructions in `docs/README-SOCIAL-IMAGES.md`
    - Update meta tags to reference `.png` files instead of `.svg`
 
 ## Maintenance

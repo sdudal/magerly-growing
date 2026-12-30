@@ -376,6 +376,15 @@ sync_website() {
             --cache-control "public, max-age=3600"
     fi
 
+    # 5) Text files (app-ads.txt, robots.txt) must be served as plain text
+    if compgen -G "$dist_dir/*.txt" > /dev/null; then
+        log_info "Uploading text files..."
+        aws s3 cp "$dist_dir/" "s3://$bucket_name/" --recursive \
+            --exclude "*" --include "*.txt" \
+            --content-type "text/plain; charset=utf-8" \
+            --cache-control "public, max-age=3600"
+    fi
+
     log_success "Website files synced successfully"
     
     # Get CloudFront distribution ID and create invalidation
