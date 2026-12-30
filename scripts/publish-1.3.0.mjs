@@ -38,8 +38,11 @@ for (const { lang, folder, locale, blank, features, link } of sites) {
 
   const home = `src/${folder}index.html`;
   let html = read(join(root, home));
-  const gridEnd = '      </div>\n      \n      <!-- Language Flags -->';
-  html = replaceOnce(html, gridEnd, read(join(draft, `home-cards.${lang}.html`)) + gridEnd, home);
+  // Each new feature goes to the end of its own group, named in the comment above it
+  for (const [, group, feature] of read(join(draft, `home-cards.${lang}.html`)).matchAll(/<!-- (\w+) -->\n([\s\S]*?<\/li>\n)/g)) {
+    const groupEnd = `          </ul><!-- end ${group} -->`;
+    html = replaceOnce(html, groupEnd, feature + groupEnd, home);
+  }
   const item = `            <li><a href="#features" class="hover:text-white transition-colors"${features}`;
   html = replaceOnce(html, item, `${item}            <li><a href="./whats-new.html" class="hover:text-white transition-colors">${link}</a></li>\n`, home);
   outputs.push([home, html]);

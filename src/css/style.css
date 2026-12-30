@@ -43,7 +43,6 @@
     outline-offset: 2px;
   }
   
-  .hero-gradient :focus-visible,
   footer :focus-visible {
     outline-color: theme('colors.white');
   }
@@ -111,6 +110,38 @@
     color: var(--tone-ink);
   }
   
+  .topic-filter {
+    @apply inline-flex items-center min-h-[44px] px-4 rounded-full text-sm font-semibold cursor-pointer border-2 border-transparent;
+    background: var(--tone, #e5e7eb);
+    color: var(--tone-ink, #1f2937);
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+  
+  .topic-filter:hover {
+    border-color: currentColor;
+  }
+  
+  .topic-filter[aria-pressed='true'] {
+    background: var(--tone-ink, #1f2937);
+    color: theme('colors.white');
+  }
+  
+  /* A fifth of the drawing each; on narrow screens wide enough to read, and it scrolls */
+  .carousel-slide {
+    flex: 0 0 15rem;
+  }
+  
+  @media (min-width: 1024px) {
+    .carousel-slide {
+      flex-basis: 20%;
+    }
+  }
+  
+  /* The card layout on phones would otherwise win over hidden */
+  .post-grid > .card[hidden] {
+    display: none !important;
+  }
+  
   .bg-sky-app {
     background: #e6f4fe;
   }
@@ -123,8 +154,10 @@
     @apply bg-white rounded-xl shadow-lg p-6;
   }
   
-  .hero-gradient {
-    background: theme('colors.primary.600');
+  /* The sky of the app */
+  .sky {
+    background: linear-gradient(#a4dff8, #d8f1fe);
+    color: theme('colors.gray.900');
   }
   
   /* Header sticky behavior */
@@ -248,22 +281,36 @@
 
 /* Phones: compact rows instead of tall stacked cards */
 @media (max-width: 639px) {
-  .feature-grid > .card {
+  .steps > div {
     display: grid;
-    grid-template-columns: 2.75rem 1fr;
+    grid-template-columns: 3rem 1fr;
     column-gap: 1rem;
-    padding: 1.25rem;
     text-align: left;
   }
   
-  .feature-grid > .card > :first-child {
+  .steps .step-number {
     grid-row: 1 / span 2;
+    width: 3rem;
+    height: 3rem;
     margin: 0;
+    font-size: 1.25rem;
   }
   
-  .feature-grid > .card > h3 {
+  .steps h3 {
     margin-bottom: 0.25rem;
-    font-size: 1.125rem;
+  }
+  
+  .faq-grid > .card {
+    padding: 0.75rem 1.25rem;
+  }
+  
+  /* Link lists side by side under the site name */
+  footer .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  footer .grid > :first-child {
+    grid-column: 1 / -1;
   }
   
   .post-grid > .card {
@@ -284,6 +331,8 @@
   
   /* Older covers have a title on the left and the baby on the right */
   .post-grid > .card img {
+    height: 100%;
+    object-fit: cover;
     object-position: 85% 50%;
   }
   
@@ -314,13 +363,6 @@
   
   .post-grid > .card > :last-child > .mx-2 {
     display: none;
-  }
-}
-
-/* A last card alone in a two-column row takes the whole row */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .feature-grid > .card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
 }
 
@@ -485,5 +527,325 @@ details.card[open]::details-content {
     stroke-dasharray: 24;
     animation: check-draw 350ms ease-out backwards;
     animation-delay: calc(450ms + var(--order) * 70ms);
+  }
+}
+
+/* Clouds: a repeating shape filled with the color of whatever comes below */
+.clouds,
+.sky-band::before,
+.sky-band::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: -10%;
+  right: -10%;
+  pointer-events: none;
+}
+
+.clouds-back,
+.sky-band::before {
+  height: 210px;
+  background: rgb(255 255 255 / 0.55);
+  -webkit-mask: url('../assets/images/clouds-back.svg') repeat-x center bottom / 1000px 210px;
+  mask: url('../assets/images/clouds-back.svg') repeat-x center bottom / 1000px 210px;
+}
+
+.clouds-front,
+.sky-band::after {
+  z-index: 2;
+  height: 170px;
+  background: #e6f4fe;
+  -webkit-mask: url('../assets/images/clouds-front.svg') repeat-x center bottom / 1200px 170px;
+  mask: url('../assets/images/clouds-front.svg') repeat-x center bottom / 1200px 170px;
+}
+
+.sky-band {
+  padding-bottom: 9rem;
+}
+
+.sky-band::before {
+  height: 126px;
+  -webkit-mask-size: 600px 126px;
+  mask-size: 600px 126px;
+}
+
+.sky-band::after {
+  height: 85px;
+  background: theme('colors.white');
+  -webkit-mask-size: 600px 85px;
+  mask-size: 600px 85px;
+}
+
+/* The list below the blog title is on a light gray */
+main > .sky-band:first-child::after {
+  background: theme('colors.gray.50');
+}
+
+.hero-phone {
+  position: relative;
+  z-index: 1;
+}
+
+/* Paper plane and its trail. Without motion the plane has already arrived. */
+.flight {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.flight-plane {
+  offset-distance: 100%;
+  offset-rotate: auto;
+}
+
+.flight-reveal {
+  stroke-dasharray: 1;
+}
+
+.flight-hero {
+  display: none;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 640px;
+  translate: -50% 0;
+}
+
+.flight-hero .flight-plane {
+  offset-path: path('M-150 590C-60 640 60 560 60 455 60 370-40 370-34 450-26 540 110 500 150 340 190 180 330 40 470 30 530 22 565 62 618 34');
+}
+
+.flight-steps {
+  display: none;
+  top: 2rem; /* the middle of the numbers */
+  left: 0;
+  width: 100%;
+  translate: 0 -50%;
+}
+
+.flight-steps .flight-plane {
+  offset-path: path('M0 95C70 100 140 80 200 60 330 15 470 10 600 60 730 110 870 110 1000 60 1080 28 1130 20 1190 26');
+}
+
+.flight-cta {
+  top: 1rem;
+  left: 50%;
+  width: max(100%, 60rem);
+  translate: -50% 0;
+}
+
+.flight-cta .flight-plane {
+  offset-path: path('M-40 170C80 200 196 160 196 96 196 44 122 44 122 98 122 160 230 120 330 44 420-20 760-20 880 30 960 64 1040 110 1130 66');
+}
+
+.steps > div {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .flight-hero,
+  .flight-steps {
+    display: block;
+  }
+}
+
+@keyframes fly {
+  from {
+    offset-distance: 0%;
+  }
+}
+
+@keyframes trail {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(9rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Arrival: the phone comes up from the clouds and the plane flies past it */
+  .hero-phone {
+    animation: rise 900ms var(--ease-out) backwards;
+  }
+  
+  .flight-hero .flight-plane {
+    animation: fly 2600ms cubic-bezier(0.45, 0.05, 0.25, 1) 250ms backwards;
+  }
+  
+  .flight-hero .flight-reveal {
+    animation: trail 2600ms cubic-bezier(0.45, 0.05, 0.25, 1) 250ms backwards;
+  }
+  
+  /* Scrolling moves these. Browsers without scroll timelines show the finished picture. */
+  @supports (animation-timeline: view()) {
+    /* The clouds part slowly */
+    .hero .clouds-back {
+      animation: clouds-left linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
+    
+    .hero .clouds-front {
+      animation: clouds-right linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
+    
+    /* Icons are drawn as they come into view */
+    #features .icon-tile svg > * {
+      stroke-dasharray: 90;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 32%;
+    }
+    
+    /* The five pictures open like a window */
+    #carousel-container {
+      animation: open-window linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    
+    /* The plane links the three steps */
+    .steps {
+      view-timeline: --steps;
+    }
+    
+    .flight-steps .flight-plane {
+      animation: fly linear both;
+      animation-timeline: --steps;
+      animation-range: cover 12% cover 62%;
+    }
+    
+    .flight-steps .flight-reveal {
+      animation: trail linear both;
+      animation-timeline: --steps;
+      animation-range: cover 12% cover 62%;
+    }
+    
+    .step-number {
+      animation: step-reached linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(var(--step) * 15.5% + 3.5%) cover calc(var(--step) * 15.5% + 6.5%);
+    }
+    
+    .sky-band {
+      view-timeline: --band;
+    }
+    
+    .flight-cta .flight-plane,
+    .flight-cta .flight-reveal {
+      animation: fly linear both;
+      animation-timeline: --band;
+      animation-range: entry 25% entry 100%;
+    }
+    
+    .flight-cta .flight-reveal {
+      animation-name: trail;
+    }
+    
+    .sky-band::before {
+      animation: clouds-left linear both;
+      animation-timeline: view();
+    }
+    
+    main > .sky-band:first-child::before {
+      animation-timeline: scroll();
+      animation-range: 0 60vh;
+    }
+  }
+  
+  /* From one page to the next: the picture on a card grows into the article */
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@keyframes clouds-left {
+  to {
+    transform: translateX(-5%);
+  }
+}
+
+@keyframes clouds-right {
+  to {
+    transform: translateX(4%) translateY(1rem);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 90;
+  }
+}
+
+@keyframes open-window {
+  from {
+    clip-path: inset(6% 14% round 2.5rem);
+  }
+  to {
+    clip-path: inset(0 0 round 1rem);
+  }
+}
+
+/* White on blue at the end, so the number stays readable all the way */
+@keyframes step-reached {
+  to {
+    background-color: theme('colors.primary.600');
+    color: theme('colors.white');
+  }
+}
+
+/* The header stays put while the page behind it changes */
+body > header > nav {
+  view-transition-name: site-header;
+}
+
+.article-column img[fetchpriority='high'] {
+  view-transition-name: article-cover;
+}
+
+::view-transition-group(*) {
+  animation-duration: 350ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+/* Cards: the picture moves closer, the card itself stays under the pointer */
+.post-grid > .card img {
+  transition: scale 400ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .post-grid > .card:hover img {
+    scale: 1.05;
+  }
+}
+
+/* The clouds already leave room above the list */
+main > .sky-band:first-child + .section-padding {
+  padding-top: 1.5rem;
+}
+
+/* Long Russian words fit the two footer columns on the smallest phones */
+@media (max-width: 359px) {
+  footer .grid {
+    grid-template-columns: 6fr 7fr;
+    column-gap: 0.5rem;
+  }
+  
+  footer .grid > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 }

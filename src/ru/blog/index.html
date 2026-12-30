@@ -429,15 +429,34 @@
   </div>
 
   <main id="main-content" class="pt-20">
-    <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white section-padding">
-      <div class="container-max text-center">
+    <section class="sky sky-band section-padding relative overflow-hidden">
+      <div class="container-max text-center relative z-[3]">
         <h1 class="text-4xl lg:text-5xl font-bold mb-4">Блог Magerly</h1>
-        <p class="text-xl text-white max-w-2xl mx-auto">Советы и руководства по вехам развития для первых лет вашего малыша</p>
+        <p class="text-xl text-gray-800 max-w-2xl mx-auto">Советы и руководства по вехам развития для первых лет вашего малыша</p>
       </div>
     </section>
 
     <section class="section-padding">
       <div class="container-max">
+        <!-- Shown by the script, which does the filtering -->
+        <div id="blog-filter" class="hidden mb-8 md:flex-row md:items-end md:justify-between gap-5" role="search">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Темы">
+            <button type="button" class="topic-filter" data-topic="" aria-pressed="true">Все</button>
+            <button type="button" class="topic-filter tone-grow" data-topic="grow" aria-pressed="false">Развитие</button>
+            <button type="button" class="topic-filter tone-care" data-topic="care" aria-pressed="false">Уход и безопасность</button>
+            <button type="button" class="topic-filter tone-play" data-topic="play" aria-pressed="false">Игры и семья</button>
+            <button type="button" class="topic-filter tone-rest" data-topic="rest" aria-pressed="false">Сон и спокойствие</button>
+          </div>
+          <div class="md:w-72 flex-shrink-0">
+            <label for="blog-search" class="block text-sm font-medium text-gray-700 mb-1">Найти статью</label>
+            <input type="search" id="blog-search" class="w-full min-h-[44px] px-4 py-2 bg-white border border-gray-500 rounded-lg text-base" placeholder="Поиск по статьям" autocomplete="off">
+          </div>
+        </div>
+        <p id="blog-count" class="hidden mb-4 text-sm text-gray-600" role="status"></p>
+        <div id="blog-empty" class="hidden py-12 text-center">
+          <p class="text-lg text-gray-700 mb-5">Ничего не найдено. Попробуйте другое слово или тему.</p>
+          <button type="button" id="blog-reset" class="btn-secondary">Показать все статьи</button>
+        </div>
         <div class="post-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
                               <a href="./preparing-toddler-for-new-baby.html" class="card p-4 hover:shadow-xl transition-shadow group"><div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-3 flex items-center justify-center overflow-hidden"><img src="/assets/images/blog/preparing-toddler-for-new-baby-ru-640.webp" alt="" class="w-full h-full rounded-lg object-cover" width="640" height="360" fetchpriority="high"></div><span class="topic-chip tone-play mb-2">Семья</span><h2 class="text-base lg:text-lg font-bold leading-snug text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Как подготовить малыша к рождению младшего ребёнка</h2><p class="text-gray-600 text-sm leading-relaxed mb-3">Честная подготовка, устойчивые ритуалы и способы помочь малышу адаптироваться до и после рождения младшего ребёнка.</p><div class="flex items-center text-xs text-gray-500"><time datetime="2026-09-18">18 сентября 2026</time><span class="mx-2">&middot;</span><span>3 мин чтения</span></div></a>
 
@@ -1141,11 +1160,11 @@
       </div>
     </section>
 
-    <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white section-padding">
-      <div class="container-max text-center">
+    <section class="sky sky-band section-padding relative overflow-hidden">
+      <div class="container-max text-center relative z-[3]">
         <h2 class="text-3xl font-bold mb-4">Отслеживайте каждую веху с Magerly</h2>
-        <p class="text-white max-w-xl mx-auto mb-8">Скачайте бесплатное приложение для записи вех развития, просмотра графиков роста и получения ежедневных советов.</p>
-        <a href="/ru/#download" data-download-button data-location="blog-cta" class="inline-block text-center bg-white text-primary-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-primary-50 transition-colors">
+        <p class="text-gray-800 max-w-xl mx-auto mb-8">Скачайте бесплатное приложение для записи вех развития, просмотра графиков роста и получения ежедневных советов.</p>
+        <a href="/ru/#download" data-download-button data-location="blog-cta" class="inline-block text-center btn-primary">
           Скачать бесплатно
         </a>
       </div>

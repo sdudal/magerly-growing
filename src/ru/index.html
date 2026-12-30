@@ -46,7 +46,7 @@
   
   
   <!-- Preload critical resources -->
-  <link rel="preload" href="../assets/images/bg-1.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="../assets/images/app-hero-ru.webp" as="image" fetchpriority="high">
   
   <!-- Preload critical font files -->
   <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -68,10 +68,10 @@
     a{color:inherit;text-decoration:inherit}
     button{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0;background-color:transparent;background-image:none;cursor:pointer}
     img,svg{display:block;vertical-align:middle;max-width:100%;height:auto}
-    .hero-gradient{background:#2563eb}
+    .sky{background:linear-gradient(#a4dff8,#d8f1fe);color:#111827}
     .text-white{color:#fff}
     .text-primary-100{color:#dbeafe}
-    .text-yellow-300{color:#fde047}
+    .text-primary-700{color:#1d4ed8}
     .text-primary-600{color:#2563eb}
     .bg-white{background-color:#fff}
     .bg-black{background-color:#000}
@@ -386,19 +386,18 @@
   <!-- Main Content -->
   <main id="main-content">
     <!-- Hero Section -->
-    <section class="hero-gradient text-white pt-24 pb-16 relative overflow-hidden" aria-labelledby="hero-heading">
-    <!-- Background Image -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 md:top-auto md:left-auto md:bottom-0 md:right-0 md:translate-x-0 opacity-10 pointer-events-none w-full md:w-auto" style="height: 50%;">
-      <img src="../assets/images/bg-1.webp" alt="" class="w-full h-full object-cover object-top md:object-right-bottom" fetchpriority="high" decoding="async">
-    </div>
-    <div class="container-max gutter py-16 relative z-10">
+    <section class="sky hero pt-24 relative overflow-hidden" aria-labelledby="hero-heading">
+    <!-- Clouds, as in the app. The front ones cover the foot of the phone. -->
+    <div class="clouds clouds-back" aria-hidden="true"></div>
+    <div class="clouds clouds-front" aria-hidden="true"></div>
+    <div class="container-max gutter pt-10 lg:pt-16">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div class="text-center lg:text-left">
+        <div class="relative z-[3] text-center lg:text-left lg:pb-40">
           <h1 id="hero-heading" class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             Отслеживайте развитие вашего малыша с
-            <span class="block text-yellow-300">Magerly</span>
+            <span class="block text-primary-700">Magerly</span>
           </h1>
-          <p class="text-xl lg:text-2xl mb-8 text-white leading-relaxed font-light">
+          <p class="text-xl lg:text-2xl mb-8 text-gray-800 leading-relaxed">
             Узнавайте, чего ждать на каждой неделе, записывайте рост и достижения и храните важное о первых годах малыша в одном месте.
           </p>
           
@@ -449,8 +448,8 @@
             </a>
           </div>
           
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-white">
-            <div class="flex items-center space-x-2 bg-primary-700 px-4 py-2 rounded-full">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6">
+            <div class="flex items-center space-x-2 bg-white text-gray-900 px-4 py-2 rounded-full">
               <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>
               <span class="text-sm font-semibold">На 11 языках</span>
             </div>
@@ -458,11 +457,16 @@
         </div>
         
         <div class="flex flex-col items-center relative">
+          <svg class="flight flight-hero" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+            <mask id="trail-hero" maskUnits="userSpaceOnUse" x="-300" y="-300" width="2000" height="1300"><path class="flight-reveal" d="M-150 590C-60 640 60 560 60 455 60 370-40 370-34 450-26 540 110 500 150 340 190 180 330 40 470 30 530 22 565 62 618 34" pathLength="1" stroke="#fff" stroke-width="12"/></mask>
+            <path d="M-150 590C-60 640 60 560 60 455 60 370-40 370-34 450-26 540 110 500 150 340 190 180 330 40 470 30 530 22 565 62 618 34" mask="url(#trail-hero)" stroke="#1d8fd1" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
+            <g class="flight-plane"><g transform="translate(-32 -21)" stroke="#1e3a5f" stroke-width="1.6" stroke-linejoin="round"><path d="M12 23L20 41 27 28z" fill="#cfe6f5"/><path d="M2 3L64 19 12 23z" fill="#fff"/><path d="M12 23L64 19 27 29z" fill="#e6f1f9"/><path d="M64 19L27 29 44 37z" fill="#fff"/><path d="M27 17.2c-2-2.4-5.4-.3-3.4 2 .8.9 2.200 1.500 3.600 2 .9-1.200 1.700-2.500 1.800-3.700.2-2.700-2.700-3-2-.3z" fill="#f9a8b8" stroke="none"/></g></g>
+          </svg>
           <!-- Real app screen. For a new release, replace the image under the same name. -->
-          <div class="bg-gray-900 p-2.5 rounded-[2.25rem] shadow-2xl" style="width: 280px;">
+          <div class="hero-phone bg-gray-900 p-2.5 rounded-[2.25rem] shadow-2xl" style="width: 280px;">
             <img src="../assets/images/app-hero-ru.webp" alt="Экран приложения Magerly с гидом по неделям" class="w-full rounded-[1.75rem]" width="540" height="1168">
           </div>
-          <a href="#app-screenshots" class="inline-flex items-center min-h-[44px] mt-3 px-3 text-white font-semibold underline underline-offset-4">Посмотреть, как выглядит</a>
+          <a href="#app-screenshots" class="relative z-[3] inline-flex items-center min-h-[44px] mb-6 px-3 text-primary-700 font-semibold underline underline-offset-4">Посмотреть, как выглядит</a>
         </div>
       </div>
     </div>
@@ -471,7 +475,7 @@
   <!-- Age Calculator Section -->
     <section id="age-calculator" class="scroll-mt-12 section-padding bg-sky-app" aria-labelledby="calculator-heading">
     <div class="container-max">
-      <div class="text-center mb-12">
+      <div class="text-center mb-8 md:mb-12">
         <h2 id="calculator-heading" class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
           Сколько вашему малышу?
         </h2>
@@ -567,7 +571,7 @@
     <!-- Features Section -->
     <section id="features" class="section-padding bg-gray-50" aria-labelledby="features-heading">
     <div class="container-max">
-      <div class="text-center mb-16">
+      <div class="text-center mb-10 md:mb-16">
         <h2 id="features-heading" class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
           Что умеет Magerly
         </h2>
@@ -576,86 +580,84 @@
         </p>
       </div>
       
-      <div class="feature-grid grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
-        <!-- Feature 1 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l3.5-4.5 3 2.5L20 6"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Отслеживание роста</h3>
-          <p class="text-gray-600">
-            Рост и вес на наглядных графиках с процентилями.
-          </p>
+      <div class="grid gap-12 lg:grid-cols-3">
+        <div>
+          <h3 class="text-xl font-bold pb-4 mb-6 border-b border-gray-300">Следить за развитием</h3>
+          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            <li class="flex gap-4">
+              <span class="icon-tile tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15.5l2.2 2.2 4-4.2"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Навыки по неделям</h4>
+                <p class="text-gray-600">Смотрите, какие навыки ждать на каждой неделе, и отмечайте освоенные. Ежедневное напоминание приносит факт о возрасте малыша.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="icon-tile tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l3.5-4.5 3 2.5L20 6"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Отслеживание роста</h4>
+                <p class="text-gray-600">Рост и вес на наглядных графиках с процентилями.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="icon-tile tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.8L17 21l-1.5-7.5"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Достижения</h4>
+                <p class="text-gray-600">Получайте значки за новые навыки и смотрите, сколько уже пройдено.</p>
+              </div>
+            </li>
+          </ul><!-- end development -->
         </div>
-        
-        <!-- Feature 2 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15.5l2.2 2.2 4-4.2"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Навыки по неделям</h3>
-          <p class="text-gray-600">
-            Смотрите, какие навыки ждать на каждой неделе, и отмечайте освоенные. Ежедневное напоминание приносит факт о возрасте малыша.
-          </p>
+        <div>
+          <h3 class="text-xl font-bold pb-4 mb-6 border-b border-gray-300">Помощь каждый день</h3>
+          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            <li class="flex gap-4">
+              <span class="icon-tile tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Ежедневные рекомендации по возрасту</h4>
+                <p class="text-gray-600">Каждый день — советы и занятия, которые подходят малышу по возрасту.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="icon-tile tone-care"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8.5h6M10 8.5V5.5a2 2 0 0 1 4 0v3M9.5 8.5C8.5 9 8 10 8 11v8a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-8c0-1-.5-2-1.5-2.5M8 13.5h3M8 17h3"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Быстрые записи</h4>
+                <p class="text-gray-600">Отмечайте кормления, подгузники и сон одним касанием и смотрите записи за последние 30 дней.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="icon-tile tone-rest"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Звуки для сна</h4>
+                <p class="text-gray-600">Белый шум и другие спокойные звуки с таймером, который их выключит.</p>
+              </div>
+            </li>
+          </ul><!-- end daily -->
         </div>
-        
-        <!-- Feature 3 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Ежедневные рекомендации по возрасту</h3>
-          <p class="text-gray-600">
-            Каждый день — советы и занятия, которые подходят малышу по возрасту.
-          </p>
-        </div>
-        
-        <!-- Feature 4 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13c-3.5 0-6.5.5-8.5 2zM12 6.5v13"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Библиотека материалов</h3>
-          <p class="text-gray-600">
-            Читайте советы для возраста вашего малыша, когда появляется вопрос.
-          </p>
-        </div>
-        
-        <!-- Feature 5 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-play"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="12.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="8" y="3.5" width="8" height="8" rx="1.5"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Центр игр</h3>
-          <p class="text-gray-600">
-            Игры и занятия для ума и тела.
-          </p>
-        </div>
-        
-        <!-- Feature 6 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-grow"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.8L17 21l-1.5-7.5"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Достижения</h3>
-          <p class="text-gray-600">
-            Получайте значки за новые навыки и смотрите, сколько уже пройдено.
-          </p>
-        </div>
-        
-        <!-- Feature 7 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-care"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8.5h6M10 8.5V5.5a2 2 0 0 1 4 0v3M9.5 8.5C8.5 9 8 10 8 11v8a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-8c0-1-.5-2-1.5-2.5M8 13.5h3M8 17h3"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Быстрые записи</h3>
-          <p class="text-gray-600">
-            Отмечайте кормления, подгузники и сон одним касанием и смотрите записи за последние 30 дней.
-          </p>
-        </div>
-        
-        <!-- Feature 8 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-rest"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Звуки для сна</h3>
-          <p class="text-gray-600">
-            Белый шум и другие спокойные звуки с таймером, который их выключит.
-          </p>
-        </div>
-        
-        <!-- Feature 9 -->
-        <div class="card text-center">
-          <span class="icon-tile mb-4 tone-play"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-          <h3 class="text-xl font-semibold mb-3">Карточки достижений</h3>
-          <p class="text-gray-600">
-            Создайте карточку с фото и возрастом малыша и поделитесь ею с близкими.
-          </p>
+        <div>
+          <h3 class="text-xl font-bold pb-4 mb-6 border-b border-gray-300">Играть, узнавать, запоминать</h3>
+          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            <li class="flex gap-4">
+              <span class="icon-tile tone-play"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="12.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="8" y="3.5" width="8" height="8" rx="1.5"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Центр игр</h4>
+                <p class="text-gray-600">Игры и занятия для ума и тела.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="icon-tile tone-play"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Карточки достижений</h4>
+                <p class="text-gray-600">Создайте карточку с фото и возрастом малыша и поделитесь ею с близкими.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="icon-tile tone-guide"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13c-3.5 0-6.5.5-8.5 2zM12 6.5v13"/></svg></span>
+              <div>
+                <h4 class="text-lg font-semibold mb-1">Библиотека материалов</h4>
+                <p class="text-gray-600">Читайте советы для возраста вашего малыша, когда появляется вопрос.</p>
+              </div>
+            </li>
+          </ul><!-- end together -->
         </div>
       </div>
       
@@ -682,7 +684,7 @@
   <!-- How It Works Section -->
   <section id="how-it-works" class="section-padding bg-white">
     <div class="container-max">
-      <div class="text-center mb-16">
+      <div class="text-center mb-10 md:mb-16">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
           Как это работает
         </h2>
@@ -691,9 +693,14 @@
         </p>
       </div>
       
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="steps relative grid md:grid-cols-3 gap-8">
+        <svg class="flight flight-steps" viewBox="0 0 1200 120" fill="none" aria-hidden="true">
+          <mask id="trail-steps" maskUnits="userSpaceOnUse" x="-300" y="-300" width="2000" height="1300"><path class="flight-reveal" d="M0 95C70 100 140 80 200 60 330 15 470 10 600 60 730 110 870 110 1000 60 1080 28 1130 20 1190 26" pathLength="1" stroke="#fff" stroke-width="12"/></mask>
+          <path d="M0 95C70 100 140 80 200 60 330 15 470 10 600 60 730 110 870 110 1000 60 1080 28 1130 20 1190 26" mask="url(#trail-steps)" stroke="#1d8fd1" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
+          <g class="flight-plane"><g transform="translate(-32 -21)" stroke="#1e3a5f" stroke-width="1.6" stroke-linejoin="round"><path d="M12 23L20 41 27 28z" fill="#cfe6f5"/><path d="M2 3L64 19 12 23z" fill="#fff"/><path d="M12 23L64 19 27 29z" fill="#e6f1f9"/><path d="M64 19L27 29 44 37z" fill="#fff"/><path d="M27 17.2c-2-2.4-5.4-.3-3.4 2 .8.9 2.200 1.500 3.600 2 .9-1.200 1.700-2.500 1.800-3.700.2-2.700-2.700-3-2-.3z" fill="#f9a8b8" stroke="none"/></g></g>
+        </svg>
         <div class="text-center">
-          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center text-2xl font-bold text-primary-600 mx-auto mb-4">
+          <div style="--step: 1" class="step-number w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center text-2xl font-bold text-primary-600 mx-auto mb-4">
             1
           </div>
           <h3 class="text-xl font-semibold mb-3">Скачайте и настройте</h3>
@@ -703,7 +710,7 @@
         </div>
         
         <div class="text-center">
-          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center text-2xl font-bold text-primary-600 mx-auto mb-4">
+          <div style="--step: 2" class="step-number w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center text-2xl font-bold text-primary-600 mx-auto mb-4">
             2
           </div>
           <h3 class="text-xl font-semibold mb-3">Отмечайте достижения</h3>
@@ -713,7 +720,7 @@
         </div>
         
         <div class="text-center">
-          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center text-2xl font-bold text-primary-600 mx-auto mb-4">
+          <div style="--step: 3" class="step-number w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center text-2xl font-bold text-primary-600 mx-auto mb-4">
             3
           </div>
           <h3 class="text-xl font-semibold mb-3">Получайте подсказки</h3>
@@ -734,40 +741,41 @@
   <!-- App Screenshots Carousel Section -->
   <section id="app-screenshots" class="section-padding bg-sky-app">
     <div class="container-max">
-      <div class="text-center mb-12">
+      <div class="text-center mb-8 md:mb-12">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
           Загляните в приложение
         </h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Листайте пальцем или стрелками.
+          Главный экран, календарь недель, звуки животных и профиль малыша.
         </p>
       </div>
 
       <div class="max-w-6xl mx-auto">
         <!-- Carousel Container -->
-        <div class="relative bg-white rounded-2xl shadow-2xl overflow-hidden" id="carousel-container">
+        <div class="relative rounded-2xl shadow-xl overflow-hidden" id="carousel-container">
           <!-- Carousel Track -->
-          <div class="relative overflow-hidden bg-gradient-to-b from-blue-50 to-white" style="height: 600px;">
-            <div id="carousel-track" class="flex h-full overflow-x-auto snap-x snap-mandatory" tabindex="0" role="region" aria-label="Снимки экрана приложения">
+          <!-- The five pictures are one drawing, so they stand side by side without gaps -->
+          <div>
+            <div id="carousel-track" class="flex overflow-x-auto snap-x" tabindex="0" role="region" aria-label="Снимки экрана приложения">
               <!-- Slide 1 -->
-              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/app-screenshot-1-ru.webp" alt="Главный экран на 7 неделе с интересным фактом" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
+              <div class="carousel-slide snap-start">
+                <img src="../assets/images/app-screenshot-1-ru.webp" alt="Главный экран на 7 неделе с интересным фактом" class="block w-full" width="600" height="1304" loading="lazy">
               </div>
               <!-- Slide 2 -->
-              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/app-screenshot-2-ru.webp" alt="Мама с малышом. Подписи: 300 советов, 1000+ навыков, 1000+ упражнений" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
+              <div class="carousel-slide snap-start">
+                <img src="../assets/images/app-screenshot-2-ru.webp" alt="Мама с малышом. Подписи: 300 советов, 1000+ навыков, 1000+ упражнений" class="block w-full" width="600" height="1304" loading="lazy">
               </div>
               <!-- Slide 3 -->
-              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/app-screenshot-3-ru.webp" alt="Календарь недель, раскрашенный по настроению малыша" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
+              <div class="carousel-slide snap-start">
+                <img src="../assets/images/app-screenshot-3-ru.webp" alt="Календарь недель, раскрашенный по настроению малыша" class="block w-full" width="600" height="1304" loading="lazy">
               </div>
               <!-- Slide 4 -->
-              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/app-screenshot-4-ru.webp" alt="Животные фермы и звуки, которые они издают" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
+              <div class="carousel-slide snap-start">
+                <img src="../assets/images/app-screenshot-4-ru.webp" alt="Животные фермы и звуки, которые они издают" class="block w-full" width="600" height="1304" loading="lazy">
               </div>
               <!-- Slide 5 -->
-              <div class="carousel-slide snap-start flex-shrink-0 w-full md:w-1/2 lg:w-1/3 h-full flex items-center justify-center p-2">
-                <img src="../assets/images/app-screenshot-5-ru.webp" alt="Профиль малыша: вес, рост и прогресс навыков" class="h-full w-auto object-contain" width="600" height="1304" loading="lazy">
+              <div class="carousel-slide snap-start">
+                <img src="../assets/images/app-screenshot-5-ru.webp" alt="Профиль малыша: вес, рост и прогресс навыков" class="block w-full" width="600" height="1304" loading="lazy">
               </div>
             </div>
           </div>
@@ -804,7 +812,7 @@
   <!-- Pricing Section -->
   <section id="pricing" class="section-padding bg-gradient-to-b from-white to-gray-50">
     <div class="container-max">
-      <div class="text-center mb-16">
+      <div class="text-center mb-10 md:mb-16">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
           Цены
         </h2>
@@ -911,13 +919,13 @@
   <!-- FAQ Section -->
   <section id="faq" class="section-padding bg-gray-50">
     <div class="container-max">
-      <div class="text-center mb-16">
+      <div class="text-center mb-10 md:mb-16">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
           Часто задаваемые вопросы
         </h2>
       </div>
       
-      <div class="grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
+      <div class="faq-grid grid lg:grid-cols-2 gap-3 md:gap-6 max-w-6xl mx-auto">
         <details class="card">
           <summary class="faq-question w-full text-left flex justify-between items-center py-2">
             <span class="font-semibold">Magerly бесплатный?</span>
@@ -1004,11 +1012,11 @@
   <!-- Blog Preview Section -->
   <section id="blog" class="section-padding bg-white">
     <div class="container-max">
-      <div class="text-center mb-12">
+      <div class="text-center mb-8 md:mb-12">
         <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Из нашего блога</h2>
         <p class="text-lg text-gray-600 max-w-2xl mx-auto">Советы и руководства по вехам развития</p>
       </div>
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="post-grid grid md:grid-cols-3 gap-4 md:gap-8">
         <a href="/ru/blog/baby-walking-milestones.html" class="card hover:shadow-xl transition-shadow group">
           <div class="aspect-video bg-gradient-to-br from-blue-100 to-primary-50 rounded-lg mb-4 flex items-center justify-center">
             <img src="/assets/images/blog/baby-walking-milestones-ru-640.webp" alt="" class="w-full rounded-xl object-cover" width="640" height="360" loading="lazy">
@@ -1047,20 +1055,25 @@
   </section>
 
   <!-- Final CTA Section -->
-  <section class="section-padding bg-primary-600 text-white">
-    <div class="container-max text-center">
+  <section class="sky sky-band section-padding relative overflow-hidden">
+        <svg class="flight flight-cta" viewBox="0 0 1200 220" fill="none" aria-hidden="true">
+      <mask id="trail-cta" maskUnits="userSpaceOnUse" x="-300" y="-300" width="2000" height="1300"><path class="flight-reveal" d="M-40 170C80 200 196 160 196 96 196 44 122 44 122 98 122 160 230 120 330 44 420-20 760-20 880 30 960 64 1040 110 1130 66" pathLength="1" stroke="#fff" stroke-width="12"/></mask>
+      <path d="M-40 170C80 200 196 160 196 96 196 44 122 44 122 98 122 160 230 120 330 44 420-20 760-20 880 30 960 64 1040 110 1130 66" mask="url(#trail-cta)" stroke="#1d8fd1" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
+      <g class="flight-plane"><g transform="translate(-32 -21)" stroke="#1e3a5f" stroke-width="1.6" stroke-linejoin="round"><path d="M12 23L20 41 27 28z" fill="#cfe6f5"/><path d="M2 3L64 19 12 23z" fill="#fff"/><path d="M12 23L64 19 27 29z" fill="#e6f1f9"/><path d="M64 19L27 29 44 37z" fill="#fff"/><path d="M27 17.2c-2-2.4-5.4-.3-3.4 2 .8.9 2.200 1.500 3.600 2 .9-1.200 1.700-2.500 1.800-3.700.2-2.700-2.700-3-2-.3z" fill="#f9a8b8" stroke="none"/></g></g>
+    </svg>
+    <div class="container-max text-center relative z-[3]">
       <h2 class="text-3xl lg:text-4xl font-bold mb-4">
         Готовы начать?
       </h2>
-      <p class="text-xl text-white mb-8 max-w-2xl mx-auto">
+      <p class="text-xl text-gray-800 mb-8 max-w-2xl mx-auto">
         Magerly помогает следить за ростом малыша и отмечать каждую веху.
       </p>
       
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="#download" data-download-button data-location="final-cta" class="inline-block text-center btn-primary bg-white text-primary-600">
+        <a href="#download" data-download-button data-location="final-cta" class="inline-block text-center btn-primary">
           Скачать бесплатно
         </a>
-        <a href="./privacy.html" class="inline-flex items-center justify-center px-8 py-3 rounded-lg font-semibold border-2 border-white text-white hover:bg-white hover:text-primary-600 transition-colors">
+        <a href="./privacy.html" class="btn-secondary inline-flex items-center justify-center">
           Политика конфиденциальности
         </a>
       </div>

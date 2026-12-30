@@ -181,6 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initLanguageMenu,
     initFooter,
     initCarousel,
+    initBlogFilter,
   ].forEach((start) => {
     try {
       start();
@@ -1180,6 +1181,10 @@ function initCarousel() {
   
   // aria-disabled keeps keyboard focus on the button at either end
   const update = () => {
+    // On wide screens all pictures fit, so there is nothing to scroll
+    const fits = track.scrollWidth - track.clientWidth < 5;
+    prev.hidden = fits;
+    next.hidden = fits;
     prev.setAttribute('aria-disabled', String(track.scrollLeft < 5));
     next.setAttribute('aria-disabled', String(track.scrollLeft + track.clientWidth > track.scrollWidth - 5));
   };
@@ -1187,6 +1192,104 @@ function initCarousel() {
   window.addEventListener('resize', update);
   update();
 }
+
+// Blog list: filter by topic and search in titles and summaries. The choice stays in the address,
+// so it is still there after opening an article and going back.
+function initBlogFilter() {
+  const bar = document.getElementById('blog-filter');
+  if (!bar) return;
+  
+  const search = document.getElementById('blog-search');
+  const count = document.getElementById('blog-count');
+  const empty = document.getElementById('blog-empty');
+  const buttons = [...bar.querySelectorAll('[data-topic]')];
+  const russian = document.documentElement.lang === 'ru';
+  const normalize = (text) => text.toLowerCase().replace(/ё/g, 'е').replace(/[’]/g, "'").trim();
+  const posts = [...document.querySelectorAll('.post-grid > .card')].map((card) => ({
+    card,
+    text: normalize(`${card.querySelector('.topic-chip').textContent} ${card.querySelector('h2').textContent} ${card.querySelector('p').textContent}`),
+  }));
+  const params = new URLSearchParams(location.search);
+  let topic = buttons.some((button) => button.dataset.topic === params.get('topic')) ? params.get('topic') : '';
+  search.value = params.get('q') || '';
+  
+  const update = () => {
+    const words = normalize(search.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    posts.forEach(({ card, text }) => {
+      const match = (!topic || card.querySelector(`.topic-chip.tone-${topic}`)) && words.every((word) => text.includes(word));
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.topic === topic)));
+    const filtered = Boolean(topic || words.length);
+    count.classList.toggle('hidden', !filtered || !shown);
+    count.textContent = !filtered
+      ? ''
+      : russian
+        ? `${shown} ${{ one: 'статья', few: 'статьи' }[new Intl.PluralRules('ru').select(shown)] || 'статей'}`
+        : `${shown} ${shown === 1 ? 'article' : 'articles'}`;
+    empty.classList.toggle('hidden', shown > 0);
+    
+    const url = new URL(location.href);
+    url.searchParams.delete('topic');
+    url.searchParams.delete('q');
+    if (topic) url.searchParams.set('topic', topic);
+    if (words.length) url.searchParams.set('q', search.value.trim());
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  };
+  
+  // The cards that stay glide to their new places
+  const glide = () => {
+    if (!document.startViewTransition || scrollMotion() === 'auto') return update();
+    
+    posts.forEach(({ card }, index) => (card.style.viewTransitionName = `post-${index}`));
+    const transition = document.startViewTransition(update);
+    transition.ready.catch(() => {});
+    transition.finished.finally(() =>
+      posts.forEach(({ card }) => (card.style.viewTransitionName = ''))
+    );
+  };
+  
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      topic = button.dataset.topic;
+      glide();
+    })
+  );
+  search.addEventListener('input', update);
+  document.getElementById('blog-reset').addEventListener('click', () => {
+    topic = '';
+    search.value = '';
+    update();
+    search.focus();
+  });
+  
+  bar.classList.replace('hidden', 'flex');
+  bar.classList.add('flex-col');
+  update();
+}
+
+// Between pages, the picture on an article card and the cover of that article are one picture.
+// The style names the cover; here the card that was opened, or left, gets the same name.
+function shareCover(transition, url) {
+  // The browser may skip a transition, which is no error
+  transition?.ready.catch(() => {});
+  if (!transition || !url) return;
+  const image = [...document.querySelectorAll('a.card')].find((card) => card.href === url)?.querySelector('img');
+  const box = image?.getBoundingClientRect();
+  if (!box || box.bottom < 0 || box.top > window.innerHeight) return;
+  
+  const cover = document.querySelector(".article-column img[fetchpriority='high']");
+  if (cover) cover.style.viewTransitionName = 'none';
+  image.style.viewTransitionName = 'article-cover';
+  transition.finished.finally(() => {
+    if (cover) cover.style.viewTransitionName = '';
+    image.style.viewTransitionName = '';
+  });
+}
+window.addEventListener('pageswap', (event) => shareCover(event.viewTransition, event.activation?.entry?.url));
+window.addEventListener('pagereveal', (event) => shareCover(event.viewTransition, window.navigation?.activation?.from?.url));
 
 // Footer functionality
 function initFooter() {
