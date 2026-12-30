@@ -1,5 +1,7 @@
 # Social Media Meta Tags Implementation
 
+> **Outdated (December 2026):** the SVG previews were removed. The site uses `public/og-preview.png` and `public/twitter-card.png`, plus the `-ru` versions on Russian pages.
+
 ## Overview
 Added comprehensive Open Graph and Twitter Card meta tags to all pages of the Magerly website, along with custom social media preview images.
 

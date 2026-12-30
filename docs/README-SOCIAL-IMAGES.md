@@ -1,5 +1,7 @@
 # Social Media Preview Images
 
+> **Outdated (December 2026):** the SVG previews were removed. The site uses `public/og-preview.png` and `public/twitter-card.png`, plus the `-ru` versions on Russian pages.
+
 This directory contains social media preview images for Magerly website.
 
 ## Current Images
