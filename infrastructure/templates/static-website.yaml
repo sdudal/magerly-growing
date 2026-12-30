@@ -30,6 +30,7 @@ Parameters:
 
 Conditions:
   HasSubdomain: !Not [!Equals [!Ref SubdomainName, '']]
+  IsRootDomain: !Equals [!Ref SubdomainName, '']
 
 Resources:
   # S3 Bucket for Static Website Hosting
@@ -119,15 +120,36 @@ Resources:
         function handler(event) {
           var request = event.request;
           var uri = request.uri;
+          var host = request.headers.host ? request.headers.host.value : '';
+
+          // www.magerly.com -> magerly.com, keeping the path and query
+          if (host.startsWith('www.')) {
+            var query = [];
+            for (var key in request.querystring) {
+              var item = request.querystring[key];
+              (item.multiValue || [item]).forEach(function (v) {
+                query.push(v.value === '' ? key : key + '=' + v.value);
+              });
+            }
+            return {
+              statusCode: 301,
+              statusDescription: 'Moved Permanently',
+              headers: {
+                location: { value: 'https://' + host.slice(4) + uri + (query.length ? '?' + query.join('&') : '') }
+              }
+            };
+          }
+
           if (uri.endsWith('/')) {
             request.uri += 'index.html';
           } else if (!uri.includes('.')) {
             request.uri += '/index.html';
           }
+
           return request;
         }
       FunctionConfig:
-        Comment: 'Rewrites /ru/ to /ru/index.html for S3 origin'
+        Comment: 'Redirects www to the main domain; rewrites /ru/ to /ru/index.html'
         Runtime: cloudfront-js-2.0
 
   # CloudFront Distribution
@@ -140,6 +162,7 @@ Resources:
             - HasSubdomain
             - !Sub '${SubdomainName}.${DomainName}'
             - !Ref DomainName
+          - !If [HasSubdomain, !Ref 'AWS::NoValue', !Sub 'www.${DomainName}']
         DefaultCacheBehavior:
           TargetOriginId: S3Origin
           ViewerProtocolPolicy: redirect-to-https
@@ -206,6 +229,29 @@ Resources:
         - !Sub '${SubdomainName}.${DomainName}'
         - !Ref DomainName
       Type: A
+      AliasTarget:
+        DNSName: !GetAtt CloudFrontDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2  # CloudFront hosted zone ID
+
+  # www redirects to the main domain (see UrlRewriteFunction)
+  WwwDNSRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsRootDomain
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub 'www.${DomainName}'
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt CloudFrontDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2  # CloudFront hosted zone ID
+
+  WwwDNSRecordIPv6:
+    Type: AWS::Route53::RecordSet
+    Condition: IsRootDomain
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub 'www.${DomainName}'
+      Type: AAAA
       AliasTarget:
         DNSName: !GetAtt CloudFrontDistribution.DomainName
         HostedZoneId: Z2FDTNDATAQYW2  # CloudFront hosted zone ID
