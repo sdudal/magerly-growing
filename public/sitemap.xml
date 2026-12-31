@@ -1105,26 +1105,6 @@
   <xhtml:link rel="alternate" hreflang="ru" href="https://magerly.com/ru/blog/potty-training-readiness-signs.html" />
 </url>
 
-<!-- Growth percentile calculator -->
-<url>
-  <loc>https://magerly.com/growth-calculator.html</loc>
-  <lastmod>2026-12-31</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-  <xhtml:link rel="alternate" hreflang="en" href="https://magerly.com/growth-calculator.html" />
-  <xhtml:link rel="alternate" hreflang="ru" href="https://magerly.com/ru/growth-calculator.html" />
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://magerly.com/growth-calculator.html" />
-</url>
-<url>
-  <loc>https://magerly.com/ru/growth-calculator.html</loc>
-  <lastmod>2026-12-31</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-  <xhtml:link rel="alternate" hreflang="en" href="https://magerly.com/growth-calculator.html" />
-  <xhtml:link rel="alternate" hreflang="ru" href="https://magerly.com/ru/growth-calculator.html" />
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://magerly.com/growth-calculator.html" />
-</url>
-
 <!-- Printable milestone checklist -->
 <url>
   <loc>https://magerly.com/milestone-checklist.html</loc>
