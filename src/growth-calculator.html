@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Growth Percentile Calculator (WHO, Birth to 5 Years) | Magerly</title>
+
+  <meta name="description" content="Free growth percentile calculator: enter your child's weight, length or height and head size and see the percentile on the WHO charts. Birth to 5 years.">
+  <meta name="author" content="Magerly">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://magerly.com/growth-calculator.html">
+
+  <link rel="alternate" hreflang="en" href="https://magerly.com/growth-calculator.html">
+  <link rel="alternate" hreflang="ru" href="https://magerly.com/ru/growth-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://magerly.com/growth-calculator.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magerly.com/growth-calculator.html">
+  <meta property="og:title" content="Baby Growth Percentile Calculator (WHO, Birth to 5 Years) | Magerly">
+  <meta property="og:description" content="Free growth percentile calculator: enter your child's weight, length or height and head size and see the percentile on the WHO charts. Birth to 5 years.">
+  <meta property="og:image" content="https://magerly.com/og-preview.png">
+  <meta property="og:site_name" content="Magerly">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:image" content="https://magerly.com/og-preview.png">
+
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" href="./assets/images/icon.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Baby Growth Percentile Calculator",
+  "url": "https://magerly.com/growth-calculator.html",
+  "description": "Free growth percentile calculator: enter your child's weight, length or height and head size and see the percentile on the WHO charts. Birth to 5 years.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Magerly",
+    "url": "https://magerly.com"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://magerly.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Growth calculator"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-gray-50">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50 header-sticky" role="navigation" aria-label="Main navigation">
+    <div class="container-max">
+      <div class="flex justify-between items-center py-4 gutter">
+        <a href="/" class="flex items-center space-x-2" aria-label="Magerly Homepage">
+          <img src="./assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
+          <span class="text-xl font-bold text-primary-600">Magerly</span>
+        </a>
+
+        <div class="hidden md:flex space-x-5 lg:space-x-8">
+          <a href="/#features" class="text-gray-600 hover:text-primary-600 transition-colors">Features</a>
+          <a href="/#how-it-works" class="text-gray-600 hover:text-primary-600 transition-colors">How It Works</a>
+          <a href="/blog/" class="text-gray-600 hover:text-primary-600 transition-colors">Blog</a>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-4">
+          <div class="relative" id="language-selector">
+            <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+                    aria-label="Select language"
+                    id="language-toggle"
+                    aria-expanded="false" aria-controls="language-dropdown">
+              <img src="./assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+              <span class="hidden sm:inline text-sm font-medium">English</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg hidden z-50" id="language-dropdown">
+              <a href="/growth-calculator.html" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 first:rounded-t-lg transition-colors">
+                <img src="./assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+                <span>English</span>
+              </a>
+              <a href="/ru/growth-calculator.html" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 last:rounded-b-lg transition-colors">
+                <img src="./assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+                <span>Русский</span>
+              </a>
+            </div>
+          </div>
+          <a href="/#download" data-download-button data-location="header" class="inline-block text-center btn-primary">Download</a>
+        </div>
+
+        <a href="/#download" data-download-button data-location="mobile-header" class="inline-block text-center md:hidden btn-primary px-6 py-2.5">Download</a>
+
+        <button class="md:hidden p-2" id="mobile-menu-button"
+                aria-expanded="false"
+                aria-controls="mobile-menu-overlay"
+                aria-label="Open navigation menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    </nav>
+  </header>
+
+  <div class="md:hidden fixed inset-0 z-[60] bg-black bg-opacity-50 hidden"
+       id="mobile-menu-overlay"
+       aria-hidden="true"
+       aria-modal="true"
+       role="dialog"
+       aria-labelledby="mobile-menu-title">
+    <div class="bg-white w-64 h-full p-6 overflow-y-auto" role="document">
+      <div class="flex justify-between items-center mb-8">
+        <span id="mobile-menu-title" class="text-xl font-bold text-primary-600">Magerly</span>
+        <button id="mobile-menu-close" class="p-2" aria-label="Close navigation menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="space-y-4 border-b border-gray-200 pb-4 mb-4" role="navigation" aria-label="Mobile navigation">
+        <a href="/#features" class="block py-2 text-gray-600 hover:text-primary-600">Features</a>
+        <a href="/#how-it-works" class="block py-2 text-gray-600 hover:text-primary-600">How It Works</a>
+        <a href="/blog/" class="block py-2 text-gray-600 hover:text-primary-600">Blog</a>
+      </nav>
+      <div class="mb-4 pb-4 border-b border-gray-200">
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Language</p>
+        <div class="space-y-2">
+          <a href="/growth-calculator.html" class="flex items-center space-x-2 py-2 text-primary-600 font-semibold">
+            <img src="./assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+            <span>English</span>
+          </a>
+          <a href="/ru/growth-calculator.html" class="flex items-center space-x-2 py-2 text-gray-600 hover:text-primary-600">
+            <img src="./assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+            <span>Русский</span>
+          </a>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Legal</p>
+        <a href="/privacy.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Privacy Policy</a>
+        <a href="/terms.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="pt-20">
+    <nav class="article-column gutter py-4 print:hidden" aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-x-2 text-sm text-gray-500">
+        <li><a href="/" class="hover:text-primary-600 transition-colors">Home</a></li>
+        <li><span aria-hidden="true">/</span></li>
+        <li class="text-gray-900 font-medium" aria-current="page">Growth calculator</li>
+      </ol>
+    </nav>
+
+    <article class="article-column gutter pb-16">
+      <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Baby Growth Percentile Calculator</h1>
+      <p class="text-lg text-gray-600 mb-8">Enter one measurement or all three. The calculator shows the percentile and the place on the World Health Organization (WHO) charts, from birth to 5 years.</p>
+
+      <noscript><p class="mb-6 p-4 bg-white rounded-lg">The calculator needs JavaScript. Turn it on in your browser to see percentiles.</p></noscript>
+      <form id="growth-form" class="card space-y-6 text-base">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <fieldset>
+            <legend class="text-sm font-medium text-gray-700 mb-2">Your child</legend>
+            <div class="flex gap-3"><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="sex" value="girl" class="w-5 h-5 flex-shrink-0"> Girl</label><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="sex" value="boy" class="w-5 h-5 flex-shrink-0"> Boy</label></div>
+          </fieldset>
+          <fieldset>
+            <legend class="text-sm font-medium text-gray-700 mb-2">Units</legend>
+            <div class="flex gap-3"><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="units" value="metric" class="w-5 h-5 flex-shrink-0" checked> kg and cm</label><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="units" value="us" class="w-5 h-5 flex-shrink-0"> lb and in</label></div>
+          </fieldset>
+          <div>
+            <label for="growth-birth" class="block text-sm font-medium text-gray-700 mb-2">Birth date</label>
+            <input type="date" id="growth-birth" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white">
+          </div>
+          <div>
+            <label for="growth-date" class="block text-sm font-medium text-gray-700 mb-2">Measured on</label>
+            <input type="date" id="growth-date" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white">
+          </div>
+        </div>
+        <p class="text-gray-700">Fill in what you know.</p>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="flex gap-3">
+            <div class="flex-1"><label for="weight" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Weight, kg" data-us="Weight, lb">Weight, kg</label>
+              <input type="text" inputmode="decimal" autocomplete="off" id="weight" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+            <div class="flex-1 hidden" id="ounces-field"><label for="ounces" class="block text-sm font-medium text-gray-700 mb-2">and ounces</label>
+              <input type="text" inputmode="decimal" autocomplete="off" id="ounces" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+          </div>
+          <div><label for="length" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Length or height, cm" data-us="Length or height, in">Length or height, cm</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="length" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white" aria-describedby="length-help">
+            <p id="length-help" class="text-sm text-gray-600 mt-1">Up to age 2 lying down, from age 2 standing.</p></div>
+          <div><label for="head" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Head circumference, cm" data-us="Head circumference, in">Head circumference, cm</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="head" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+        </div>
+        <p id="growth-error" class="hidden text-red-700 font-medium" role="alert"></p>
+        <button type="submit" class="btn-primary w-full sm:w-auto">Show percentiles</button>
+        <p class="text-sm text-gray-600">Your numbers stay in this browser. We do not receive or save them.</p>
+      </form>
+
+      <div id="growth-results" class="mt-8 space-y-6 scroll-mt-24 text-base outline-none" tabindex="-1" role="region" aria-label="Results"></div>
+
+      <div id="growth-next" class="hidden bg-primary-700 text-white p-6 rounded-xl text-center mt-6">
+        <h2 class="text-xl font-bold mb-2">Save this and follow it in the app</h2>
+        <p class="text-primary-100 text-base mb-4">One number says little; the line over several months says more. In Magerly you can record weight and height and see them on the WHO chart up to 24 months.</p>
+        <a href="/#download" data-download-button data-location="growth-calculator" class="inline-block bg-white text-primary-700 px-6 py-3 rounded-lg font-semibold shadow-lg text-base">Download Magerly</a>
+      </div>
+
+      <p class="mt-8 p-4 rounded-xl tone-guide text-base" style="background: var(--tone); color: var(--tone-ink)"><strong>This does not replace a doctor.</strong> A percentile compares your child with others. It does not say whether your child is healthy. If you are worried about growth or feeding, ask your doctor.</p>
+
+      <div class="text-gray-600 leading-relaxed space-y-6 mt-4">
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">What the percentile means</h2>
+        <p>A 40th percentile for weight means that about 40 of 100 children of the same age and sex weigh less, and about 60 weigh more. It is not a grade. Healthy children can be on the 10th percentile or the 90th.</p>
+        <p>Doctors look at several measurements over time. A child who stays near the same line is usually growing steadily. Talk to your doctor if the line drops or jumps, or if your child is not gaining weight.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">How to measure</h2>
+        <ul class="list-disc space-y-2 pl-6">
+          <li><strong>Weight:</strong> without clothes and with a dry diaper, on a baby scale.</li>
+          <li><strong>Length up to age 2:</strong> lying down on a firm, flat surface, legs gently straightened. It is easier with two people.</li>
+          <li><strong>Height from age 2:</strong> standing without shoes, back against a wall.</li>
+          <li><strong>Head:</strong> a soft tape around the widest part, just above the eyebrows and ears.</li>
+        </ul>
+        <p>Length measured at home can easily be off by a centimeter or more, which moves the percentile a lot. The numbers from your last checkup are the most reliable.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">If your baby was born early</h2>
+        <p>For babies born before 37 weeks, doctors usually count age from the due date for the first two years. To do the same here, enter the due date in place of the birth date.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">Where the numbers come from</h2>
+        <p>The calculator uses the <a href="https://www.who.int/tools/child-growth-standards/standards" class="text-primary-600 underline" target="_blank" rel="noopener noreferrer">WHO Child Growth Standards</a>: the tables of weight, length or height and head circumference for age, for boys and girls, by day. We read them on December 31, 2026. Between some days we fill in the values, which changes the result by less than 0.3 percentile points. WHO did not take part in making this page and does not endorse it.</p>
+        <p>In the United States, doctors usually change to the CDC charts at age 2, so their percentile can differ from this one.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">Read more</h2>
+        <ul class="list-disc space-y-2 pl-6">
+          <li><a href="/blog/baby-growth-chart-percentiles.html" class="text-primary-600 underline">Growth charts and percentiles explained</a></li>
+          <li><a href="/blog/how-to-track-baby-growth.html" class="text-primary-600 underline">How to track your baby's growth at home</a></li>
+          <li><a href="/#age-calculator" class="text-primary-600 underline">Baby age calculator</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-gray-900 text-white section-padding">
+    <div class="container-max">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <img src="./assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
+            <span class="text-xl font-bold">Magerly</span>
+          </div>
+          <p class="text-gray-400 mb-4">Your trusted companion for tracking baby growth milestones and celebrating every precious moment.</p>
+          <div class="flex space-x-4">
+            <a href="https://www.facebook.com/groups/981598013945421" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Join Magerly Facebook Community Group" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3a16 16 0 0 0-2.2-.2c-2.3 0-3.9 1.4-3.9 3.9v2.5H8v3h2.5V21z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/magerlygrowingtogether" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Follow @magerlygrowingtogether on Instagram" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path stroke-linecap="round" d="M16.6 7.4h.01"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Product</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/#features" class="hover:text-white transition-colors">Features</a></li>
+            <li><a href="/#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="/blog/" class="hover:text-white transition-colors">Blog</a></li>
+            <li><a href="/#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="/#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Legal</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Languages</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/" class="hover:text-white transition-colors">English</a></li>
+            <li><a href="/ru/" class="hover:text-white transition-colors">Русский</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm" data-copyright-year>© 2026 Magerly. All rights reserved.</p>
+        <p class="text-gray-400 text-sm mt-4 md:mt-0">Made with love for parents everywhere</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/growth-page.js"></script>
+</body>
+</html>
