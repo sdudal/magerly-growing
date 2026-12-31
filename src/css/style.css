@@ -154,6 +154,21 @@
     @apply bg-white rounded-xl shadow-lg p-6;
   }
   
+  /* Link to a tool inside an article */
+  .tool-link {
+    @apply flex items-center gap-3 my-6 p-4 rounded-xl text-base leading-normal;
+    background: var(--tone);
+    color: var(--tone-ink);
+  }
+  
+  .tool-link strong {
+    @apply block underline underline-offset-4;
+  }
+  
+  .tool-link:hover strong {
+    text-decoration-thickness: 2px;
+  }
+  
   /* Window with the QR code */
   .app-dialog {
     @apply w-full max-w-sm rounded-2xl p-6 text-center text-gray-900 shadow-2xl;

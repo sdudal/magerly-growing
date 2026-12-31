@@ -253,12 +253,10 @@ const CALCULATOR_TEXT = {
     howToEncourage: 'How you can help:',
     defaultTip:
       'Every baby develops at their own pace. Give your baby love, encouragement and activities that fit the age.',
-    messages: {
-      underSixMonths: 'A good time to start: record milestones from the very first weeks.',
-      underOneYear: 'A lot changes this year. See which skills to look for each week.',
-      underTwoYears: "Follow your toddler's growth and celebrate every achievement.",
-      older: 'You can look back at the first two years week by week.',
-    },
+    thisWeek: "See this week's activities for your baby",
+    weekMessage: (week) => `Your baby is in week ${week}. The app has simple activities and skills to look for in this week.`,
+    older: 'Look back at the first two years',
+    olderMessage: 'The app goes week by week through the first two years, so you can still look back at them.',
     milestones: {},
   },
   ru: {
@@ -285,12 +283,10 @@ const CALCULATOR_TEXT = {
     showTips: 'Советы',
     howToEncourage: 'Как помочь:',
     defaultTip: 'Каждый малыш развивается в своем темпе. Дарите ему любовь, поддержку и подходящие по возрасту занятия.',
-    messages: {
-      underSixMonths: 'Хорошее время начать: отмечайте навыки с первых недель.',
-      underOneYear: 'В этот год меняется многое. Смотрите, каких навыков ждать на каждой неделе.',
-      underTwoYears: 'Следите за ростом малыша и радуйтесь каждому достижению.',
-      older: 'Можно вернуться к первым двум годам неделя за неделей.',
-    },
+    thisWeek: 'Занятия для вашего малыша на эту неделю',
+    weekMessage: (week) => `Вашему малышу идет ${week}-я неделя. В приложении есть простые занятия и навыки именно для нее.`,
+    older: 'Вспомните первые два года',
+    olderMessage: 'Приложение рассказывает о первых двух годах неделя за неделей, и к ним можно вернуться.',
     milestones: {
       'First Smiles': {
         title: 'Первые улыбки',
@@ -638,17 +634,15 @@ class BabyAgeCalculator {
       .sort((a, b) => a.minAgeMonths - b.minAgeMonths)[0];
   }
   
+  // The app counts weeks the same way: the first seven days are week 1. It covers 104 weeks.
   updatePersonalizedMessage(age) {
-    const messageElement = document.getElementById('personalized-message');
-    if (!messageElement) return;
+    const heading = document.getElementById('personalized-heading');
+    const message = document.getElementById('personalized-message');
+    if (!heading || !message) return;
     
-    const { messages } = this.text;
-    let message = messages.older;
-    if (age.totalMonths < 6) message = messages.underSixMonths;
-    else if (age.totalMonths < 12) message = messages.underOneYear;
-    else if (age.totalMonths < 24) message = messages.underTwoYears;
-    
-    messageElement.textContent = message;
+    const week = Math.floor(age.totalDays / 7) + 1;
+    heading.textContent = week <= 104 ? this.text.thisWeek : this.text.older;
+    message.textContent = week <= 104 ? this.text.weekMessage(week) : this.text.olderMessage;
   }
   
   resetButtonState() {
