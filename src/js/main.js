@@ -1,5 +1,6 @@
 // Main JavaScript for Magerly Website
 
+import { detectPlatform } from './platform.js';
 import { campaignName, storeUrl } from './stores.js';
 
 // Google Analytics loads only after the visitor accepts it. The choice stays in this browser.
@@ -141,23 +142,6 @@ function formatLocalDate(date) {
 
 // Utility functions
 const utils = {
-  // Detect user's device and show appropriate app store button
-  detectPlatform() {
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    
-    // iOS detection
-    if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-      return 'ios';
-    }
-    
-    // Android detection
-    if (/android/i.test(userAgent)) {
-      return 'android';
-    }
-    
-    return 'desktop';
-  },
-
   // Enhanced Google Analytics 4 event tracking
   trackEvent(eventName, properties = {}) {
     // gtag exists only after the visitor has accepted analytics
@@ -188,27 +172,40 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Download links lead to the store buttons at the top of the home page.
-// On a phone they open its own store directly.
+// On a phone they open its own store directly, on a computer a code to scan with the phone.
 function initDownloadLinks() {
-  const platform = utils.detectPlatform();
+  const platform = detectPlatform();
   const campaign = campaignName(window.location.pathname);
+  const track = (store, location) =>
+    utils.trackEvent('download_button_click', {
+      platform: store,
+      detected_platform: platform,
+      button_location: location || 'unknown',
+    });
   
   document.querySelectorAll('[data-download-button]').forEach((link) => {
+    const { location } = link.dataset;
     const store = link.dataset.platform || platform;
     if (store !== 'desktop') {
-      link.href = storeUrl(store, campaign, link.dataset.location);
+      link.href = storeUrl(store, campaign, location);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
     
-    link.addEventListener('click', () => {
-      utils.trackEvent('download_button_click', {
-        platform: link.dataset.platform || platform,
-        detected_platform: platform,
-        button_location: link.dataset.location || 'unknown',
-      });
+    link.addEventListener('click', (event) => {
+      track(store, location);
+      if (store !== 'desktop' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation(); // no scrolling behind the window
+      import('./qr.js')
+        .then(({ openAppDialog }) => openAppDialog(campaign, location, (chosen) => track(chosen, `${location}-window`)))
+        .catch(() => (window.location.href = link.href));
     });
   });
+  
+  if (platform === 'desktop' && document.getElementById('hero-qr')) {
+    import('./qr.js').then(({ showHeroCode }) => showHeroCode(campaign)).catch(() => {});
+  }
 }
 
 // Icons for the calculator results, drawn like the ones in the page

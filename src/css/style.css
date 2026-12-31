@@ -154,6 +154,15 @@
     @apply bg-white rounded-xl shadow-lg p-6;
   }
   
+  /* Window with the QR code */
+  .app-dialog {
+    @apply w-full max-w-sm rounded-2xl p-6 text-center text-gray-900 shadow-2xl;
+  }
+  
+  .app-dialog::backdrop {
+    background: rgb(17 24 39 / 0.6);
+  }
+  
   /* The sky of the app */
   .sky {
     background: linear-gradient(#a4dff8, #d8f1fe);
