@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор перцентилей роста и веса (для вставки) | Magerly</title>
+  <!-- Shown inside other websites: no header, app links or analytics here -->
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../assets/images/icon.png">
+</head>
+<body class="bg-white" data-embed>
+  <main class="max-w-3xl mx-auto p-3">
+      <h1 class="text-2xl font-bold text-gray-900 mb-4">Калькулятор перцентилей роста и веса ребенка</h1>
+
+      <noscript><p class="mb-6 p-4 bg-white rounded-lg">Для калькулятора нужен JavaScript. Включите его в браузере, чтобы увидеть перцентили.</p></noscript>
+      <form id="growth-form" class="card space-y-6 text-base">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <fieldset>
+            <legend class="text-sm font-medium text-gray-700 mb-2">Ваш ребенок</legend>
+            <div class="flex gap-3"><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="sex" value="girl" class="w-5 h-5 flex-shrink-0"> Девочка</label><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="sex" value="boy" class="w-5 h-5 flex-shrink-0"> Мальчик</label></div>
+          </fieldset>
+          <fieldset>
+            <legend class="text-sm font-medium text-gray-700 mb-2">Единицы</legend>
+            <div class="flex gap-3"><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="units" value="metric" class="w-5 h-5 flex-shrink-0" checked> кг и см</label><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="units" value="us" class="w-5 h-5 flex-shrink-0"> фунты и дюймы</label></div>
+          </fieldset>
+          <div>
+            <label for="growth-birth" class="block text-sm font-medium text-gray-700 mb-2">Дата рождения</label>
+            <input type="date" id="growth-birth" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white">
+          </div>
+          <div>
+            <label for="growth-date" class="block text-sm font-medium text-gray-700 mb-2">День измерения</label>
+            <input type="date" id="growth-date" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white">
+          </div>
+        </div>
+        <p class="text-gray-700">Заполните то, что знаете.</p>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="flex gap-3">
+            <div class="flex-1"><label for="weight" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Вес, кг" data-us="Вес, фунты">Вес, кг</label>
+              <input type="text" inputmode="decimal" autocomplete="off" id="weight" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+            <div class="flex-1 hidden" id="ounces-field"><label for="ounces" class="block text-sm font-medium text-gray-700 mb-2">и унции</label>
+              <input type="text" inputmode="decimal" autocomplete="off" id="ounces" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+          </div>
+          <div><label for="length" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Рост, см" data-us="Рост, дюймы">Рост, см</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="length" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white" aria-describedby="length-help">
+            <p id="length-help" class="text-sm text-gray-600 mt-1">До 2 лет измеряют лежа, с 2 лет стоя.</p></div>
+          <div><label for="head" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Окружность головы, см" data-us="Окружность головы, дюймы">Окружность головы, см</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="head" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+        </div>
+        <p id="growth-error" class="hidden text-red-700 font-medium" role="alert"></p>
+        <button type="submit" class="btn-primary w-full sm:w-auto">Показать перцентили</button>
+        <p class="text-sm text-gray-600">Числа остаются в этом браузере. Мы их не получаем и не сохраняем.</p>
+      </form>
+
+      <div id="growth-results" class="mt-6 space-y-6 text-base outline-none" tabindex="-1" role="region" aria-label="Результаты"></div>
+
+      <p class="mt-6 text-base text-gray-700"><strong>Это не заменяет врача.</strong> Если вас беспокоит рост или кормление, спросите врача.</p>
+      <p class="mt-3 text-sm text-gray-600">По <a href="https://www.who.int/tools/child-growth-standards/standards" class="underline" target="_blank" rel="noopener noreferrer">стандартам роста детей ВОЗ</a>. ВОЗ не участвовала в создании калькулятора и не одобряла его.</p>
+      <p class="mt-3 text-sm text-gray-600">Калькулятор сделан в <a href="https://magerly.com/ru/growth-calculator.html" class="underline" target="_blank" rel="noopener">Magerly</a></p>
+  </main>
+
+  <script type="module" src="../js/growth-page.js"></script>
+</body>
+</html>

@@ -70,6 +70,8 @@ const TEXT = {
   },
 };
 const text = document.documentElement.lang === 'ru' ? TEXT.ru : TEXT.en;
+// The page made to be shown inside other websites
+const isEmbed = 'embed' in document.body.dataset;
 const $ = (id) => document.getElementById(id);
 const form = $('growth-form');
 const results = $('growth-results');
@@ -200,7 +202,7 @@ form.addEventListener('submit', (event) => {
   const { list, message, field } = calculate();
   error.textContent = message || '';
   error.classList.toggle('hidden', !message);
-  $('growth-next').classList.toggle('hidden', !list);
+  $('growth-next')?.classList.toggle('hidden', !list);
   results.innerHTML = list ? list.map(resultCard).join('') : '';
   if (!list) return field.focus();
   results.focus({ preventScroll: true });
@@ -233,9 +235,28 @@ $('growth-date').max = today();
 $('growth-date').value = today();
 try {
   // The birth date saved by the age calculator on this device
-  const saved = JSON.parse(localStorage.getItem('magerly_baby_data'))?.birthDate;
+  const saved = isEmbed ? '' : JSON.parse(localStorage.getItem('magerly_baby_data'))?.birthDate;
   if (/^\d{4}-\d{2}-\d{2}$/.test(saved)) $('growth-birth').value = saved;
 } catch {
   // Nothing saved
 }
 updateUnits();
+
+// The website around the embedded page uses this to fit the frame to its content
+if (isEmbed && window.parent !== window) {
+  new ResizeObserver(() => {
+    window.parent.postMessage({ magerlyHeight: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+  }).observe(document.body);
+}
+
+$('embed-copy')?.addEventListener('click', async ({ currentTarget: button }) => {
+  const code = $('embed-code');
+  let copied = true;
+  try {
+    await navigator.clipboard.writeText(code.value);
+  } catch {
+    code.select();
+    copied = document.execCommand('copy');
+  }
+  $('embed-status').textContent = copied ? button.dataset.done : button.dataset.fail;
+});

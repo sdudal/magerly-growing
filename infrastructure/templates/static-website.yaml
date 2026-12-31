@@ -110,6 +110,24 @@ Resources:
           CookiesConfig:
             CookieBehavior: none
 
+  # Same security headers as the rest of the site, but without X-Frame-Options:
+  # the growth calculator made for other websites must open inside their pages
+  EmbedHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${ProjectName}-embed-headers'
+        Comment: 'Security headers for pages shown inside other websites'
+        SecurityHeadersConfig:
+          ContentTypeOptions:
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: strict-origin-when-cross-origin
+            Override: false
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000
+            Override: false
+
   # CloudFront Function for subdirectory index.html rewriting
   UrlRewriteFunction:
     Type: AWS::CloudFront::Function
@@ -184,6 +202,18 @@ Resources:
             Compress: true  # gzip and Brotli for HTML, CSS and JS
             CachePolicyId: !Ref AssetsCachePolicy
             OriginRequestPolicyId: 88a5eaf4-2fd4-4709-b370-b4c650ea3fcf  # Managed-CORS-S3Origin
+          - PathPattern: '*/growth-calculator-embed.html'  # English and Russian
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6  # Managed-CachingOptimized
+            OriginRequestPolicyId: 88a5eaf4-2fd4-4709-b370-b4c650ea3fcf  # Managed-CORS-S3Origin
+            ResponseHeadersPolicyId: !Ref EmbedHeadersPolicy
+            FunctionAssociations:
+              - EventType: viewer-request
+                FunctionARN: !GetAtt UrlRewriteFunction.FunctionARN
         DefaultRootObject: index.html
         CustomErrorResponses:
           - ErrorCode: 403

@@ -249,6 +249,22 @@
         <h2 class="text-2xl font-bold text-gray-900 pt-4">Where the numbers come from</h2>
         <p>The calculator uses the <a href="https://www.who.int/tools/child-growth-standards/standards" class="text-primary-600 underline" target="_blank" rel="noopener noreferrer">WHO Child Growth Standards</a>: the tables of weight, length or height and head circumference for age, for boys and girls, by day. We read them on December 31, 2026. Between some days we fill in the values, which changes the result by less than 0.3 percentile points. WHO did not take part in making this page and does not endorse it.</p>
         <p>In the United States, doctors usually change to the CDC charts at age 2, so their percentile can differ from this one.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4" id="embed">Put this calculator on your website</h2>
+        <p>It is free. Copy the code and paste it into the HTML of your page. The calculator has no ads and does not send or save what visitors enter. <a href="/growth-calculator-embed.html" class="text-primary-600 underline" target="_blank" rel="noopener">See how it looks</a>.</p>
+        <div>
+          <label for="embed-code" class="block text-sm font-medium text-gray-700 mb-2">Code for your website</label>
+          <textarea id="embed-code" readonly rows="6" spellcheck="false" class="w-full p-4 border border-gray-400 rounded-lg bg-white text-gray-900 font-mono text-sm">&lt;iframe src="https://magerly.com/growth-calculator-embed.html" title="Baby growth percentile calculator" width="100%" height="900" style="border:0" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;script&gt;
+addEventListener('message', function (e) {
+  var h = e.data &amp;&amp; e.data.magerlyHeight;
+  if (h &gt; 0) document.querySelectorAll('iframe[src="https://magerly.com/growth-calculator-embed.html"]').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = h + 'px';
+  });
+});
+&lt;/script&gt;</textarea>
+          <button type="button" id="embed-copy" class="btn-primary mt-3" data-done="Copied" data-fail="Select the code and copy it by hand.">Copy code</button>
+          <p id="embed-status" class="mt-2 text-base text-gray-700" role="status"></p>
+        </div>
         <h2 class="text-2xl font-bold text-gray-900 pt-4">Read more</h2>
         <ul class="list-disc space-y-2 pl-6">
           <li><a href="/blog/baby-growth-chart-percentiles.html" class="text-primary-600 underline">Growth charts and percentiles explained</a></li>

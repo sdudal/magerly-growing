@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Growth Percentile Calculator (Embed) | Magerly</title>
+  <!-- Shown inside other websites: no header, app links or analytics here -->
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" href="./assets/images/icon.png">
+</head>
+<body class="bg-white" data-embed>
+  <main class="max-w-3xl mx-auto p-3">
+      <h1 class="text-2xl font-bold text-gray-900 mb-4">Baby growth percentile calculator</h1>
+
+      <noscript><p class="mb-6 p-4 bg-white rounded-lg">The calculator needs JavaScript. Turn it on in your browser to see percentiles.</p></noscript>
+      <form id="growth-form" class="card space-y-6 text-base">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <fieldset>
+            <legend class="text-sm font-medium text-gray-700 mb-2">Your child</legend>
+            <div class="flex gap-3"><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="sex" value="girl" class="w-5 h-5 flex-shrink-0"> Girl</label><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="sex" value="boy" class="w-5 h-5 flex-shrink-0"> Boy</label></div>
+          </fieldset>
+          <fieldset>
+            <legend class="text-sm font-medium text-gray-700 mb-2">Units</legend>
+            <div class="flex gap-3"><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="units" value="metric" class="w-5 h-5 flex-shrink-0" checked> kg and cm</label><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="units" value="us" class="w-5 h-5 flex-shrink-0"> lb and in</label></div>
+          </fieldset>
+          <div>
+            <label for="growth-birth" class="block text-sm font-medium text-gray-700 mb-2">Birth date</label>
+            <input type="date" id="growth-birth" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white">
+          </div>
+          <div>
+            <label for="growth-date" class="block text-sm font-medium text-gray-700 mb-2">Measured on</label>
+            <input type="date" id="growth-date" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white">
+          </div>
+        </div>
+        <p class="text-gray-700">Fill in what you know.</p>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="flex gap-3">
+            <div class="flex-1"><label for="weight" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Weight, kg" data-us="Weight, lb">Weight, kg</label>
+              <input type="text" inputmode="decimal" autocomplete="off" id="weight" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+            <div class="flex-1 hidden" id="ounces-field"><label for="ounces" class="block text-sm font-medium text-gray-700 mb-2">and ounces</label>
+              <input type="text" inputmode="decimal" autocomplete="off" id="ounces" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+          </div>
+          <div><label for="length" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Length or height, cm" data-us="Length or height, in">Length or height, cm</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="length" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white" aria-describedby="length-help">
+            <p id="length-help" class="text-sm text-gray-600 mt-1">Up to age 2 lying down, from age 2 standing.</p></div>
+          <div><label for="head" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Head circumference, cm" data-us="Head circumference, in">Head circumference, cm</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="head" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+        </div>
+        <p id="growth-error" class="hidden text-red-700 font-medium" role="alert"></p>
+        <button type="submit" class="btn-primary w-full sm:w-auto">Show percentiles</button>
+        <p class="text-sm text-gray-600">Your numbers stay in this browser. We do not receive or save them.</p>
+      </form>
+
+      <div id="growth-results" class="mt-6 space-y-6 text-base outline-none" tabindex="-1" role="region" aria-label="Results"></div>
+
+      <p class="mt-6 text-base text-gray-700"><strong>This does not replace a doctor.</strong> If you are worried about growth or feeding, ask your doctor.</p>
+      <p class="mt-3 text-sm text-gray-600">Based on the <a href="https://www.who.int/tools/child-growth-standards/standards" class="underline" target="_blank" rel="noopener noreferrer">WHO Child Growth Standards</a>. WHO did not take part in making this calculator and does not endorse it.</p>
+      <p class="mt-3 text-sm text-gray-600">Calculator by <a href="https://magerly.com/growth-calculator.html" class="underline" target="_blank" rel="noopener">Magerly</a></p>
+  </main>
+
+  <script type="module" src="./js/growth-page.js"></script>
+</body>
+</html>

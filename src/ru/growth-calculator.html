@@ -249,6 +249,22 @@
         <h2 class="text-2xl font-bold text-gray-900 pt-4">Откуда данные</h2>
         <p>Калькулятор использует <a href="https://www.who.int/tools/child-growth-standards/standards" class="text-primary-600 underline" target="_blank" rel="noopener noreferrer">нормы роста детей ВОЗ</a>: таблицы веса, роста и окружности головы по возрасту для мальчиков и девочек, по дням. Мы взяли их 31 декабря 2026 года. Значения между некоторыми днями рассчитаны, это меняет результат меньше чем на 0,3 перцентиля. ВОЗ не участвовала в создании этой страницы и не одобряла ее.</p>
         <p>В разных странах врачи могут пользоваться другими таблицами, поэтому их результат может отличаться.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4" id="embed">Калькулятор для вашего сайта</h2>
+        <p>Это бесплатно. Скопируйте код и вставьте его в HTML своей страницы. В калькуляторе нет рекламы, он не отправляет и не сохраняет то, что вводят посетители. <a href="/ru/growth-calculator-embed.html" class="text-primary-600 underline" target="_blank" rel="noopener">Посмотреть, как это выглядит</a>.</p>
+        <div>
+          <label for="embed-code" class="block text-sm font-medium text-gray-700 mb-2">Код для сайта</label>
+          <textarea id="embed-code" readonly rows="6" spellcheck="false" class="w-full p-4 border border-gray-400 rounded-lg bg-white text-gray-900 font-mono text-sm">&lt;iframe src="https://magerly.com/ru/growth-calculator-embed.html" title="Калькулятор перцентилей роста и веса ребенка" width="100%" height="900" style="border:0" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;script&gt;
+addEventListener('message', function (e) {
+  var h = e.data &amp;&amp; e.data.magerlyHeight;
+  if (h &gt; 0) document.querySelectorAll('iframe[src="https://magerly.com/ru/growth-calculator-embed.html"]').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = h + 'px';
+  });
+});
+&lt;/script&gt;</textarea>
+          <button type="button" id="embed-copy" class="btn-primary mt-3" data-done="Скопировано" data-fail="Выделите код и скопируйте его вручную.">Скопировать код</button>
+          <p id="embed-status" class="mt-2 text-base text-gray-700" role="status"></p>
+        </div>
         <h2 class="text-2xl font-bold text-gray-900 pt-4">Читайте также</h2>
         <ul class="list-disc space-y-2 pl-6">
           <li><a href="/ru/blog/baby-growth-chart-percentiles.html" class="text-primary-600 underline">Графики роста и перцентили простыми словами</a></li>
