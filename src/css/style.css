@@ -873,3 +873,46 @@ main > .sky-band:first-child + .section-padding {
     hyphens: auto;
   }
 }
+
+/* Printing: only the content, without menus, footer and pop-ups */
+@media print {
+  body > header,
+  body > footer,
+  #mobile-menu-overlay,
+  #analytics-consent,
+  .skip-link {
+    display: none !important;
+  }
+  
+  body,
+  .checklist-sheet {
+    background: none;
+  }
+  
+  /* The milestone checklist: one page for each age */
+  .checklist-sheet {
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .print-all .checklist-sheet {
+    display: block;
+    break-after: page;
+  }
+  
+  main:has(.checklist-sheet),
+  main:has(.checklist-sheet) > article {
+    padding: 0;
+    max-width: none;
+  }
+  
+  .checklist-sheet > .sm\:columns-2 {
+    columns: 2;
+  }
+  
+  .checklist-sheet .topic-chip {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
