@@ -19,8 +19,17 @@ function getHtmlInputs(dir = srcDir, inputs = {}) {
   return inputs;
 }
 
+// iPhone: Safari shows its own "Open in App Store" bar at the top of every page
+const appStoreBar = {
+  name: 'app-store-bar',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { name: 'apple-itunes-app', content: 'app-id=6738126809' }, injectTo: 'head' },
+  ],
+};
+
 export default defineConfig({
   root: 'src',
+  plugins: [appStoreBar],
   build: {
     outDir: '../dist',
     emptyOutDir: true,
