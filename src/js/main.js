@@ -1,10 +1,6 @@
 // Main JavaScript for Magerly Website
 
-// App configuration
-const CONFIG = {
-  appStoreUrl: 'https://apps.apple.com/app/magerly/id6738126809',
-  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.xxdsv.GrowingTogether',
-};
+import { campaignName, storeUrl } from './stores.js';
 
 // Google Analytics loads only after the visitor accepts it. The choice stays in this browser.
 const GA_ID = 'G-27QDM88JLM';
@@ -195,11 +191,12 @@ document.addEventListener('DOMContentLoaded', () => {
 // On a phone they open its own store directly.
 function initDownloadLinks() {
   const platform = utils.detectPlatform();
-  const storeUrl = { ios: CONFIG.appStoreUrl, android: CONFIG.playStoreUrl }[platform];
+  const campaign = campaignName(window.location.pathname);
   
   document.querySelectorAll('[data-download-button]').forEach((link) => {
-    if (storeUrl && !link.dataset.platform) {
-      link.href = storeUrl;
+    const store = link.dataset.platform || platform;
+    if (store !== 'desktop') {
+      link.href = storeUrl(store, campaign, link.dataset.location);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }

@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint src/**/*.js",
-    "lint:fix": "eslint src/**/*.js --fix"
+    "lint:fix": "eslint src/**/*.js --fix",
+    "check:tags": "node scripts/check-store-tags.mjs"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.16",

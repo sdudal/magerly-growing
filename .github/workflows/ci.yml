@@ -25,6 +25,9 @@ jobs:
     - name: Run linting
       run: npm run lint
     
+    - name: Check store link tags
+      run: npm run check:tags
+    
     - name: Check formatting
       run: npm run format:check
     
