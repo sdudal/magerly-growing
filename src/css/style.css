@@ -168,6 +168,28 @@
   .tool-link:hover strong {
     text-decoration-thickness: 2px;
   }
+  /* In the middle of an article: something to try, an app screen and a store button */
+  .mid-app {
+    @apply my-8 p-5 rounded-xl text-gray-800 flex flex-col gap-6 sm:flex-row sm:p-6;
+    background: var(--tone);
+  }
+  .mid-app-screen {
+    @apply flex items-center gap-4 sm:flex-col sm:items-stretch sm:w-52 sm:flex-shrink-0;
+  }
+  .mid-app-screen img {
+    @apply w-28 flex-shrink-0 rounded-2xl object-cover object-top border-4 border-gray-900 sm:w-full;
+    aspect-ratio: 4 / 5;
+  }
+  /* Without a drawing the app screen stands on the left and all the text beside it */
+  .mid-app-tool {
+    @apply sm:grid sm:grid-cols-[11rem_1fr] sm:gap-y-3;
+  }
+  .mid-app-tool .mid-app-screen {
+    @apply sm:contents;
+  }
+  .mid-app-tool img {
+    @apply sm:row-span-2 sm:row-start-1 sm:col-start-1;
+  }
   
   /* Window with the QR code */
   .app-dialog {
