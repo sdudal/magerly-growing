@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор перцентилей роста и веса ребенка (ВОЗ, до 5 лет) | Magerly</title>
+
+  <meta name="description" content="Бесплатный калькулятор: введите вес, рост и окружность головы ребенка и узнайте перцентиль по таблицам ВОЗ. От рождения до 5 лет.">
+  <meta name="author" content="Magerly">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://magerly.com/ru/growth-calculator.html">
+
+  <link rel="alternate" hreflang="en" href="https://magerly.com/growth-calculator.html">
+  <link rel="alternate" hreflang="ru" href="https://magerly.com/ru/growth-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://magerly.com/growth-calculator.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magerly.com/ru/growth-calculator.html">
+  <meta property="og:title" content="Калькулятор перцентилей роста и веса ребенка (ВОЗ, до 5 лет) | Magerly">
+  <meta property="og:description" content="Бесплатный калькулятор: введите вес, рост и окружность головы ребенка и узнайте перцентиль по таблицам ВОЗ. От рождения до 5 лет.">
+  <meta property="og:image" content="https://magerly.com/og-preview-ru.png">
+  <meta property="og:site_name" content="Magerly">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:image" content="https://magerly.com/og-preview-ru.png">
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../assets/images/icon.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Калькулятор роста и веса ребенка",
+  "url": "https://magerly.com/ru/growth-calculator.html",
+  "description": "Бесплатный калькулятор: введите вес, рост и окружность головы ребенка и узнайте перцентиль по таблицам ВОЗ. От рождения до 5 лет.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ru",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Magerly",
+    "url": "https://magerly.com"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://magerly.com/ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Калькулятор роста"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-gray-50">
+  <a href="#main-content" class="skip-link">Перейти к содержимому</a>
+
+  <header>
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50 header-sticky" role="navigation" aria-label="Основная навигация">
+    <div class="container-max">
+      <div class="flex justify-between items-center py-4 gutter">
+        <a href="/ru/" class="flex items-center space-x-2" aria-label="Главная страница Magerly">
+          <img src="../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
+          <span class="text-xl font-bold text-primary-600">Magerly</span>
+        </a>
+
+        <div class="hidden md:flex space-x-5 lg:space-x-8">
+          <a href="/ru/#features" class="text-gray-600 hover:text-primary-600 transition-colors">Возможности</a>
+          <a href="/ru/#how-it-works" class="text-gray-600 hover:text-primary-600 transition-colors">Как это работает</a>
+          <a href="/ru/blog/" class="text-gray-600 hover:text-primary-600 transition-colors">Блог</a>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-4">
+          <div class="relative" id="language-selector">
+            <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+                    aria-label="Выбрать язык"
+                    id="language-toggle"
+                    aria-expanded="false" aria-controls="language-dropdown">
+              <img src="../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+              <span class="hidden sm:inline text-sm font-medium">Русский</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg hidden z-50" id="language-dropdown">
+              <a href="/growth-calculator.html" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 first:rounded-t-lg transition-colors">
+                <img src="../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+                <span>English</span>
+              </a>
+              <a href="/ru/growth-calculator.html" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-primary-50 last:rounded-b-lg transition-colors">
+                <img src="../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+                <span>Русский</span>
+              </a>
+            </div>
+          </div>
+          <a href="/ru/#download" data-download-button data-location="header" class="inline-block text-center btn-primary">Скачать</a>
+        </div>
+
+        <a href="/ru/#download" data-download-button data-location="mobile-header" class="inline-block text-center md:hidden btn-primary px-6 py-2.5">Скачать</a>
+
+        <button class="md:hidden p-2" id="mobile-menu-button"
+                aria-expanded="false"
+                aria-controls="mobile-menu-overlay"
+                aria-label="Открыть меню навигации">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    </nav>
+  </header>
+
+  <div class="md:hidden fixed inset-0 z-[60] bg-black bg-opacity-50 hidden"
+       id="mobile-menu-overlay"
+       aria-hidden="true"
+       aria-modal="true"
+       role="dialog"
+       aria-labelledby="mobile-menu-title">
+    <div class="bg-white w-64 h-full p-6 overflow-y-auto" role="document">
+      <div class="flex justify-between items-center mb-8">
+        <span id="mobile-menu-title" class="text-xl font-bold text-primary-600">Magerly</span>
+        <button id="mobile-menu-close" class="p-2" aria-label="Закрыть меню">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="space-y-4 border-b border-gray-200 pb-4 mb-4" role="navigation" aria-label="Мобильная навигация">
+        <a href="/ru/#features" class="block py-2 text-gray-600 hover:text-primary-600">Возможности</a>
+        <a href="/ru/#how-it-works" class="block py-2 text-gray-600 hover:text-primary-600">Как это работает</a>
+        <a href="/ru/blog/" class="block py-2 text-gray-600 hover:text-primary-600">Блог</a>
+      </nav>
+      <div class="mb-4 pb-4 border-b border-gray-200">
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Язык</p>
+        <div class="space-y-2">
+          <a href="/growth-calculator.html" class="flex items-center space-x-2 py-2 text-gray-600 hover:text-primary-600">
+            <img src="../assets/images/flags/english-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+            <span>English</span>
+          </a>
+          <a href="/ru/growth-calculator.html" class="flex items-center space-x-2 py-2 text-primary-600 font-semibold">
+            <img src="../assets/images/flags/russian-flag.png" alt="" class="w-5 h-5 rounded" width="20" height="20">
+            <span>Русский</span>
+          </a>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Правовая информация</p>
+        <a href="/ru/privacy.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Политика конфиденциальности</a>
+        <a href="/ru/terms.html" class="block py-2 text-sm text-gray-600 hover:text-primary-600">Условия использования</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="pt-20">
+    <nav class="article-column gutter py-4 print:hidden" aria-label="Навигация">
+      <ol class="flex flex-wrap items-center gap-x-2 text-sm text-gray-500">
+        <li><a href="/ru/" class="hover:text-primary-600 transition-colors">Главная</a></li>
+        <li><span aria-hidden="true">/</span></li>
+        <li class="text-gray-900 font-medium" aria-current="page">Калькулятор роста</li>
+      </ol>
+    </nav>
+
+    <article class="article-column gutter pb-16">
+      <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Калькулятор роста и веса ребенка</h1>
+      <p class="text-lg text-gray-600 mb-8">Введите одно измерение или все три. Калькулятор покажет перцентиль и место на графике Всемирной организации здравоохранения (ВОЗ) от рождения до 5 лет.</p>
+
+      <noscript><p class="mb-6 p-4 bg-white rounded-lg">Для калькулятора нужен JavaScript. Включите его в браузере, чтобы увидеть перцентили.</p></noscript>
+      <form id="growth-form" class="card space-y-6 text-base">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <fieldset>
+            <legend class="text-sm font-medium text-gray-700 mb-2">Ваш ребенок</legend>
+            <div class="flex gap-3"><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="sex" value="girl" class="w-5 h-5 flex-shrink-0"> Девочка</label><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="sex" value="boy" class="w-5 h-5 flex-shrink-0"> Мальчик</label></div>
+          </fieldset>
+          <fieldset>
+            <legend class="text-sm font-medium text-gray-700 mb-2">Единицы</legend>
+            <div class="flex gap-3"><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="units" value="metric" class="w-5 h-5 flex-shrink-0" checked> кг и см</label><label class="flex-1 flex items-center gap-2 min-h-[48px] px-4 border border-gray-400 rounded-lg cursor-pointer bg-white has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50"><input type="radio" name="units" value="us" class="w-5 h-5 flex-shrink-0"> фунты и дюймы</label></div>
+          </fieldset>
+          <div>
+            <label for="growth-birth" class="block text-sm font-medium text-gray-700 mb-2">Дата рождения</label>
+            <input type="date" id="growth-birth" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white">
+          </div>
+          <div>
+            <label for="growth-date" class="block text-sm font-medium text-gray-700 mb-2">День измерения</label>
+            <input type="date" id="growth-date" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white">
+          </div>
+        </div>
+        <p class="text-gray-700">Заполните то, что знаете.</p>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="flex gap-3">
+            <div class="flex-1"><label for="weight" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Вес, кг" data-us="Вес, фунты">Вес, кг</label>
+              <input type="text" inputmode="decimal" autocomplete="off" id="weight" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+            <div class="flex-1 hidden" id="ounces-field"><label for="ounces" class="block text-sm font-medium text-gray-700 mb-2">и унции</label>
+              <input type="text" inputmode="decimal" autocomplete="off" id="ounces" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+          </div>
+          <div><label for="length" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Рост, см" data-us="Рост, дюймы">Рост, см</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="length" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white" aria-describedby="length-help">
+            <p id="length-help" class="text-sm text-gray-600 mt-1">До 2 лет измеряют лежа, с 2 лет стоя.</p></div>
+          <div><label for="head" class="block text-sm font-medium text-gray-700 mb-2" data-metric="Окружность головы, см" data-us="Окружность головы, дюймы">Окружность головы, см</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="head" class="w-full px-4 py-3 border border-gray-400 rounded-lg text-lg bg-white"></div>
+        </div>
+        <p id="growth-error" class="hidden text-red-700 font-medium" role="alert"></p>
+        <button type="submit" class="btn-primary w-full sm:w-auto">Показать перцентили</button>
+        <p class="text-sm text-gray-600">Числа остаются в этом браузере. Мы их не получаем и не сохраняем.</p>
+      </form>
+
+      <div id="growth-results" class="mt-8 space-y-6 scroll-mt-24 text-base outline-none" tabindex="-1" role="region" aria-label="Результаты"></div>
+
+      <div id="growth-next" class="hidden bg-primary-700 text-white p-6 rounded-xl text-center mt-6">
+        <h2 class="text-xl font-bold mb-2">Сохраните и следите в приложении</h2>
+        <p class="text-primary-100 text-base mb-4">Одно число говорит мало, линия за несколько месяцев говорит больше. В Magerly можно записывать вес и рост и видеть их на графике ВОЗ до 24 месяцев.</p>
+        <a href="/ru/#download" data-download-button data-location="growth-calculator" class="inline-block bg-white text-primary-700 px-6 py-3 rounded-lg font-semibold shadow-lg text-base">Скачать Magerly</a>
+      </div>
+
+      <p class="mt-8 p-4 rounded-xl tone-guide text-base" style="background: var(--tone); color: var(--tone-ink)"><strong>Калькулятор не заменяет врача.</strong> Перцентиль сравнивает ребенка с другими детьми, но не говорит, здоров ли он. Если вас беспокоит рост или питание, спросите врача.</p>
+
+      <div class="text-gray-600 leading-relaxed space-y-6 mt-4">
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">Что значит перцентиль</h2>
+        <p>40-й перцентиль по весу значит, что примерно 40 из 100 детей того же возраста и пола весят меньше, а примерно 60 весят больше. Это не оценка. Здоровый ребенок может быть и на 10-м, и на 90-м перцентиле.</p>
+        <p>Врачи смотрят на несколько измерений подряд. Если ребенок держится около одной линии, он обычно растет ровно. Поговорите с врачом, если линия резко пошла вниз или вверх или ребенок не набирает вес.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">Как измерять</h2>
+        <ul class="list-disc space-y-2 pl-6">
+          <li><strong>Вес:</strong> без одежды и в сухом подгузнике, на детских весах.</li>
+          <li><strong>Рост до 2 лет:</strong> лежа на твердой ровной поверхности, мягко выпрямив ножки. Вдвоем это проще.</li>
+          <li><strong>Рост с 2 лет:</strong> стоя без обуви, спиной к стене.</li>
+          <li><strong>Голова:</strong> мягкой лентой по самой широкой части, чуть выше бровей и ушей.</li>
+        </ul>
+        <p>Дома при измерении роста легко ошибиться на сантиметр и больше, а это заметно меняет перцентиль. Надежнее всего числа с последнего приема у врача.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">Если малыш родился раньше срока</h2>
+        <p>Для детей, рожденных до 37 недель, врачи в первые два года обычно считают возраст от предполагаемой даты родов. Чтобы сделать так же, введите ее вместо даты рождения.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">Откуда данные</h2>
+        <p>Калькулятор использует <a href="https://www.who.int/tools/child-growth-standards/standards" class="text-primary-600 underline" target="_blank" rel="noopener noreferrer">нормы роста детей ВОЗ</a>: таблицы веса, роста и окружности головы по возрасту для мальчиков и девочек, по дням. Мы взяли их 31 декабря 2026 года. Значения между некоторыми днями рассчитаны, это меняет результат меньше чем на 0,3 перцентиля. ВОЗ не участвовала в создании этой страницы и не одобряла ее.</p>
+        <p>В разных странах врачи могут пользоваться другими таблицами, поэтому их результат может отличаться.</p>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4" id="embed">Калькулятор для вашего сайта</h2>
+        <p>Это бесплатно. Скопируйте код и вставьте его в HTML своей страницы. В калькуляторе нет рекламы, он не отправляет и не сохраняет то, что вводят посетители. <a href="/ru/growth-calculator-embed.html" class="text-primary-600 underline" target="_blank" rel="noopener">Посмотреть, как это выглядит</a>.</p>
+        <div>
+          <label for="embed-code" class="block text-sm font-medium text-gray-700 mb-2">Код для сайта</label>
+          <textarea id="embed-code" readonly rows="6" spellcheck="false" class="w-full p-4 border border-gray-400 rounded-lg bg-white text-gray-900 font-mono text-sm">&lt;iframe src="https://magerly.com/ru/growth-calculator-embed.html" title="Калькулятор перцентилей роста и веса ребенка" width="100%" height="900" style="border:0" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;script&gt;
+addEventListener('message', function (e) {
+  var h = e.data &amp;&amp; e.data.magerlyHeight;
+  if (h &gt; 0) document.querySelectorAll('iframe[src="https://magerly.com/ru/growth-calculator-embed.html"]').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = h + 'px';
+  });
+});
+&lt;/script&gt;</textarea>
+          <button type="button" id="embed-copy" class="btn-primary mt-3" data-done="Скопировано" data-fail="Выделите код и скопируйте его вручную.">Скопировать код</button>
+          <p id="embed-status" class="mt-2 text-base text-gray-700" role="status"></p>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900 pt-4">Читайте также</h2>
+        <ul class="list-disc space-y-2 pl-6">
+          <li><a href="/ru/blog/baby-growth-chart-percentiles.html" class="text-primary-600 underline">Графики роста и перцентили простыми словами</a></li>
+          <li><a href="/ru/blog/how-to-track-baby-growth.html" class="text-primary-600 underline">Как следить за ростом малыша дома</a></li>
+          <li><a href="/ru/#age-calculator" class="text-primary-600 underline">Калькулятор возраста малыша</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-gray-900 text-white section-padding">
+    <div class="container-max">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <img src="../assets/images/icon.png" alt="" class="w-8 h-8 rounded-full" width="32" height="32">
+            <span class="text-xl font-bold">Magerly</span>
+          </div>
+          <p class="text-gray-400 mb-4">Ваш надежный помощник в отслеживании вех роста малыша и празднования каждого драгоценного момента.</p>
+          <div class="flex space-x-4">
+            <a href="https://www.facebook.com/groups/981598013945421" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Присоединиться к сообществу Magerly в Facebook" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3a16 16 0 0 0-2.2-.2c-2.3 0-3.9 1.4-3.9 3.9v2.5H8v3h2.5V21z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/magerlygrowingtogether" class="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors" aria-label="Подписаться на @magerlygrowingtogether в Instagram" target="_blank" rel="noopener noreferrer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path stroke-linecap="round" d="M16.6 7.4h.01"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Продукт</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/ru/#features" class="hover:text-white transition-colors">Возможности</a></li>
+            <li><a href="/ru/#how-it-works" class="hover:text-white transition-colors">Как это работает</a></li>
+            <li><a href="/ru/blog/" class="hover:text-white transition-colors">Блог</a></li>
+            <li><a href="/ru/#pricing" class="hover:text-white transition-colors">Цены</a></li>
+            <li><a href="/ru/#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Правовая информация</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/ru/privacy.html" class="hover:text-white transition-colors">Политика конфиденциальности</a></li>
+            <li><a href="/ru/terms.html" class="hover:text-white transition-colors">Условия использования</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Языки</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/" class="hover:text-white transition-colors">English</a></li>
+            <li><a href="/ru/" class="hover:text-white transition-colors">Русский</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm" data-copyright-year>© 2026 Magerly. Все права защищены.</p>
+        <p class="text-gray-400 text-sm mt-4 md:mt-0">Сделано с любовью для родителей по всему миру</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/growth-page.js"></script>
+</body>
+</html>

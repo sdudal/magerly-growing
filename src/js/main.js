@@ -1,10 +1,7 @@
 // Main JavaScript for Magerly Website
 
-// App configuration
-const CONFIG = {
-  appStoreUrl: 'https://apps.apple.com/app/magerly/id6738126809',
-  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.xxdsv.GrowingTogether',
-};
+import { detectPlatform } from './platform.js';
+import { campaignName, storeUrl } from './stores.js';
 
 // Google Analytics loads only after the visitor accepts it. The choice stays in this browser.
 const GA_ID = 'G-27QDM88JLM';
@@ -145,23 +142,6 @@ function formatLocalDate(date) {
 
 // Utility functions
 const utils = {
-  // Detect user's device and show appropriate app store button
-  detectPlatform() {
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    
-    // iOS detection
-    if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-      return 'ios';
-    }
-    
-    // Android detection
-    if (/android/i.test(userAgent)) {
-      return 'android';
-    }
-    
-    return 'desktop';
-  },
-
   // Enhanced Google Analytics 4 event tracking
   trackEvent(eventName, properties = {}) {
     // gtag exists only after the visitor has accepted analytics
@@ -192,26 +172,40 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Download links lead to the store buttons at the top of the home page.
-// On a phone they open its own store directly.
+// On a phone they open its own store directly, on a computer a code to scan with the phone.
 function initDownloadLinks() {
-  const platform = utils.detectPlatform();
-  const storeUrl = { ios: CONFIG.appStoreUrl, android: CONFIG.playStoreUrl }[platform];
+  const platform = detectPlatform();
+  const campaign = campaignName(window.location.pathname);
+  const track = (store, location) =>
+    utils.trackEvent('download_button_click', {
+      platform: store,
+      detected_platform: platform,
+      button_location: location || 'unknown',
+    });
   
   document.querySelectorAll('[data-download-button]').forEach((link) => {
-    if (storeUrl && !link.dataset.platform) {
-      link.href = storeUrl;
+    const { location } = link.dataset;
+    const store = link.dataset.platform || platform;
+    if (store !== 'desktop') {
+      link.href = storeUrl(store, campaign, location);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
     
-    link.addEventListener('click', () => {
-      utils.trackEvent('download_button_click', {
-        platform: link.dataset.platform || platform,
-        detected_platform: platform,
-        button_location: link.dataset.location || 'unknown',
-      });
+    link.addEventListener('click', (event) => {
+      track(store, location);
+      if (store !== 'desktop' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation(); // no scrolling behind the window
+      import('./qr.js')
+        .then(({ openAppDialog }) => openAppDialog(campaign, location, (chosen) => track(chosen, `${location}-window`)))
+        .catch(() => (window.location.href = link.href));
     });
   });
+  
+  if (platform === 'desktop' && document.getElementById('hero-qr')) {
+    import('./qr.js').then(({ showHeroCode }) => showHeroCode(campaign)).catch(() => {});
+  }
 }
 
 // Icons for the calculator results, drawn like the ones in the page
@@ -259,12 +253,10 @@ const CALCULATOR_TEXT = {
     howToEncourage: 'How you can help:',
     defaultTip:
       'Every baby develops at their own pace. Give your baby love, encouragement and activities that fit the age.',
-    messages: {
-      underSixMonths: 'A good time to start: record milestones from the very first weeks.',
-      underOneYear: 'A lot changes this year. See which skills to look for each week.',
-      underTwoYears: "Follow your toddler's growth and celebrate every achievement.",
-      older: 'You can look back at the first two years week by week.',
-    },
+    thisWeek: "See this week's activities for your baby",
+    weekMessage: (week) => `Your baby is in week ${week}. The app has simple activities and skills to look for in this week.`,
+    older: 'Look back at the first two years',
+    olderMessage: 'The app goes week by week through the first two years, so you can still look back at them.',
     milestones: {},
   },
   ru: {
@@ -291,12 +283,10 @@ const CALCULATOR_TEXT = {
     showTips: 'Советы',
     howToEncourage: 'Как помочь:',
     defaultTip: 'Каждый малыш развивается в своем темпе. Дарите ему любовь, поддержку и подходящие по возрасту занятия.',
-    messages: {
-      underSixMonths: 'Хорошее время начать: отмечайте навыки с первых недель.',
-      underOneYear: 'В этот год меняется многое. Смотрите, каких навыков ждать на каждой неделе.',
-      underTwoYears: 'Следите за ростом малыша и радуйтесь каждому достижению.',
-      older: 'Можно вернуться к первым двум годам неделя за неделей.',
-    },
+    thisWeek: 'Занятия для вашего малыша на эту неделю',
+    weekMessage: (week) => `Вашему малышу идет ${week}-я неделя. В приложении есть простые занятия и навыки именно для нее.`,
+    older: 'Вспомните первые два года',
+    olderMessage: 'Приложение рассказывает о первых двух годах неделя за неделей, и к ним можно вернуться.',
     milestones: {
       'First Smiles': {
         title: 'Первые улыбки',
@@ -644,17 +634,15 @@ class BabyAgeCalculator {
       .sort((a, b) => a.minAgeMonths - b.minAgeMonths)[0];
   }
   
+  // The app counts weeks the same way: the first seven days are week 1. It covers 104 weeks.
   updatePersonalizedMessage(age) {
-    const messageElement = document.getElementById('personalized-message');
-    if (!messageElement) return;
+    const heading = document.getElementById('personalized-heading');
+    const message = document.getElementById('personalized-message');
+    if (!heading || !message) return;
     
-    const { messages } = this.text;
-    let message = messages.older;
-    if (age.totalMonths < 6) message = messages.underSixMonths;
-    else if (age.totalMonths < 12) message = messages.underOneYear;
-    else if (age.totalMonths < 24) message = messages.underTwoYears;
-    
-    messageElement.textContent = message;
+    const week = Math.floor(age.totalDays / 7) + 1;
+    heading.textContent = week <= 104 ? this.text.thisWeek : this.text.older;
+    message.textContent = week <= 104 ? this.text.weekMessage(week) : this.text.olderMessage;
   }
   
   resetButtonState() {

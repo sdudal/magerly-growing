@@ -418,7 +418,7 @@
           <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center lg:justify-start mb-8">
             <div id="download" class="app-store-buttons scroll-mt-32 flex flex-col sm:flex-row gap-3">
               <!-- iOS App Store Button -->
-              <a href="https://apps.apple.com/app/magerly/id6738126809" target="_blank" rel="noopener noreferrer" id="ios-download-btn" 
+              <a href="https://apps.apple.com/app/apple-store/id6738126809?ct=web_home&amp;mt=8" target="_blank" rel="noopener noreferrer" id="ios-download-btn" 
                       data-download-button 
                       data-location="hero-ios"
                       data-platform="ios"
@@ -436,7 +436,7 @@
               </a>
               
               <!-- Google Play Button -->
-              <a href="https://play.google.com/store/apps/details?id=com.xxdsv.GrowingTogether" target="_blank" rel="noopener noreferrer" id="android-download-btn" 
+              <a href="https://play.google.com/store/apps/details?id=com.xxdsv.GrowingTogether&amp;referrer=utm_source%3Dmagerly.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_home" target="_blank" rel="noopener noreferrer" id="android-download-btn" 
                       data-download-button 
                       data-location="hero-android"
                       data-platform="android"
@@ -463,6 +463,8 @@
           </div>
           
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6">
+            <!-- QR code for visitors on a computer, drawn by js/qr.js -->
+            <div id="hero-qr" class="hidden items-center gap-4 bg-white p-2 pr-5 rounded-xl text-left"></div>
             <div class="flex items-center space-x-2 bg-white text-gray-900 px-4 py-2 rounded-full">
               <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>
               <span class="text-sm font-semibold">In 11 languages</span>
@@ -554,7 +556,7 @@
               <!-- Enhanced Personalized CTA -->
               <div class="bg-primary-700 text-white p-6 rounded-xl text-center">
                 <div>
-                  <h3 class="text-xl font-bold mb-2">
+                  <h3 class="text-xl font-bold mb-2" id="personalized-heading">
                     See What Comes Next in the App
                   </h3>
                   <p class="text-primary-100 mb-4" id="personalized-message">
@@ -580,6 +582,8 @@
           </div>
         </div>
       </div>
+      <a href="./milestone-checklist.html" class="tool-link tone-play max-w-2xl mx-auto"><svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5L5.5 8 8 5M4 13l1.5 1.5L8 11.5M4 19.5L5.5 21 8 18M12 6.5h8M12 13h8M12 19.5h8"/></svg><span><strong>Print a milestone checklist</strong> One page per age, from 2 months to 2 years, to take to a checkup.</span></a>
+      <a href="./activities/" class="tool-link tone-grow max-w-2xl mx-auto"><svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg><span><strong>20 activities by age</strong> Simple games from birth to 2 years, with drawings and steps.</span></a>
     </div>
   </section>
 
@@ -1039,7 +1043,7 @@
           <span class="topic-chip tone-grow mb-3">Milestones</span>
           <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">When Do Babies Start Walking?</h3>
           <p class="text-gray-600 text-sm mb-4">Learn the typical walking timeline and how to safely encourage those first steps.</p>
-          <span class="text-xs text-gray-500">8 min read</span>
+          <span class="text-xs text-gray-500">6 min read</span>
         </a>
         <a href="/blog/first-year-milestones-month-by-month.html" class="card hover:shadow-xl transition-shadow group">
           <div class="aspect-video bg-gradient-to-br from-yellow-100 to-orange-100 rounded-lg mb-4 flex items-center justify-center">
@@ -1048,7 +1052,7 @@
           <span class="topic-chip tone-grow mb-3">Development</span>
           <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">First Year Milestones: Month-by-Month</h3>
           <p class="text-gray-600 text-sm mb-4">A comprehensive guide to what your baby will learn from newborn to first birthday.</p>
-          <span class="text-xs text-gray-500">12 min read</span>
+          <span class="text-xs text-gray-500">7 min read</span>
         </a>
         <a href="/blog/baby-sleep-schedule-by-age.html" class="card hover:shadow-xl transition-shadow group">
           <div class="aspect-video bg-gradient-to-br from-primary-100 to-blue-100 rounded-lg mb-4 flex items-center justify-center">
@@ -1057,7 +1061,7 @@
           <span class="topic-chip tone-rest mb-3">Sleep</span>
           <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">Baby Sleep Schedule by Age</h3>
           <p class="text-gray-600 text-sm mb-4">Age-by-age sleep guidelines and gentle strategies for better nights.</p>
-          <span class="text-xs text-gray-500">9 min read</span>
+          <span class="text-xs text-gray-500">8 min read</span>
         </a>
       </div>
       <div class="text-center mt-10">
@@ -1132,6 +1136,8 @@
             <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
             <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
             <li><a href="#app-screenshots" class="hover:text-white transition-colors">Screenshots</a></li>
+            <li><a href="./milestone-checklist.html" class="hover:text-white transition-colors">Milestone Checklist</a></li>
+            <li><a href="./activities/" class="hover:text-white transition-colors">Activities</a></li>
             <li><a href="/blog/" class="hover:text-white transition-colors">Blog</a></li>
             <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
             <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>

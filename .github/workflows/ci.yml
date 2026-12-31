@@ -25,6 +25,9 @@ jobs:
     - name: Run linting
       run: npm run lint
     
+    - name: Check store link tags
+      run: npm run check:tags
+    
     - name: Check formatting
       run: npm run format:check
     
@@ -33,6 +36,8 @@ jobs:
     
     - name: Test build output
       run: |
+        # Every page has the "Open in App Store" bar for iPhone
+        test -z "$(grep -rL --include="*.html" "apple-itunes-app" dist)"
         test -f dist/index.html
         test -f dist/privacy.html
         test -f dist/terms.html

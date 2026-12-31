@@ -154,6 +154,52 @@
     @apply bg-white rounded-xl shadow-lg p-6;
   }
   
+  /* Link to a tool inside an article */
+  .tool-link {
+    @apply flex items-center gap-3 my-6 p-4 rounded-xl text-base leading-normal;
+    background: var(--tone);
+    color: var(--tone-ink);
+  }
+  
+  .tool-link strong {
+    @apply block underline underline-offset-4;
+  }
+  
+  .tool-link:hover strong {
+    text-decoration-thickness: 2px;
+  }
+  /* In the middle of an article: something to try, an app screen and a store button */
+  .mid-app {
+    @apply my-8 p-5 rounded-xl text-gray-800 flex flex-col gap-6 sm:flex-row sm:p-6;
+    background: var(--tone);
+  }
+  .mid-app-screen {
+    @apply flex items-center gap-4 sm:flex-col sm:items-stretch sm:w-52 sm:flex-shrink-0;
+  }
+  .mid-app-screen img {
+    @apply w-28 flex-shrink-0 rounded-2xl object-cover object-top border-4 border-gray-900 sm:w-full;
+    aspect-ratio: 4 / 5;
+  }
+  /* Without a drawing the app screen stands on the left and all the text beside it */
+  .mid-app-tool {
+    @apply sm:grid sm:grid-cols-[11rem_1fr] sm:gap-y-3;
+  }
+  .mid-app-tool .mid-app-screen {
+    @apply sm:contents;
+  }
+  .mid-app-tool img {
+    @apply sm:row-span-2 sm:row-start-1 sm:col-start-1;
+  }
+  
+  /* Window with the QR code */
+  .app-dialog {
+    @apply w-full max-w-sm rounded-2xl p-6 text-center text-gray-900 shadow-2xl;
+  }
+  
+  .app-dialog::backdrop {
+    background: rgb(17 24 39 / 0.6);
+  }
+  
   /* The sky of the app */
   .sky {
     background: linear-gradient(#a4dff8, #d8f1fe);
@@ -847,5 +893,48 @@ main > .sky-band:first-child + .section-padding {
     min-width: 0;
     overflow-wrap: anywhere;
     hyphens: auto;
+  }
+}
+
+/* Printing: only the content, without menus, footer and pop-ups */
+@media print {
+  body > header,
+  body > footer,
+  #mobile-menu-overlay,
+  #analytics-consent,
+  .skip-link {
+    display: none !important;
+  }
+  
+  body,
+  .checklist-sheet {
+    background: none;
+  }
+  
+  /* The milestone checklist: one page for each age */
+  .checklist-sheet {
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .print-all .checklist-sheet {
+    display: block;
+    break-after: page;
+  }
+  
+  main:has(.checklist-sheet),
+  main:has(.checklist-sheet) > article {
+    padding: 0;
+    max-width: none;
+  }
+  
+  .checklist-sheet > .sm\:columns-2 {
+    columns: 2;
+  }
+  
+  .checklist-sheet .topic-chip {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }
