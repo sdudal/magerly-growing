@@ -1525,4 +1525,42 @@
   <xhtml:link rel="alternate" hreflang="x-default" href="https://magerly.com/activities/ball-in-the-basket.html" />
 </url>
 
+<!-- Comparisons -->
+<url>
+  <loc>https://magerly.com/blog/wonder-weeks-alternative.html</loc>
+  <lastmod>2026-12-31</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://magerly.com/blog/wonder-weeks-alternative.html" />
+  <xhtml:link rel="alternate" hreflang="ru" href="https://magerly.com/ru/blog/wonder-weeks-alternative.html" />
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://magerly.com/blog/wonder-weeks-alternative.html" />
+</url>
+<url>
+  <loc>https://magerly.com/ru/blog/wonder-weeks-alternative.html</loc>
+  <lastmod>2026-12-31</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://magerly.com/blog/wonder-weeks-alternative.html" />
+  <xhtml:link rel="alternate" hreflang="ru" href="https://magerly.com/ru/blog/wonder-weeks-alternative.html" />
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://magerly.com/blog/wonder-weeks-alternative.html" />
+</url>
+<url>
+  <loc>https://magerly.com/blog/kinedu-alternative.html</loc>
+  <lastmod>2026-12-31</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://magerly.com/blog/kinedu-alternative.html" />
+  <xhtml:link rel="alternate" hreflang="ru" href="https://magerly.com/ru/blog/kinedu-alternative.html" />
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://magerly.com/blog/kinedu-alternative.html" />
+</url>
+<url>
+  <loc>https://magerly.com/ru/blog/kinedu-alternative.html</loc>
+  <lastmod>2026-12-31</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://magerly.com/blog/kinedu-alternative.html" />
+  <xhtml:link rel="alternate" hreflang="ru" href="https://magerly.com/ru/blog/kinedu-alternative.html" />
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://magerly.com/blog/kinedu-alternative.html" />
+</url>
+
 </urlset>
