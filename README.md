@@ -59,6 +59,12 @@ npm run dev
 # Build for production
 npm run build
 
+# Check translations and the language choice
+npm test
+
+# Check links, language links and sitemap in dist/ (after a build)
+npm run check:links
+
 # Preview production build
 npm run preview
 
@@ -92,6 +98,7 @@ magerly-website/
 │       └── icons/            # Icons and favicons
 ├── public/                   # Static assets (copied directly)
 │   └── app-ads.txt           # Mobile app advertising verification
+├── i18n/                     # Translations, see i18n/README.md
 ├── dist/                     # Built files for production
 ├── docs/                     # Project documentation
 ├── infrastructure/           # AWS CloudFormation infrastructure
@@ -105,6 +112,12 @@ magerly-website/
 ├── postcss.config.js        # PostCSS configuration
 └── README.md                # This file
 ```
+
+## 🌐 Languages
+
+English (`src/`) and Russian (`src/ru/`) are written by hand. German, Spanish, French, Polish,
+Portuguese (Brazil), Turkish, Ukrainian, Japanese and Korean are made from the English pages and the texts
+in `i18n/` at each build. See [i18n/README.md](i18n/README.md).
 
 ## 🎨 Key Pages
 
