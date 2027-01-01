@@ -30,7 +30,16 @@ const readJson = (path) => (existsSync(path) ? JSON.parse(read(path)) : {});
 export const pageTranslation = (code, page) => readJson(join(catalogs, code, `${page}.json`));
 export const commonTranslation = (code) => readJson(join(catalogs, code, 'common.json'));
 
+// Every link of every page asks this, so the answers are kept until the next run of generateAll()
+const known = new Map();
+export const forgetPages = () => known.clear();
+
 export function languagesOf(page) {
+  if (!known.has(page)) known.set(page, findLanguages(page));
+  return known.get(page);
+}
+
+function findLanguages(page) {
   return LANGUAGES.filter(({ code }) => {
     if (code === 'en') return existsSync(join(src, `${page}.html`));
     if (code === 'ru') return existsSync(join(src, 'ru', `${page}.html`));

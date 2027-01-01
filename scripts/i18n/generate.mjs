@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, readdirSync, writeFileSync } from 'fs';
 import { dirname, join, posix } from 'path';
 import { applyEdits, attribute, elements, parse, translateHtml } from './html.mjs';
-import { commonTranslation, englishPages, GENERATED, languagesOf, needsTranslation, pageTranslation, pageUrl, read, SITE, src } from './catalog.mjs';
+import { commonTranslation, englishPages, forgetPages, GENERATED, languagesOf, needsTranslation, pageTranslation, pageUrl, read, SITE, src } from './catalog.mjs';
 import { markLanguageParts } from './language-parts.mjs';
 
 // The page an address on this site leads to, or null for files and other sites
@@ -11,7 +11,7 @@ function targetPage(href, from) {
   if (!path || /^[a-z]+:/i.test(path) || path.startsWith('//')) return null;
   const full = path.startsWith('/') ? path : posix.join('/', posix.dirname(from), path) + (path.endsWith('/') ? '/' : '');
   const page = full.replace(/\/+$/, '/').replace(/^\//, '').replace(/\.html$/, '').replace(/(^|\/)$/, '$1index');
-  return existsSync(join(src, `${page}.html`)) ? { page, rest } : null;
+  return languagesOf(page).some(({ code }) => code === 'en') ? { page, rest } : null;
 }
 
 const has = (page, code) => languagesOf(page).some((language) => language.code === code);
@@ -119,15 +119,17 @@ export function generatePage(english, page, language, { translation, common, onM
 }
 
 export function generateAll({ quiet = false } = {}) {
+  forgetPages();
   const missing = [];
+  const pages = englishPages().map((page) => [page, read(join(src, `${page}.html`))]);
   let count = 0;
   for (const language of GENERATED) {
     const folder = join(src, language.code);
     const common = commonTranslation(language.code);
     const written = new Set();
-    for (const page of englishPages()) {
+    for (const [page, english] of pages) {
       if (!has(page, language.code)) continue;
-      const html = generatePage(read(join(src, `${page}.html`)), page, language, {
+      const html = generatePage(english, page, language, {
         translation: pageTranslation(language.code, page),
         common,
         onMissing: (text) => missing.push({ code: language.code, page, text }),
