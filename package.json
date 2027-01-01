@@ -11,7 +11,11 @@
     "format:check": "prettier --check .",
     "lint": "eslint src/**/*.js",
     "lint:fix": "eslint src/**/*.js --fix",
-    "check:tags": "node scripts/check-store-tags.mjs"
+    "check:tags": "node scripts/i18n.mjs && node scripts/check-store-tags.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "i18n": "node scripts/i18n.mjs",
+    "i18n:missing": "node scripts/i18n.mjs missing",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.16",

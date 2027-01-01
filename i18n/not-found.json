@@ -1,0 +1,11 @@
+{
+  "de": ["Seite nicht gefunden", "Diese Seite gibt es nicht. Auf der Startseite geht es weiter.", "Zur Startseite"],
+  "es": ["Página no encontrada", "Esta página no existe. Puedes seguir desde la página de inicio.", "Ir al inicio"],
+  "fr": ["Page introuvable", "Cette page n’existe pas. Vous pouvez continuer depuis la page d’accueil.", "Aller à l’accueil"],
+  "pl": ["Nie znaleziono strony", "Takiej strony nie ma. Możesz przejść na stronę główną.", "Strona główna"],
+  "pt": ["Página não encontrada", "Esta página não existe. Você pode continuar pela página inicial.", "Ir para o início"],
+  "tr": ["Sayfa bulunamadı", "Böyle bir sayfa yok. Ana sayfadan devam edebilirsiniz.", "Ana sayfaya git"],
+  "uk": ["Сторінку не знайдено", "Такої сторінки немає. Продовжуйте з головної сторінки.", "На головну"],
+  "ja": ["ページが見つかりません", "このページは存在しません。ホームページからご覧ください。", "ホームへ"],
+  "ko": ["페이지를 찾을 수 없습니다", "존재하지 않는 페이지입니다. 홈에서 계속 둘러보세요.", "홈으로 가기"]
+}

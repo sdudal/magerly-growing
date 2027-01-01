@@ -2,44 +2,27 @@
 // The code is drawn here in the browser; no outside service is asked for it.
 import { renderSVG } from 'uqr';
 import { storeUrl } from './stores.js';
+import { loadText, pageLanguage } from './text.js';
 
-const TEXT = {
-  en: {
-    title: 'Get Magerly on your phone',
-    scan: "Point your phone's camera at the code. It opens the right store for iPhone or Android.",
-    hero: "Scan with your phone's camera to get the app",
-    code: 'QR code that opens Magerly in the App Store or Google Play',
-    or: 'Or open the store page here:',
-    close: 'Close',
-    page: '/app.html',
-  },
-  ru: {
-    title: 'Установите Magerly на телефон',
-    scan: 'Наведите камеру телефона на код. Откроется нужный магазин: для iPhone или для Android.',
-    hero: 'Наведите камеру телефона, чтобы установить приложение',
-    code: 'QR-код, который открывает Magerly в App Store или Google Play',
-    or: 'Или откройте страницу магазина здесь:',
-    close: 'Закрыть',
-    page: '/ru/app.html',
-  },
-};
-const text = document.documentElement.lang === 'ru' ? TEXT.ru : TEXT.en;
+const appPage = `${pageLanguage === 'en' ? '' : `/${pageLanguage}`}/app.html`;
 
 // The page behind the code sends the phone to its own store, with the name of this page in the link
-function qrCode(campaign, className) {
-  const svg = renderSVG(`https://magerly.com${text.page}?from=${campaign}`, { border: 2 });
-  return `<div class="${className} flex-shrink-0 rounded-lg overflow-hidden bg-white" role="img" aria-label="${text.code}">${svg}</div>`;
+function qrCode(campaign, className, label) {
+  const svg = renderSVG(`https://magerly.com${appPage}?from=${campaign}`, { border: 2 });
+  return `<div class="${className} flex-shrink-0 rounded-lg overflow-hidden bg-white" role="img" aria-label="${label}">${svg}</div>`;
 }
 
-export function showHeroCode(campaign) {
+export async function showHeroCode(campaign) {
+  const { app: text } = await loadText();
   const place = document.getElementById('hero-qr');
   if (!place) return;
-  place.innerHTML = `${qrCode(campaign, 'w-28 h-28')}<p class="text-sm font-semibold max-w-[11rem]">${text.hero}</p>`;
+  place.innerHTML = `${qrCode(campaign, 'w-28 h-28', text.code)}<p class="text-sm font-semibold max-w-[11rem]">${text.hero}</p>`;
   place.classList.replace('hidden', 'flex');
 }
 
 let dialog;
-export function openAppDialog(campaign, location, onStoreClick) {
+export async function openAppDialog(campaign, location, onStoreClick) {
+  const { app: text } = await loadText();
   dialog?.remove();
   dialog = document.createElement('dialog');
   dialog.className = 'app-dialog';
@@ -52,7 +35,7 @@ export function openAppDialog(campaign, location, onStoreClick) {
     </form>
     <h2 id="app-dialog-title" class="text-2xl font-bold mb-2">${text.title}</h2>
     <p class="text-gray-600 mb-4">${text.scan}</p>
-    ${qrCode(campaign, 'w-52 h-52 mx-auto mb-4')}
+    ${qrCode(campaign, 'w-52 h-52 mx-auto mb-4', text.code)}
     <p class="text-sm text-gray-600 mb-3">${text.or}</p>
     <div class="flex gap-3 justify-center">
       <a data-store="ios" class="btn-secondary">App Store</a>

@@ -28,6 +28,9 @@ jobs:
     - name: Check store link tags
       run: npm run check:tags
     
+    - name: Run tests
+      run: npm test
+    
     - name: Check formatting
       run: npm run format:check
     
@@ -66,6 +69,9 @@ jobs:
         test -f dist/blog/potty-training-readiness-signs.html
         test -f dist/ru/blog/index.html
         test -f dist/ru/blog/baby-walking-milestones.html
+    
+    - name: Check links, hreflang and sitemap
+      run: npm run check:links
     
     - name: Validate Infrastructure Templates
       run: |

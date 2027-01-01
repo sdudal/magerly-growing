@@ -26,3 +26,15 @@ pnpm-lock.yaml
 # Generated files
 coverage/
 *.log
+
+# Translations and the pages made from them
+i18n/
+src/de/
+src/es/
+src/fr/
+src/ja/
+src/ko/
+src/pl/
+src/pt/
+src/tr/
+src/uk/

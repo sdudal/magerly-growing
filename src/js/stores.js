@@ -1,6 +1,8 @@
 // Links to the two stores. Every link carries the name of the page it was opened from, so App Store
 // Connect and Play Console can show which page led to an install. The tag says nothing about the visitor.
 
+import { languageOfPath } from './languages.js';
+
 const APPLE_APP_ID = '6738126809';
 const PLAY_APP_ID = 'com.xxdsv.GrowingTogether';
 
@@ -17,9 +19,9 @@ export function campaignName(path) {
     .replace(/(index)?\.html$/, '')
     .split('/')
     .filter(Boolean);
-  const russian = parts[0] === 'ru';
-  if (russian) parts.shift();
-  return `${russian ? 'web_ru_' : 'web_'}${parts.pop() || 'home'}`;
+  const language = languageOfPath(path);
+  if (language !== 'en') parts.shift();
+  return `web_${language === 'en' ? '' : `${language}_`}${parts.pop() || 'home'}`;
 }
 
 export function shortName(campaign) {

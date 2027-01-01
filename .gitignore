@@ -90,3 +90,14 @@ jest.preset.js
 _bmad/*
 _bmad-output/*
 .cursor/*
+
+# Translated pages, made from the English pages and i18n/ by every build
+/src/de/
+/src/es/
+/src/fr/
+/src/ja/
+/src/ko/
+/src/pl/
+/src/pt/
+/src/tr/
+/src/uk/
