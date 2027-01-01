@@ -53,6 +53,42 @@
     color: theme('colors.gray.900');
   }
   
+  /* Inter has no Japanese or Korean letters, so these pages use the fonts of the device. Nothing is downloaded. */
+  :lang(ja), :lang(ja) body {
+    font-family: 'Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic Medium', 'Yu Gothic', Meiryo, sans-serif;
+  }
+  
+  :lang(ko), :lang(ko) body {
+    font-family: 'Inter', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+  }
+  
+  /* Japanese has no spaces: break headings between phrases where the browser can */
+  html:lang(ja) {
+    line-break: strict;
+  }
+  
+  /* "ホーム / ブログ / …": only the page name may wrap */
+  html:lang(ja) nav ol > li:not(:last-child) {
+    white-space: nowrap;
+  }
+  
+  html:lang(ja) :is(h1, h2, h3, h4, .btn-primary, .btn-secondary) {
+    word-break: auto-phrase;
+  }
+  
+  /* Korean breaks between words, not inside them */
+  html:lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  
+  /* Long words, mostly German: break at syllables instead of running out of a narrow screen */
+  html:not(:lang(en), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, th, td) {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+    overflow-wrap: break-word;
+  }
+  
   h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
     line-height: 1.2;
@@ -429,6 +465,7 @@
   
   #language-dropdown a {
     display: flex;
+    align-items: center;
   }
   
   footer ul > li + li {
@@ -442,6 +479,28 @@
     padding-top: 0.25rem;
     padding-bottom: 0.25rem;
   }
+}
+
+/* Languages in the phone menu: the arrow shows that the line opens */
+.mobile-languages > summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.25rem 0.25rem auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+.mobile-languages[open] > summary::after {
+  margin-bottom: -0.25rem;
+  rotate: 225deg;
+}
+
+/* The list of languages is longer than a phone held sideways or a small window */
+#language-dropdown {
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
 }
 
 /* Motion. Each one explains a change; without support the change is instant. */

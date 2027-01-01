@@ -30,6 +30,8 @@ Production infrastructure stack optimized for static website hosting:
 infrastructure/
 ├── templates/
 │   └── static-website.yaml     # CloudFormation template
+├── cloudfront-functions/
+│   └── url-rewrite.js         # Same code as in the template, with tests in tests/
 ├── parameters/
 │   └── prod.json              # Production parameters
 ├── scripts/
@@ -277,6 +279,23 @@ aws route53 get-hosted-zone --id $(./infrastructure/scripts/deploy.sh outputs | 
 npm run build
 ./infrastructure/scripts/deploy.sh sync
 ```
+
+### Automatic language on the home page
+
+The CloudFront Function in the template opens `/` in the visitor's language. It only acts on `/`:
+
+1. the language the visitor chose in the menu (cookie `magerly_lang`, one year)
+2. otherwise the browser's `Accept-Language`
+3. otherwise, and for search engines, English
+
+It answers with a 302 that is not cached, so no cache policy has to change. It does not use the visitor's
+country: browsers already send their languages, and a country does not say which language someone reads.
+
+**Order matters:** publish the pages first (`sync`), then the function (`update`). The other way round,
+visitors are sent to pages that do not exist yet. To switch it off, restore the earlier function code in the
+template and run `update`; the pages and the menu keep working.
+
+`npm test` checks the function and that the template holds the same code.
 
 ### Regular Updates
 ```bash

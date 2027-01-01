@@ -2,31 +2,12 @@
 
 import { detectPlatform } from './platform.js';
 import { campaignName, storeUrl } from './stores.js';
+import { initLanguageChoice } from './language-choice.js';
+import { fill, loadText, pageLanguage, plural } from './text.js';
 
 // Google Analytics loads only after the visitor accepts it. The choice stays in this browser.
 const GA_ID = 'G-27QDM88JLM';
 const CONSENT_KEY = 'magerly_analytics_consent';
-
-const CONSENT_TEXT = {
-  en: {
-    label: 'Analytics choice',
-    text: 'May we use Google Analytics cookies to see how the site is used? The site works the same either way.',
-    accept: 'Accept',
-    decline: 'Decline',
-    policy: 'Privacy Policy',
-    policyUrl: '/privacy.html#website',
-    settings: 'Cookie settings',
-  },
-  ru: {
-    label: 'Выбор аналитики',
-    text: 'Можно использовать файлы cookie Google Analytics, чтобы понимать, как пользуются сайтом? Сайт работает одинаково в обоих случаях.',
-    accept: 'Разрешить',
-    decline: 'Отклонить',
-    policy: 'Политика конфиденциальности',
-    policyUrl: '/ru/privacy.html#website',
-    settings: 'Настройки cookie',
-  },
-};
 
 const analytics = {
   readChoice() {
@@ -73,7 +54,7 @@ const analytics = {
   },
 
   init() {
-    this.text = document.documentElement.lang === 'ru' ? CONSENT_TEXT.ru : CONSENT_TEXT.en;
+    this.text = text.consent;
     this.addSettingsButton();
     const choice = this.readChoice();
     if (choice === 'granted') this.load();
@@ -89,7 +70,8 @@ const analytics = {
 
   showBanner() {
     if (document.getElementById('analytics-consent')) return;
-    const { label, text, accept, decline, policy, policyUrl } = this.text;
+    const { label, text: question, accept, decline, policy } = this.text;
+    const policyUrl = `${pageLanguage === 'en' ? '' : `/${pageLanguage}`}/privacy.html#website`;
     const banner = document.createElement('section');
     banner.id = 'analytics-consent';
     banner.setAttribute('aria-label', label);
@@ -98,11 +80,11 @@ const analytics = {
     banner.innerHTML = `
       <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center gap-4">
         <p class="text-sm text-gray-700 flex-1">
-          ${text} <a href="${policyUrl}" class="text-primary-600 underline">${policy}</a>
+          ${question} <a href="${policyUrl}" class="text-primary-600 underline">${policy}</a>
         </p>
         <div class="flex gap-3">
-          <button type="button" data-consent="denied" class="flex-1 px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${decline}</button>
-          <button type="button" data-consent="granted" class="flex-1 px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${accept}</button>
+          <button type="button" data-consent="denied" class="flex-1 whitespace-nowrap px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${decline}</button>
+          <button type="button" data-consent="granted" class="flex-1 whitespace-nowrap px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${accept}</button>
         </div>
       </div>
     `;
@@ -151,25 +133,24 @@ const utils = {
 };
 
 // App initialization
-document.addEventListener('DOMContentLoaded', () => {
-  // Each part starts on its own, so a failure in one does not stop the others
-  [
-    analytics.init.bind(analytics),
-    initDownloadLinks,
-    initAgeCalculator,
-    initSmoothScrolling,
-    initLanguageMenu,
-    initFooter,
-    initCarousel,
-    initBlogFilter,
-  ].forEach((start) => {
+let text;
+document.addEventListener('DOMContentLoaded', async () => {
+  start([initDownloadLinks, initSmoothScrolling, initLanguageMenu, initCarousel]);
+  // These show texts of their own
+  text = await loadText();
+  start([analytics.init.bind(analytics), initAgeCalculator, initFooter, initBlogFilter, initLanguageChoice]);
+});
+
+// Each part starts on its own, so a failure in one does not stop the others
+function start(parts) {
+  parts.forEach((part) => {
     try {
-      start();
+      part();
     } catch (error) {
       console.error(error);
     }
   });
-});
+}
 
 // Download links lead to the store buttons at the top of the home page.
 // On a phone they open its own store directly, on a computer a code to scan with the phone.
@@ -220,162 +201,6 @@ const ICONS = {
 const icon = (name, size) =>
   `<svg class="${size} flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
-// Text of the age calculator. English milestone names, descriptions and tips are in the
-// class below; the Russian ones are here under the English name.
-const plural = (locale, forms) => {
-  const rules = new Intl.PluralRules(locale);
-  return (count) => `${count} ${forms[rules.select(count)] || forms.other}`;
-};
-
-const CALCULATOR_TEXT = {
-  en: {
-    years: plural('en', { one: 'year', other: 'years' }),
-    months: plural('en', { one: 'month', other: 'months' }),
-    weeks: plural('en', { one: 'week', other: 'weeks' }),
-    days: plural('en', { one: 'day', other: 'days' }),
-    and: 'and',
-    bornToday: 'Born today',
-    totalDays: (days) => `${days} old`,
-    nextMilestone: 'Next milestone',
-    invalidDate: 'Enter the full birth date: day, month and year.',
-    futureDate: 'This date is in the future. Enter the day your baby was born.',
-    tooOld: 'This calculator works for children up to 5 years old.',
-    recalculate: 'Recalculate',
-    saved: 'The date is saved on this device for your next visit.',
-    changeDate: 'Change date',
-    clearData: 'Delete date',
-    cleared: 'The date was deleted.',
-    noMilestones: 'We have no typical milestones for this age. Every child develops at their own pace.',
-    likelyAchieved: 'Typical now',
-    comingSoon: 'Coming next',
-    ownPace: 'These are typical ages, not a test. If something worries you, ask your doctor.',
-    showTips: 'Show tips',
-    howToEncourage: 'How you can help:',
-    defaultTip:
-      'Every baby develops at their own pace. Give your baby love, encouragement and activities that fit the age.',
-    thisWeek: "See this week's activities for your baby",
-    weekMessage: (week) => `Your baby is in week ${week}. The app has simple activities and skills to look for in this week.`,
-    older: 'Look back at the first two years',
-    olderMessage: 'The app goes week by week through the first two years, so you can still look back at them.',
-    milestones: {},
-  },
-  ru: {
-    years: plural('ru', { one: 'год', few: 'года', many: 'лет', other: 'года' }),
-    months: plural('ru', { one: 'месяц', few: 'месяца', many: 'месяцев', other: 'месяца' }),
-    weeks: plural('ru', { one: 'неделя', few: 'недели', many: 'недель', other: 'недели' }),
-    days: plural('ru', { one: 'день', few: 'дня', many: 'дней', other: 'дня' }),
-    and: 'и',
-    bornToday: 'Родился сегодня',
-    totalDays: (days) => `Всего ${days}`,
-    nextMilestone: 'Следующая веха',
-    invalidDate: 'Введите дату рождения полностью: день, месяц и год.',
-    futureDate: 'Эта дата еще не наступила. Введите день, когда родился малыш.',
-    tooOld: 'Калькулятор рассчитан на детей до 5 лет.',
-    recalculate: 'Пересчитать',
-    saved: 'Дата сохранена на этом устройстве до следующего раза.',
-    changeDate: 'Изменить дату',
-    clearData: 'Удалить дату',
-    cleared: 'Дата удалена.',
-    noMilestones: 'Для этого возраста у нас нет типичных навыков. Каждый ребенок развивается в своем темпе.',
-    likelyAchieved: 'Обычно сейчас',
-    comingSoon: 'Дальше',
-    ownPace: 'Это обычные сроки, а не экзамен. Если что-то беспокоит, спросите врача.',
-    showTips: 'Советы',
-    howToEncourage: 'Как помочь:',
-    defaultTip: 'Каждый малыш развивается в своем темпе. Дарите ему любовь, поддержку и подходящие по возрасту занятия.',
-    thisWeek: 'Занятия для вашего малыша на эту неделю',
-    weekMessage: (week) => `Вашему малышу идет ${week}-я неделя. В приложении есть простые занятия и навыки именно для нее.`,
-    older: 'Вспомните первые два года',
-    olderMessage: 'Приложение рассказывает о первых двух годах неделя за неделей, и к ним можно вернуться.',
-    milestones: {
-      'First Smiles': {
-        title: 'Первые улыбки',
-        description: 'Малыш улыбается в ответ и радуется знакомым лицам.',
-        ageRange: '6-8 недель',
-        tip: 'Чаще разговаривайте с малышом, смотрите ему в глаза и улыбайтесь. Играйте в «ку-ку» и радуйтесь его попыткам улыбнуться.',
-      },
-      'Head Control': {
-        title: 'Удержание головы',
-        description: 'Малыш ровно держит голову, когда его поддерживают, и во время игр на животе.',
-        ageRange: '2-4 месяца',
-        tip: 'Чаще выкладывайте малыша на живот под присмотром. Поддерживайте его во время кормления и игр, чтобы мышцы шеи крепли.',
-      },
-      'Rolling Over': {
-        title: 'Перевороты',
-        description: 'Малыш учится переворачиваться с живота на спину, а затем со спины на живот.',
-        ageRange: '4-6 месяцев',
-        tip: 'Выкладывайте малыша на живот и кладите интересные игрушки чуть дальше, чем он может достать. Всегда будьте рядом и выбирайте безопасную поверхность.',
-      },
-      'Sitting Supported': {
-        title: 'Сидение с поддержкой',
-        description: 'Малыш сидит с опорой и хорошо держит равновесие.',
-        ageRange: '4-7 месяцев',
-        tip: 'Во время тренировок поддерживайте малыша подушками. Показывайте игрушки на уровне глаз, чтобы развивать равновесие и мышцы туловища.',
-      },
-      Babbling: {
-        title: 'Лепет',
-        description: 'Малыш соединяет согласные и гласные: «ба-ба», «да-да».',
-        ageRange: '5-8 месяцев',
-        tip: 'Отвечайте на лепет, повторяйте звуки малыша и предлагайте новые. Читайте вместе и рассказывайте, что вы делаете.',
-      },
-      'Sitting Independently': {
-        title: 'Самостоятельное сидение',
-        description: 'Малыш сидит без поддержки по несколько минут.',
-        ageRange: '6-9 месяцев',
-        tip: 'Устраивайте короткие тренировки, положив игрушки рядом. Не торопитесь и радуйтесь даже небольшим успехам.',
-      },
-      Crawling: {
-        title: 'Ползание',
-        description: 'Малыш передвигается на четвереньках, по-пластунски или сидя.',
-        ageRange: '7-11 месяцев',
-        tip: 'Подготовьте безопасное место для ползания и кладите любимые игрушки чуть дальше. Опуститесь на пол и ползайте вместе!',
-      },
-      'Pulling to Stand': {
-        title: 'Вставание у опоры',
-        description: 'Малыш встает на ноги, держась за мебель.',
-        ageRange: '8-12 месяцев',
-        tip: 'Пусть рядом будет устойчивая мебель подходящей высоты. Закройте острые углы и сделайте место безопасным на случай падений.',
-      },
-      'First Words': {
-        title: 'Первые слова',
-        description: 'Малыш осознанно говорит первые слова, например «мама» или «папа».',
-        ageRange: '10-14 месяцев',
-        tip: 'Чаще повторяйте слова, отвечайте на попытки общаться и читайте каждый день. Называйте предметы и действия в течение дня.',
-      },
-      Walking: {
-        title: 'Ходьба',
-        description: 'Малыш делает первые самостоятельные шаги без поддержки.',
-        ageRange: '12-18 месяцев',
-        tip: 'Поощряйте ходьбу вдоль мебели, дайте устойчивую игрушку-каталку и следите, чтобы пол был безопасным. Не используйте ходунки.',
-      },
-      'Two-Word Phrases': {
-        title: 'Фразы из двух слов',
-        description: 'Малыш соединяет два слова, чтобы сказать, чего он хочет, например «дай пить».',
-        ageRange: '18-24 месяца',
-        tip: 'Дополняйте отдельные слова малыша описаниями. Читайте книги с простыми предложениями и повторяйте ключевые фразы.',
-      },
-      Running: {
-        title: 'Бег',
-        description: 'Малыш уверенно бегает и редко падает.',
-        ageRange: '20-30 месяцев',
-        tip: 'Найдите безопасные места для подвижных игр. Ходите в парки и на открытые площадки, где можно бегать и развивать координацию.',
-      },
-      'Potty Training': {
-        title: 'Приучение к горшку',
-        description: 'Малыш показывает готовность к горшку и может сообщить о своих потребностях.',
-        ageRange: '24-36 месяцев',
-        tip: 'Следите за признаками готовности, придерживайтесь режима и спокойно относитесь к неудачам. Радуйтесь маленьким успехам!',
-      },
-      'Playing with Others': {
-        title: 'Игры с другими детьми',
-        description: 'Ребенок играет вместе с другими детьми и делится игрушками.',
-        ageRange: '30-42 месяца',
-        tip: 'Устраивайте встречи с детьми, ходите на площадки и показывайте на своем примере, как делиться и помогать. Хвалите за дружелюбие.',
-      },
-    },
-  },
-};
-
 const scrollMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
@@ -387,11 +212,11 @@ class BabyAgeCalculator {
     this.resultsContainer = document.getElementById('age-calculator-results');
     this.errorContainer = document.getElementById('birth-date-error');
     
-    this.text = document.documentElement.lang === 'ru' ? CALCULATOR_TEXT.ru : CALCULATOR_TEXT.en;
-    this.milestoneDatabase = this.loadMilestoneDatabase().map((milestone) => {
-      const translation = this.text.milestones[milestone.title];
-      return { ...milestone, tip: this.getMilestoneTips(milestone.title), ...translation };
-    });
+    this.text = text.calculator;
+    this.milestoneDatabase = this.loadMilestoneDatabase().map((milestone) => ({
+      ...milestone,
+      ...this.text.milestones[milestone.name],
+    }));
     this.init();
   }
   
@@ -532,14 +357,17 @@ class BabyAgeCalculator {
   }
   
   formatAge(age) {
-    const { years, months, weeks, days, and, bornToday } = this.text;
-    const join = (...parts) => parts.filter(Boolean).join(` ${and} `);
+    const years = (n) => plural(this.text.years, n);
+    const months = (n) => plural(this.text.months, n);
+    const weeks = (n) => plural(this.text.weeks, n);
+    const days = (n) => plural(this.text.days, n);
+    const join = (a, b) => (b ? fill(this.text.joined, { a, b }) : a);
     const fullWeeks = Math.floor(age.days / 7);
     
     if (age.years > 0) return join(years(age.years), age.months > 0 && months(age.months));
     if (age.months > 0) return join(months(age.months), age.days > 7 && weeks(fullWeeks));
     if (age.days >= 7) return join(weeks(fullWeeks), age.days % 7 > 0 && days(age.days % 7));
-    return age.days > 0 ? days(age.days) : bornToday;
+    return age.days > 0 ? days(age.days) : this.text.bornToday;
   }
   
   updateAgeDisplay(age) {
@@ -550,7 +378,9 @@ class BabyAgeCalculator {
     if (!ageDisplay || !exactAgeDisplay) return;
     
     ageDisplay.textContent = this.formatAge(age);
-    exactAgeDisplay.textContent = age.totalDays ? this.text.totalDays(this.text.days(age.totalDays)) : '';
+    exactAgeDisplay.textContent = age.totalDays
+      ? fill(this.text.totalDays, { days: plural(this.text.days, age.totalDays) })
+      : '';
     
     // Older children have no next milestone, so clear the one from an earlier date
     const nextMilestone = this.getNextMilestone(age.totalMonths);
@@ -642,7 +472,7 @@ class BabyAgeCalculator {
     
     const week = Math.floor(age.totalDays / 7) + 1;
     heading.textContent = week <= 104 ? this.text.thisWeek : this.text.older;
-    message.textContent = week <= 104 ? this.text.weekMessage(week) : this.text.olderMessage;
+    message.textContent = week <= 104 ? fill(this.text.weekMessage, { week }) : this.text.olderMessage;
   }
   
   resetButtonState() {
@@ -655,152 +485,104 @@ class BabyAgeCalculator {
     }
   }
   
-  getMilestoneTips(milestoneTitle) {
-    const tips = {
-      'First Smiles': 'Talk to your baby frequently, make eye contact, and smile often. Play peek-a-boo and respond enthusiastically to their attempts to smile.',
-      'Head Control': 'Give your baby plenty of supervised tummy time. Support them during feeding and play to help strengthen neck muscles.',
-      'Rolling Over': 'Encourage tummy time and place interesting toys just out of reach to motivate movement. Always supervise and ensure a safe surface.',
-      'Sitting Supported': 'Use pillows for support during sitting practice. Engage with toys at eye level to encourage balance and core strength.',
-      'Babbling': 'Talk back when your baby babbles, repeat their sounds, and introduce new sounds. Read books together and narrate your daily activities.',
-      'Sitting Independently': 'Practice short sitting sessions with toys within reach. Be patient and celebrate small improvements in balance.',
-      'Crawling': 'Create safe crawling spaces and place favorite toys just out of reach. Get down on the floor and crawl together!',
-      'Pulling to Stand': 'Provide sturdy furniture at the right height. Babyproof sharp corners and ensure the area is safe for falls.',
-      'First Words': 'Repeat words often, respond to their attempts to communicate, and read together daily. Name objects and actions throughout the day.',
-      'Walking': 'Encourage cruising along furniture, provide stable push toys, and ensure floors are safe. Avoid using walkers.',
-      'Two-Word Phrases': 'Expand on their single words by adding descriptive words. Read books with simple sentences and repeat key phrases.',
-      'Running': 'Provide safe spaces for active play. Visit parks and open areas where they can practice running and coordination.',
-      'Potty Training': 'Watch for signs of readiness, maintain consistent routines, and be patient with accidents. Celebrate small successes!',
-      'Playing with Others': 'Arrange playdates, visit playgrounds, and model sharing and cooperation. Praise positive social interactions.'
-    };
-    
-    return tips[milestoneTitle] || this.text.defaultTip;
-  }
-  
+  // The titles, descriptions and tips are in text/<language>.json under the name
   loadMilestoneDatabase() {
     return [
       {
-        title: "First Smiles",
-        description: "Your baby smiles back and responds to familiar faces with joy.",
+        name: "First Smiles",
         icon: "smile",
         tone: "play",
-        ageRange: "6-8 weeks",
         minAgeMonths: 1.5,
         maxAgeMonths: 2
       },
       {
-        title: "Head Control", 
-        description: "Baby can hold their head steady when supported and during tummy time.",
+        name: "Head Control",
         icon: "move",
         tone: "grow",
-        ageRange: "2-4 months",
         minAgeMonths: 2,
         maxAgeMonths: 4
       },
       {
-        title: "Rolling Over",
-        description: "Baby learns to roll from tummy to back, then back to tummy.",
+        name: "Rolling Over",
         icon: "move",
         tone: "grow",
-        ageRange: "4-6 months", 
         minAgeMonths: 4,
         maxAgeMonths: 6
       },
       {
-        title: "Sitting Supported",
-        description: "Baby can sit with support and shows good balance when propped up.",
+        name: "Sitting Supported",
         icon: "move",
         tone: "grow",
-        ageRange: "4-7 months",
         minAgeMonths: 4,
         maxAgeMonths: 7
       },
       {
-        title: "Babbling",
-        description: "Baby makes consonant-vowel combinations like 'ba-ba' or 'da-da'.",
+        name: "Babbling",
         icon: "speech",
         tone: "guide",
-        ageRange: "5-8 months",
         minAgeMonths: 5,
         maxAgeMonths: 8
       },
       {
-        title: "Sitting Independently", 
-        description: "Baby can sit without support for several minutes at a time.",
+        name: "Sitting Independently",
         icon: "move",
         tone: "grow",
-        ageRange: "6-9 months",
         minAgeMonths: 6,
         maxAgeMonths: 9
       },
       {
-        title: "Crawling",
-        description: "Baby moves around by crawling, creeping, or bottom shuffling.",
+        name: "Crawling",
         icon: "move",
         tone: "grow",
-        ageRange: "7-11 months",
         minAgeMonths: 7,
         maxAgeMonths: 11
       },
       {
-        title: "Pulling to Stand",
-        description: "Baby pulls themselves up to standing position using furniture for support.",
+        name: "Pulling to Stand",
         icon: "move",
         tone: "grow",
-        ageRange: "8-12 months", 
         minAgeMonths: 8,
         maxAgeMonths: 12
       },
       {
-        title: "First Words",
-        description: "Baby says their first meaningful words like 'mama' or 'dada' consistently.",
+        name: "First Words",
         icon: "speech",
         tone: "guide",
-        ageRange: "10-14 months",
         minAgeMonths: 10,
         maxAgeMonths: 14
       },
       {
-        title: "Walking",
-        description: "Baby takes their first independent steps without support.",
+        name: "Walking",
         icon: "move",
         tone: "grow",
-        ageRange: "12-18 months",
         minAgeMonths: 12,
         maxAgeMonths: 18
       },
       {
-        title: "Two-Word Phrases",
-        description: "Toddler combines two words to express needs, like 'more milk' or 'bye-bye'.",
+        name: "Two-Word Phrases",
         icon: "speech",
         tone: "guide", 
-        ageRange: "18-24 months",
         minAgeMonths: 18,
         maxAgeMonths: 24
       },
       {
-        title: "Running",
-        description: "Toddler can run with confidence and rarely falls while moving fast.",
+        name: "Running",
         icon: "move",
         tone: "grow",
-        ageRange: "20-30 months",
         minAgeMonths: 20,
         maxAgeMonths: 30
       },
       {
-        title: "Potty Training",
-        description: "Toddler shows readiness for potty training and can communicate their needs.",
+        name: "Potty Training",
         icon: "list",
         tone: "care",
-        ageRange: "24-36 months",
         minAgeMonths: 24,
         maxAgeMonths: 36
       },
       {
-        title: "Playing with Others",
-        description: "Child engages in cooperative play and shares toys with other children.",
+        name: "Playing with Others",
         icon: "smile",
         tone: "play",
-        ageRange: "30-42 months",
         minAgeMonths: 30,
         maxAgeMonths: 42
       }
@@ -1190,9 +972,14 @@ function initBlogFilter() {
   const search = document.getElementById('blog-search');
   const count = document.getElementById('blog-count');
   const empty = document.getElementById('blog-empty');
-  const buttons = [...bar.querySelectorAll('[data-topic]')];
-  const russian = document.documentElement.lang === 'ru';
-  const normalize = (text) => text.toLowerCase().replace(/ё/g, 'е').replace(/[’]/g, "'").trim();
+  // A language with few articles may have none on a topic
+  const buttons = [...bar.querySelectorAll('[data-topic]')].filter((button) => {
+    const { topic } = button.dataset;
+    const used = !topic || document.querySelector(`.post-grid > .card .topic-chip.tone-${topic}`);
+    if (!used) button.remove();
+    return used;
+  });
+  const normalize = (value) => value.toLocaleLowerCase(document.documentElement.lang).replace(/ё/g, 'е').replace(/[’]/g, "'").trim();
   const posts = [...document.querySelectorAll('.post-grid > .card')].map((card) => ({
     card,
     text: normalize(`${card.querySelector('.topic-chip').textContent} ${card.querySelector('h2').textContent} ${card.querySelector('p').textContent}`),
@@ -1204,19 +991,15 @@ function initBlogFilter() {
   const update = () => {
     const words = normalize(search.value).split(/\s+/).filter(Boolean);
     let shown = 0;
-    posts.forEach(({ card, text }) => {
-      const match = (!topic || card.querySelector(`.topic-chip.tone-${topic}`)) && words.every((word) => text.includes(word));
+    posts.forEach(({ card, text: content }) => {
+      const match = (!topic || card.querySelector(`.topic-chip.tone-${topic}`)) && words.every((word) => content.includes(word));
       card.hidden = !match;
       if (match) shown += 1;
     });
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.topic === topic)));
     const filtered = Boolean(topic || words.length);
     count.classList.toggle('hidden', !filtered || !shown);
-    count.textContent = !filtered
-      ? ''
-      : russian
-        ? `${shown} ${{ one: 'статья', few: 'статьи' }[new Intl.PluralRules('ru').select(shown)] || 'статей'}`
-        : `${shown} ${shown === 1 ? 'article' : 'articles'}`;
+    count.textContent = filtered ? plural(text.articles, shown) : '';
     empty.classList.toggle('hidden', shown > 0);
     
     const url = new URL(location.href);
@@ -1319,7 +1102,7 @@ function initSocialMediaLinks() {
       // Add screen reader text for external links
       const srText = document.createElement('span');
       srText.className = 'sr-only';
-      srText.textContent = document.documentElement.lang === 'ru' ? ' (откроется в новой вкладке)' : ' (opens in new tab)';
+      srText.textContent = ` (${text.newTab})`;
       link.appendChild(srText);
     }
     

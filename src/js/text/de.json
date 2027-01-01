@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "language": "Sprache",
+    "languages": "Sprachen",
+    "home": "Startseite"
+  },
+  "hint": {
+    "text": "Diese Seite gibt es auch auf Deutsch.",
+    "open": "Auf Deutsch öffnen",
+    "close": "Schließen"
+  },
+  "consent": {
+    "label": "Auswahl zur Analyse",
+    "text": "Dürfen wir Cookies von Google Analytics verwenden, um zu sehen, wie die Website genutzt wird? Die Website funktioniert in beiden Fällen gleich.",
+    "accept": "Zustimmen",
+    "decline": "Ablehnen",
+    "policy": "Datenschutzerklärung",
+    "settings": "Cookie-Einstellungen"
+  },
+  "calculator": {
+    "years": {
+      "one": "{n} Jahr",
+      "other": "{n} Jahre"
+    },
+    "months": {
+      "one": "{n} Monat",
+      "other": "{n} Monate"
+    },
+    "weeks": {
+      "one": "{n} Woche",
+      "other": "{n} Wochen"
+    },
+    "days": {
+      "one": "{n} Tag",
+      "other": "{n} Tage"
+    },
+    "bornToday": "Heute geboren",
+    "nextMilestone": "Nächster Meilenstein",
+    "invalidDate": "Gib das vollständige Geburtsdatum ein: Tag, Monat und Jahr.",
+    "futureDate": "Dieses Datum liegt in der Zukunft. Gib den Tag ein, an dem dein Baby geboren wurde.",
+    "tooOld": "Dieser Rechner ist für Kinder bis 5 Jahre.",
+    "recalculate": "Neu berechnen",
+    "saved": "Das Datum wird für deinen nächsten Besuch auf diesem Gerät gespeichert.",
+    "changeDate": "Datum ändern",
+    "clearData": "Datum löschen",
+    "cleared": "Das Datum wurde gelöscht.",
+    "noMilestones": "Für dieses Alter haben wir keine typischen Meilensteine. Jedes Kind entwickelt sich in seinem eigenen Tempo.",
+    "likelyAchieved": "Jetzt typisch",
+    "comingSoon": "Kommt als Nächstes",
+    "ownPace": "Das sind typische Altersangaben, kein Test. Wenn dir etwas Sorgen macht, frag deine Ärztin oder deinen Arzt.",
+    "showTips": "Tipps anzeigen",
+    "howToEncourage": "So kannst du helfen:",
+    "thisWeek": "Aktivitäten für dein Baby in dieser Woche ansehen",
+    "older": "Auf die ersten zwei Jahre zurückblicken",
+    "olderMessage": "Die App führt Woche für Woche durch die ersten zwei Jahre. Du kannst also auch jetzt noch darauf zurückblicken.",
+    "totalDays": "{days} alt",
+    "weekMessage": "Dein Baby ist in Lebenswoche {week}. In der App findest du einfache Aktivitäten und Fähigkeiten, auf die du in dieser Woche achten kannst.",
+    "joined": "{a} und {b}",
+    "milestones": {
+      "First Smiles": {
+        "title": "Erstes Lächeln",
+        "description": "Dein Baby lächelt zurück und reagiert mit Freude auf vertraute Gesichter.",
+        "ageRange": "6–8 Wochen",
+        "tip": "Sprich viel mit deinem Baby, halte Blickkontakt und lächle oft. Spielt Guck-guck und reagiere begeistert, wenn es versucht zu lächeln."
+      },
+      "Head Control": {
+        "title": "Kopfkontrolle",
+        "description": "Dein Baby kann den Kopf ruhig halten, wenn es gestützt wird und wenn es in Bauchlage ist.",
+        "ageRange": "2–4 Monate",
+        "tip": "Lass dein Baby viel Zeit unter Aufsicht in Bauchlage verbringen. Stütze es beim Füttern und Spielen, um die Nackenmuskeln zu stärken."
+      },
+      "Rolling Over": {
+        "title": "Drehen",
+        "description": "Dein Baby lernt, sich vom Bauch auf den Rücken zu drehen und später vom Rücken auf den Bauch.",
+        "ageRange": "4–6 Monate",
+        "tip": "Fördere die Bauchlage und lege interessantes Spielzeug knapp außer Reichweite, um zur Bewegung anzuregen. Bleib immer dabei und sorge für eine sichere Unterlage."
+      },
+      "Sitting Supported": {
+        "title": "Sitzen mit Unterstützung",
+        "description": "Dein Baby kann mit Unterstützung sitzen und hält gut das Gleichgewicht, wenn es abgestützt wird.",
+        "ageRange": "4–7 Monate",
+        "tip": "Nimm Kissen als Stütze, wenn ihr das Sitzen übt. Spielt mit Spielzeug auf Augenhöhe, um Gleichgewicht und Rumpfmuskulatur zu fördern."
+      },
+      "Babbling": {
+        "title": "Brabbeln",
+        "description": "Dein Baby verbindet Konsonanten und Vokale, zum Beispiel „ba-ba“ oder „da-da“.",
+        "ageRange": "5–8 Monate",
+        "tip": "Antworte, wenn dein Baby brabbelt, wiederhole seine Laute und mach ihm neue vor. Schaut zusammen Bücher an und erzähle, was du im Alltag gerade tust."
+      },
+      "Sitting Independently": {
+        "title": "Freies Sitzen",
+        "description": "Dein Baby kann mehrere Minuten am Stück ohne Unterstützung sitzen.",
+        "ageRange": "6–9 Monate",
+        "tip": "Übt das Sitzen immer nur kurz, mit Spielzeug in Reichweite. Hab Geduld und freu dich über kleine Fortschritte beim Gleichgewicht."
+      },
+      "Crawling": {
+        "title": "Krabbeln",
+        "description": "Dein Baby bewegt sich fort: Es krabbelt, robbt oder rutscht auf dem Po.",
+        "ageRange": "7–11 Monate",
+        "tip": "Schaffe sichere Plätze zum Krabbeln und lege Lieblingsspielzeug knapp außer Reichweite. Geh mit auf den Boden und krabbelt zusammen!"
+      },
+      "Pulling to Stand": {
+        "title": "Hochziehen zum Stehen",
+        "description": "Dein Baby zieht sich an Möbeln zum Stehen hoch.",
+        "ageRange": "8–12 Monate",
+        "tip": "Sorge für stabile Möbel in der richtigen Höhe. Sichere scharfe Ecken und achte darauf, dass dein Baby dort gefahrlos hinfallen kann."
+      },
+      "First Words": {
+        "title": "Erste Wörter",
+        "description": "Dein Baby sagt regelmäßig seine ersten Wörter mit Bedeutung, zum Beispiel „Mama“ oder „Papa“.",
+        "ageRange": "10–14 Monate",
+        "tip": "Wiederhole Wörter oft, reagiere, wenn dein Baby sich mitteilen will, und lest jeden Tag zusammen. Benenne über den Tag hinweg Dinge und Handlungen."
+      },
+      "Walking": {
+        "title": "Laufen",
+        "description": "Dein Baby macht seine ersten eigenen Schritte ohne Unterstützung.",
+        "ageRange": "12–18 Monate",
+        "tip": "Ermuntere dein Baby, sich an Möbeln entlangzuhangeln, gib ihm standfestes Spielzeug zum Schieben und achte auf sichere Böden. Verzichte auf Lauflernhilfen („Gehfrei“)."
+      },
+      "Two-Word Phrases": {
+        "title": "Zweiwortsätze",
+        "description": "Dein Kleinkind verbindet zwei Wörter, um etwas mitzuteilen, zum Beispiel „mehr Milch“ oder „winke, winke“.",
+        "ageRange": "18–24 Monate",
+        "tip": "Greife einzelne Wörter deines Kindes auf und ergänze sie um beschreibende Wörter. Lest Bücher mit einfachen Sätzen und wiederholt wichtige Ausdrücke."
+      },
+      "Running": {
+        "title": "Rennen",
+        "description": "Dein Kleinkind kann sicher rennen und fällt dabei nur selten hin.",
+        "ageRange": "20–30 Monate",
+        "tip": "Biete sichere Plätze zum Toben. Geht in Parks und auf freie Flächen, wo dein Kind Rennen und Koordination üben kann."
+      },
+      "Potty Training": {
+        "title": "Töpfchentraining",
+        "description": "Dein Kleinkind zeigt, dass es für das Töpfchen bereit ist, und kann seine Bedürfnisse mitteilen.",
+        "ageRange": "24–36 Monate",
+        "tip": "Achte auf Anzeichen, dass dein Kind bereit ist, bleib bei festen Abläufen und hab Geduld, wenn etwas danebengeht. Freut euch über kleine Erfolge!"
+      },
+      "Playing with Others": {
+        "title": "Mit anderen spielen",
+        "description": "Dein Kind spielt gemeinsam mit anderen Kindern und teilt Spielsachen mit ihnen.",
+        "ageRange": "30–42 Monate",
+        "tip": "Verabredet euch zum Spielen, geht auf Spielplätze und mach Teilen und Zusammenarbeiten vor. Lobe dein Kind, wenn es gut mit anderen umgeht."
+      }
+    }
+  },
+  "app": {
+    "title": "Hol dir Magerly aufs Handy",
+    "scan": "Richte die Kamera deines Handys auf den Code. Er öffnet den passenden Store für iPhone oder Android.",
+    "hero": "Scanne den Code mit der Handykamera, um die App zu laden",
+    "code": "QR-Code, der Magerly im App Store oder bei Google Play öffnet",
+    "or": "Oder öffne die Store-Seite hier:",
+    "close": "Schließen"
+  },
+  "articles": {
+    "one": "{n} Artikel",
+    "other": "{n} Artikel"
+  },
+  "newTab": "öffnet in neuem Tab"
+}

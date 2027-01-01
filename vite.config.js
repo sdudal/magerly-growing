@@ -1,8 +1,16 @@
 import { defineConfig } from 'vite';
-import { readdirSync } from 'fs';
+import { readdirSync, readFileSync, writeFileSync } from 'fs';
 import { relative, resolve } from 'path';
+import { generateAll } from './scripts/i18n/generate.mjs';
+import { fillLanguageParts, markLanguageParts } from './scripts/i18n/language-parts.mjs';
+import { fillNotFound } from './scripts/i18n/not-found.mjs';
+import { extendSitemap } from './scripts/i18n/sitemap.mjs';
+import { languageOfPath } from './src/js/languages.js';
 
 const srcDir = resolve(__dirname, 'src');
+
+// The pages in German, Japanese and so on are made from the English pages and i18n/
+generateAll();
 
 function getHtmlInputs(dir = srcDir, inputs = {}) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -27,9 +35,26 @@ const appStoreBar = {
   ],
 };
 
+// Language menu, hreflang links and sitemap know every language a page exists in
+const languages = {
+  name: 'languages',
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html, { path }) {
+      const language = languageOfPath(path);
+      const page = path.replace(/^\//, '').replace(/^(\w\w)\//, (all, code) => (code === language ? '' : all)).replace(/\.html$/, '');
+      return page === '404' ? fillNotFound(html) : fillLanguageParts(markLanguageParts(html), page, language);
+    },
+  },
+  closeBundle() {
+    const sitemap = resolve(__dirname, 'dist/sitemap.xml');
+    writeFileSync(sitemap, extendSitemap(readFileSync(sitemap, 'utf8')));
+  },
+};
+
 export default defineConfig({
   root: 'src',
-  plugins: [appStoreBar],
+  plugins: [languages, appStoreBar],
   build: {
     outDir: '../dist',
     emptyOutDir: true,

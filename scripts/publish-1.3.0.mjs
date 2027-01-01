@@ -34,7 +34,7 @@ const sites = [
 for (const { lang, folder, locale, blank, features, link } of sites) {
   const page = `src/${folder}whats-new.html`;
   const shown = date.toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' });
-  outputs.push([page, replaceOnce(read(join(draft, page)), `<mark>${blank}</mark>`, shown, page)]);
+  outputs.push([page, replaceOnce(read(join(draft, page)), `<mark>${blank}</mark>`, `<time datetime="${day}">${shown}</time>`, page)]);
 
   const home = `src/${folder}index.html`;
   let html = read(join(root, home));

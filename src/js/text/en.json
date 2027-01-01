@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "language": "Language",
+    "languages": "Languages",
+    "home": "Home page"
+  },
+  "hint": {
+    "text": "This page is also available in English.",
+    "open": "Open in English",
+    "close": "Close"
+  },
+  "consent": {
+    "label": "Analytics choice",
+    "text": "May we use Google Analytics cookies to see how the site is used? The site works the same either way.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "policy": "Privacy Policy",
+    "settings": "Cookie settings"
+  },
+  "calculator": {
+    "years": {
+      "one": "{n} year",
+      "other": "{n} years"
+    },
+    "months": {
+      "one": "{n} month",
+      "other": "{n} months"
+    },
+    "weeks": {
+      "one": "{n} week",
+      "other": "{n} weeks"
+    },
+    "days": {
+      "one": "{n} day",
+      "other": "{n} days"
+    },
+    "bornToday": "Born today",
+    "nextMilestone": "Next milestone",
+    "invalidDate": "Enter the full birth date: day, month and year.",
+    "futureDate": "This date is in the future. Enter the day your baby was born.",
+    "tooOld": "This calculator works for children up to 5 years old.",
+    "recalculate": "Recalculate",
+    "saved": "The date is saved on this device for your next visit.",
+    "changeDate": "Change date",
+    "clearData": "Delete date",
+    "cleared": "The date was deleted.",
+    "noMilestones": "We have no typical milestones for this age. Every child develops at their own pace.",
+    "likelyAchieved": "Typical now",
+    "comingSoon": "Coming next",
+    "ownPace": "These are typical ages, not a test. If something worries you, ask your doctor.",
+    "showTips": "Show tips",
+    "howToEncourage": "How you can help:",
+    "thisWeek": "See this week's activities for your baby",
+    "older": "Look back at the first two years",
+    "olderMessage": "The app goes week by week through the first two years, so you can still look back at them.",
+    "totalDays": "{days} old",
+    "weekMessage": "Your baby is in week {week}. The app has simple activities and skills to look for in this week.",
+    "joined": "{a} and {b}",
+    "milestones": {
+      "First Smiles": {
+        "title": "First Smiles",
+        "description": "Your baby smiles back and responds to familiar faces with joy.",
+        "ageRange": "6-8 weeks",
+        "tip": "Talk to your baby frequently, make eye contact, and smile often. Play peek-a-boo and respond enthusiastically to their attempts to smile."
+      },
+      "Head Control": {
+        "title": "Head Control",
+        "description": "Baby can hold their head steady when supported and during tummy time.",
+        "ageRange": "2-4 months",
+        "tip": "Give your baby plenty of supervised tummy time. Support them during feeding and play to help strengthen neck muscles."
+      },
+      "Rolling Over": {
+        "title": "Rolling Over",
+        "description": "Baby learns to roll from tummy to back, then back to tummy.",
+        "ageRange": "4-6 months",
+        "tip": "Encourage tummy time and place interesting toys just out of reach to motivate movement. Always supervise and ensure a safe surface."
+      },
+      "Sitting Supported": {
+        "title": "Sitting Supported",
+        "description": "Baby can sit with support and shows good balance when propped up.",
+        "ageRange": "4-7 months",
+        "tip": "Use pillows for support during sitting practice. Engage with toys at eye level to encourage balance and core strength."
+      },
+      "Babbling": {
+        "title": "Babbling",
+        "description": "Baby makes consonant-vowel combinations like 'ba-ba' or 'da-da'.",
+        "ageRange": "5-8 months",
+        "tip": "Talk back when your baby babbles, repeat their sounds, and introduce new sounds. Read books together and narrate your daily activities."
+      },
+      "Sitting Independently": {
+        "title": "Sitting Independently",
+        "description": "Baby can sit without support for several minutes at a time.",
+        "ageRange": "6-9 months",
+        "tip": "Practice short sitting sessions with toys within reach. Be patient and celebrate small improvements in balance."
+      },
+      "Crawling": {
+        "title": "Crawling",
+        "description": "Baby moves around by crawling, creeping, or bottom shuffling.",
+        "ageRange": "7-11 months",
+        "tip": "Create safe crawling spaces and place favorite toys just out of reach. Get down on the floor and crawl together!"
+      },
+      "Pulling to Stand": {
+        "title": "Pulling to Stand",
+        "description": "Baby pulls themselves up to standing position using furniture for support.",
+        "ageRange": "8-12 months",
+        "tip": "Provide sturdy furniture at the right height. Babyproof sharp corners and ensure the area is safe for falls."
+      },
+      "First Words": {
+        "title": "First Words",
+        "description": "Baby says their first meaningful words like 'mama' or 'dada' consistently.",
+        "ageRange": "10-14 months",
+        "tip": "Repeat words often, respond to their attempts to communicate, and read together daily. Name objects and actions throughout the day."
+      },
+      "Walking": {
+        "title": "Walking",
+        "description": "Baby takes their first independent steps without support.",
+        "ageRange": "12-18 months",
+        "tip": "Encourage cruising along furniture, provide stable push toys, and ensure floors are safe. Avoid using walkers."
+      },
+      "Two-Word Phrases": {
+        "title": "Two-Word Phrases",
+        "description": "Toddler combines two words to express needs, like 'more milk' or 'bye-bye'.",
+        "ageRange": "18-24 months",
+        "tip": "Expand on their single words by adding descriptive words. Read books with simple sentences and repeat key phrases."
+      },
+      "Running": {
+        "title": "Running",
+        "description": "Toddler can run with confidence and rarely falls while moving fast.",
+        "ageRange": "20-30 months",
+        "tip": "Provide safe spaces for active play. Visit parks and open areas where they can practice running and coordination."
+      },
+      "Potty Training": {
+        "title": "Potty Training",
+        "description": "Toddler shows readiness for potty training and can communicate their needs.",
+        "ageRange": "24-36 months",
+        "tip": "Watch for signs of readiness, maintain consistent routines, and be patient with accidents. Celebrate small successes!"
+      },
+      "Playing with Others": {
+        "title": "Playing with Others",
+        "description": "Child engages in cooperative play and shares toys with other children.",
+        "ageRange": "30-42 months",
+        "tip": "Arrange playdates, visit playgrounds, and model sharing and cooperation. Praise positive social interactions."
+      }
+    }
+  },
+  "app": {
+    "title": "Get Magerly on your phone",
+    "scan": "Point your phone's camera at the code. It opens the right store for iPhone or Android.",
+    "hero": "Scan with your phone's camera to get the app",
+    "code": "QR code that opens Magerly in the App Store or Google Play",
+    "or": "Or open the store page here:",
+    "close": "Close"
+  },
+  "articles": {
+    "one": "{n} article",
+    "other": "{n} articles"
+  },
+  "newTab": "opens in new tab"
+}

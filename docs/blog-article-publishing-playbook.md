@@ -20,6 +20,8 @@ Add complete English and Russian blog article pairs, with localized images, inde
 - `src/ru/blog/index.html`
 - `public/sitemap.xml`
 
+The other nine languages are made from the English page. A new article stays English there until it has a file in `i18n/<language>/blog/`; see `i18n/README.md`.
+
 Do not commit changes unless explicitly asked.
 
 ## Current Conventions

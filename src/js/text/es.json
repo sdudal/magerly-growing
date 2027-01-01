@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "language": "Idioma",
+    "languages": "Idiomas",
+    "home": "Página de inicio"
+  },
+  "hint": {
+    "text": "Esta página también está disponible en español.",
+    "open": "Abrir en español",
+    "close": "Cerrar"
+  },
+  "consent": {
+    "label": "Elección sobre las estadísticas",
+    "text": "¿Podemos usar cookies de Google Analytics para ver cómo se usa el sitio? El sitio funciona igual en ambos casos.",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "policy": "Política de privacidad",
+    "settings": "Configuración de cookies"
+  },
+  "calculator": {
+    "years": {
+      "one": "{n} año",
+      "other": "{n} años"
+    },
+    "months": {
+      "one": "{n} mes",
+      "other": "{n} meses"
+    },
+    "weeks": {
+      "one": "{n} semana",
+      "other": "{n} semanas"
+    },
+    "days": {
+      "one": "{n} día",
+      "other": "{n} días"
+    },
+    "bornToday": "Nació hoy",
+    "nextMilestone": "Próximo hito",
+    "invalidDate": "Ingresa la fecha de nacimiento completa: día, mes y año.",
+    "futureDate": "Esta fecha es futura. Ingresa el día en que nació tu bebé.",
+    "tooOld": "Esta calculadora sirve para niños de hasta 5 años.",
+    "recalculate": "Volver a calcular",
+    "saved": "La fecha queda guardada en este dispositivo para tu próxima visita.",
+    "changeDate": "Cambiar fecha",
+    "clearData": "Borrar fecha",
+    "cleared": "La fecha se borró.",
+    "noMilestones": "No tenemos hitos típicos para esta edad. Cada niño se desarrolla a su propio ritmo.",
+    "likelyAchieved": "Típico ahora",
+    "comingSoon": "Lo que viene",
+    "ownPace": "Son edades típicas, no un examen. Si algo te preocupa, consulta a tu médico.",
+    "showTips": "Ver consejos",
+    "howToEncourage": "Cómo puedes ayudar:",
+    "thisWeek": "Ver las actividades de esta semana para tu bebé",
+    "older": "Repasar los dos primeros años",
+    "olderMessage": "La app recorre semana a semana los dos primeros años, así que todavía puedes repasarlos.",
+    "totalDays": "{days} de vida",
+    "weekMessage": "Tu bebé está en la semana {week}. La app tiene actividades sencillas y habilidades que observar en esta semana.",
+    "joined": "{a} y {b}",
+    "milestones": {
+      "First Smiles": {
+        "title": "Primeras sonrisas",
+        "description": "Tu bebé te devuelve la sonrisa y responde con alegría a las caras conocidas.",
+        "ageRange": "6-8 semanas",
+        "tip": "Habla a menudo con tu bebé, míralo a los ojos y sonríe mucho. Juega a «¿dónde está el bebé?» y responde con entusiasmo cuando intente sonreír."
+      },
+      "Head Control": {
+        "title": "Control de la cabeza",
+        "description": "El bebé puede mantener la cabeza firme cuando lo sostienen y cuando está boca abajo.",
+        "ageRange": "2-4 meses",
+        "tip": "Dale a tu bebé mucho tiempo boca abajo, siempre con supervisión. Sostenlo al comer y al jugar para ayudar a fortalecer los músculos del cuello."
+      },
+      "Rolling Over": {
+        "title": "Darse la vuelta",
+        "description": "El bebé aprende a girar de boca abajo a boca arriba y, después, de boca arriba a boca abajo.",
+        "ageRange": "4-6 meses",
+        "tip": "Anímalo a pasar tiempo boca abajo y pon juguetes interesantes justo fuera de su alcance para motivarlo a moverse. Supervisa siempre y asegúrate de que la superficie sea segura."
+      },
+      "Sitting Supported": {
+        "title": "Sentarse con apoyo",
+        "description": "El bebé puede sentarse con apoyo y muestra buen equilibrio cuando está apoyado.",
+        "ageRange": "4-7 meses",
+        "tip": "Usa almohadas como apoyo mientras practica sentarse. Juega con juguetes a la altura de sus ojos para estimular el equilibrio y la fuerza del tronco."
+      },
+      "Babbling": {
+        "title": "Balbuceo",
+        "description": "El bebé combina consonantes y vocales, como «ba-ba» o «da-da».",
+        "ageRange": "5-8 meses",
+        "tip": "Contéstale cuando balbucee, repite sus sonidos y enséñale otros nuevos. Lee libros con tu bebé y cuéntale lo que haces durante el día."
+      },
+      "Sitting Independently": {
+        "title": "Sentarse sin apoyo",
+        "description": "El bebé puede sentarse sin apoyo durante varios minutos seguidos.",
+        "ageRange": "6-9 meses",
+        "tip": "Practica con tu bebé ratos cortos en posición sentada, con juguetes a su alcance. Ten paciencia y celebra las pequeñas mejoras en el equilibrio."
+      },
+      "Crawling": {
+        "title": "Gatear",
+        "description": "El bebé se desplaza gateando, arrastrándose o deslizándose sentado.",
+        "ageRange": "7-11 meses",
+        "tip": "Prepara espacios seguros para gatear y pon sus juguetes favoritos justo fuera de su alcance. ¡Baja al suelo y gatea con tu bebé!"
+      },
+      "Pulling to Stand": {
+        "title": "Ponerse de pie con apoyo",
+        "description": "El bebé se pone de pie agarrándose a los muebles.",
+        "ageRange": "8-12 meses",
+        "tip": "Ofrécele muebles firmes de la altura adecuada. Protege las esquinas afiladas y asegúrate de que la zona sea segura en caso de caídas."
+      },
+      "First Words": {
+        "title": "Primeras palabras",
+        "description": "El bebé dice sus primeras palabras con significado, como «mamá» o «papá», de forma constante.",
+        "ageRange": "10-14 meses",
+        "tip": "Repite palabras a menudo, responde a sus intentos de comunicarse y lee con tu bebé todos los días. Nombra objetos y acciones a lo largo del día."
+      },
+      "Walking": {
+        "title": "Caminar",
+        "description": "El bebé da sus primeros pasos de forma independiente, sin apoyo.",
+        "ageRange": "12-18 meses",
+        "tip": "Anímalo a desplazarse agarrado a los muebles, ofrécele juguetes de empuje estables y asegúrate de que el suelo sea seguro. Evita usar andadores."
+      },
+      "Two-Word Phrases": {
+        "title": "Frases de dos palabras",
+        "description": "El niño combina dos palabras para expresar lo que necesita, como «más leche» o «adiós, adiós».",
+        "ageRange": "18-24 meses",
+        "tip": "Amplía sus palabras sueltas añadiendo palabras que describan. Lee libros con frases sencillas y repite las frases clave."
+      },
+      "Running": {
+        "title": "Correr",
+        "description": "El niño puede correr con seguridad y rara vez se cae cuando va rápido.",
+        "ageRange": "20-30 meses",
+        "tip": "Ofrécele espacios seguros para el juego activo. Visita parques y zonas abiertas donde pueda practicar la carrera y la coordinación."
+      },
+      "Potty Training": {
+        "title": "Dejar el pañal",
+        "description": "El niño muestra que está listo para dejar el pañal y puede comunicar sus necesidades.",
+        "ageRange": "24-36 meses",
+        "tip": "Observa las señales de que está listo, mantén rutinas constantes y ten paciencia con los accidentes. ¡Celebra los pequeños logros!"
+      },
+      "Playing with Others": {
+        "title": "Jugar con otros",
+        "description": "El niño participa en juegos cooperativos y comparte juguetes con otros niños.",
+        "ageRange": "30-42 meses",
+        "tip": "Organiza encuentros para jugar, visita parques infantiles y da ejemplo de cómo compartir y cooperar. Elogia las interacciones sociales positivas."
+      }
+    }
+  },
+  "app": {
+    "title": "Lleva Magerly en tu teléfono",
+    "scan": "Apunta al código con la cámara de tu teléfono. Se abre la tienda correcta para iPhone o Android.",
+    "hero": "Escanea con la cámara de tu teléfono para obtener la app",
+    "code": "Código QR que abre Magerly en App Store o Google Play",
+    "or": "O abre aquí la página de la tienda:",
+    "close": "Cerrar"
+  },
+  "articles": {
+    "one": "{n} artículo",
+    "other": "{n} artículos"
+  },
+  "newTab": "se abre en una pestaña nueva"
+}
