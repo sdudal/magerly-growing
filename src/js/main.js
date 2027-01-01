@@ -972,7 +972,13 @@ function initBlogFilter() {
   const search = document.getElementById('blog-search');
   const count = document.getElementById('blog-count');
   const empty = document.getElementById('blog-empty');
-  const buttons = [...bar.querySelectorAll('[data-topic]')];
+  // A language with few articles may have none on a topic
+  const buttons = [...bar.querySelectorAll('[data-topic]')].filter((button) => {
+    const { topic } = button.dataset;
+    const used = !topic || document.querySelector(`.post-grid > .card .topic-chip.tone-${topic}`);
+    if (!used) button.remove();
+    return used;
+  });
   const normalize = (value) => value.toLocaleLowerCase(document.documentElement.lang).replace(/ё/g, 'е').replace(/[’]/g, "'").trim();
   const posts = [...document.querySelectorAll('.post-grid > .card')].map((card) => ({
     card,

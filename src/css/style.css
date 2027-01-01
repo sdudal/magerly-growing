@@ -67,6 +67,11 @@
     line-break: strict;
   }
   
+  /* "ホーム / ブログ / …": only the page name may wrap */
+  html:lang(ja) nav ol > li:not(:last-child) {
+    white-space: nowrap;
+  }
+  
   html:lang(ja) :is(h1, h2, h3, h4, .btn-primary, .btn-secondary) {
     word-break: auto-phrase;
   }
