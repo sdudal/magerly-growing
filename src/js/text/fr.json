@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "language": "Langue",
+    "languages": "Langues",
+    "home": "Page d’accueil"
+  },
+  "hint": {
+    "text": "Cette page existe aussi en français.",
+    "open": "Ouvrir en français",
+    "close": "Fermer"
+  },
+  "consent": {
+    "label": "Choix pour la mesure d’audience",
+    "text": "Pouvons-nous utiliser les cookies de Google Analytics pour voir comment le site est utilisé ? Le site fonctionne de la même façon dans les deux cas.",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "policy": "Politique de confidentialité",
+    "settings": "Paramètres des cookies"
+  },
+  "calculator": {
+    "years": {
+      "one": "{n} an",
+      "other": "{n} ans"
+    },
+    "months": {
+      "one": "{n} mois",
+      "other": "{n} mois"
+    },
+    "weeks": {
+      "one": "{n} semaine",
+      "other": "{n} semaines"
+    },
+    "days": {
+      "one": "{n} jour",
+      "other": "{n} jours"
+    },
+    "bornToday": "Naissance aujourd’hui",
+    "nextMilestone": "Prochaine étape",
+    "invalidDate": "Entrez la date de naissance complète : jour, mois et année.",
+    "futureDate": "Cette date est dans le futur. Entrez le jour de naissance de votre bébé.",
+    "tooOld": "Ce calculateur fonctionne pour les enfants jusqu’à 5 ans.",
+    "recalculate": "Recalculer",
+    "saved": "La date est enregistrée sur cet appareil pour votre prochaine visite.",
+    "changeDate": "Modifier la date",
+    "clearData": "Supprimer la date",
+    "cleared": "La date a été supprimée.",
+    "noMilestones": "Nous n’avons pas d’étapes typiques pour cet âge. Chaque enfant se développe à son rythme.",
+    "likelyAchieved": "Typique en ce moment",
+    "comingSoon": "À venir",
+    "ownPace": "Ces âges sont des repères typiques, pas un test. Si quelque chose vous inquiète, parlez-en à votre médecin.",
+    "showTips": "Voir les conseils",
+    "howToEncourage": "Comment l’aider :",
+    "thisWeek": "Voir les activités de la semaine pour votre bébé",
+    "older": "Revoir les deux premières années",
+    "olderMessage": "L’application suit les deux premières années semaine par semaine : vous pouvez donc toujours y revenir.",
+    "totalDays": "{days} depuis la naissance",
+    "weekMessage": "Votre bébé en est à la semaine {week}. L’application propose des activités simples et des compétences à observer pour cette semaine.",
+    "joined": "{a} et {b}",
+    "milestones": {
+      "First Smiles": {
+        "title": "Premiers sourires",
+        "description": "Votre bébé répond à vos sourires et réagit avec joie aux visages familiers.",
+        "ageRange": "6 à 8 semaines",
+        "tip": "Parlez souvent à votre bébé, regardez-le dans les yeux et souriez-lui beaucoup. Jouez à coucou-caché et répondez avec enthousiasme quand il essaie de sourire."
+      },
+      "Head Control": {
+        "title": "Tenue de la tête",
+        "description": "Bébé tient sa tête stable quand il est soutenu et quand il est sur le ventre.",
+        "ageRange": "2 à 4 mois",
+        "tip": "Prévoyez beaucoup de temps sur le ventre, sous surveillance. Soutenez votre bébé pendant les repas et les jeux pour l’aider à renforcer les muscles de son cou."
+      },
+      "Rolling Over": {
+        "title": "Se retourner",
+        "description": "Bébé apprend à rouler du ventre sur le dos, puis du dos sur le ventre.",
+        "ageRange": "4 à 6 mois",
+        "tip": "Encouragez les moments sur le ventre et placez des jouets intéressants juste hors de portée pour lui donner envie de bouger. Surveillez-le toujours et veillez à ce que la surface soit sûre."
+      },
+      "Sitting Supported": {
+        "title": "Assis avec appui",
+        "description": "Bébé peut rester assis avec un soutien et garde bien l’équilibre quand il est calé.",
+        "ageRange": "4 à 7 mois",
+        "tip": "Utilisez des coussins pour le soutenir quand il s’entraîne à s’asseoir. Jouez avec des jouets placés à hauteur de ses yeux pour favoriser l’équilibre et renforcer les muscles du tronc."
+      },
+      "Babbling": {
+        "title": "Babillage",
+        "description": "Bébé associe des consonnes et des voyelles, comme « ba-ba » ou « da-da ».",
+        "ageRange": "5 à 8 mois",
+        "tip": "Répondez à votre bébé quand il babille, répétez ses sons et proposez-lui-en de nouveaux. Lisez des livres ensemble et racontez ce que vous faites au quotidien."
+      },
+      "Sitting Independently": {
+        "title": "Assis sans appui",
+        "description": "Bébé peut rester assis sans soutien plusieurs minutes de suite.",
+        "ageRange": "6 à 9 mois",
+        "tip": "Proposez de courtes séances en position assise, avec des jouets à portée de main. Faites preuve de patience et réjouissez-vous des petits progrès d’équilibre."
+      },
+      "Crawling": {
+        "title": "Quatre pattes",
+        "description": "Bébé se déplace à quatre pattes, en rampant ou en glissant sur les fesses.",
+        "ageRange": "7 à 11 mois",
+        "tip": "Aménagez des espaces sûrs pour qu’il se déplace au sol et placez ses jouets préférés juste hors de portée. Mettez-vous par terre et avancez à quatre pattes avec lui !"
+      },
+      "Pulling to Stand": {
+        "title": "Se mettre debout",
+        "description": "Bébé se hisse debout en s’appuyant sur les meubles.",
+        "ageRange": "8 à 12 mois",
+        "tip": "Prévoyez des meubles solides à la bonne hauteur. Protégez les angles vifs et veillez à ce que l’espace soit sûr en cas de chute."
+      },
+      "First Words": {
+        "title": "Premiers mots",
+        "description": "Bébé dit régulièrement ses premiers mots qui ont un sens, comme « maman » ou « papa ».",
+        "ageRange": "10 à 14 mois",
+        "tip": "Répétez souvent les mots, répondez quand il essaie de communiquer et lisez ensemble tous les jours. Nommez les objets et les actions tout au long de la journée."
+      },
+      "Walking": {
+        "title": "La marche",
+        "description": "Bébé fait ses premiers pas seul, sans soutien.",
+        "ageRange": "12 à 18 mois",
+        "tip": "Encouragez-le à avancer le long des meubles, proposez des jouets à pousser bien stables et veillez à ce que les sols soient sûrs. Évitez les trotteurs (youpalas)."
+      },
+      "Two-Word Phrases": {
+        "title": "Phrases de deux mots",
+        "description": "L’enfant associe deux mots pour exprimer ses besoins, comme « encore lait » ou « au revoir ».",
+        "ageRange": "18 à 24 mois",
+        "tip": "Complétez ses mots isolés avec des mots qui décrivent. Lisez des livres aux phrases simples et répétez les phrases importantes."
+      },
+      "Running": {
+        "title": "Courir",
+        "description": "L’enfant court avec assurance et tombe rarement quand il va vite.",
+        "ageRange": "20 à 30 mois",
+        "tip": "Offrez-lui des espaces sûrs pour bouger. Allez au parc et dans des lieux dégagés où il peut s’exercer à courir et à coordonner ses mouvements."
+      },
+      "Potty Training": {
+        "title": "Apprentissage de la propreté",
+        "description": "L’enfant montre qu’il est prêt pour le pot et sait communiquer ses besoins.",
+        "ageRange": "24 à 36 mois",
+        "tip": "Guettez les signes qui montrent qu’il est prêt, gardez des habitudes régulières et faites preuve de patience en cas d’accident. Réjouissez-vous des petites réussites !"
+      },
+      "Playing with Others": {
+        "title": "Jouer avec les autres",
+        "description": "L’enfant coopère dans le jeu et partage ses jouets avec d’autres enfants.",
+        "ageRange": "30 à 42 mois",
+        "tip": "Organisez des rencontres avec d’autres enfants, allez à l’aire de jeux et montrez l’exemple du partage et de la coopération. Félicitez-le quand tout se passe bien avec les autres."
+      }
+    }
+  },
+  "app": {
+    "title": "Magerly sur votre téléphone",
+    "scan": "Pointez l’appareil photo de votre téléphone vers le code. Il ouvre la bonne boutique pour iPhone ou Android.",
+    "hero": "Scannez avec l’appareil photo de votre téléphone pour obtenir l’application",
+    "code": "QR code qui ouvre Magerly dans l’App Store ou Google Play",
+    "or": "Ou ouvrez la page de la boutique ici :",
+    "close": "Fermer"
+  },
+  "articles": {
+    "one": "{n} article",
+    "other": "{n} articles"
+  },
+  "newTab": "s’ouvre dans un nouvel onglet"
+}

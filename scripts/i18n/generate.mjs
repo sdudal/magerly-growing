@@ -38,6 +38,21 @@ function dropUntranslatedCards(html, page, code) {
   return applyEdits(html, edits);
 }
 
+// The list of articles for search engines names only the translated ones
+function dropUntranslatedData(html, code) {
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (_, open, json, close) => {
+    const data = JSON.parse(json, (key, value) =>
+      key === 'blogPost'
+        ? value.filter(({ url }) => {
+            const target = targetPage(url.replace(SITE, ''), 'index');
+            return target && has(target.page, code);
+          })
+        : value
+    );
+    return open + JSON.stringify(data) + close;
+  });
+}
+
 // Internal links go to the page in the same language, or to the English page if there is no translation yet
 function localizeLinks(html, page, language, inEnglish) {
   const { code } = language;
@@ -61,7 +76,7 @@ function localizeLinks(html, page, language, inEnglish) {
     }
     if (tag !== element.tag) edits.push({ start: element.start, end: element.start + element.tag.length, text: tag });
   }
-  return applyEdits(html, edits);
+  return applyEdits(html, edits).replace(/(<script\b[^>]*\ssrc=")(\.[^"]*)/g, (_, before, path) => before + posix.join('/', posix.dirname(page), path));
 }
 
 export function generatePage(english, page, language, { translation, common, onMissing }) {
@@ -75,7 +90,7 @@ export function generatePage(english, page, language, { translation, common, onM
   const formatDate = (date) => new Date(date.slice(0, 10)).toLocaleDateString(tag, { dateStyle: 'long', timeZone: 'UTC' });
 
   let html = markLanguageParts(english).replace(/^\s*<meta name="keywords".*\n/m, '');
-  html = dropUntranslatedCards(html, page, code);
+  html = dropUntranslatedData(dropUntranslatedCards(html, page, code), code);
   html = translateHtml(html, translate, formatDate);
   html = localizeLinks(html, page, language, translate('in English'));
   html = html.replace(
@@ -83,6 +98,10 @@ export function generatePage(english, page, language, { translation, common, onM
     () =>
       `<p class="text-sm text-gray-600 mt-3">${translate('This is a translation. If it differs from the English version, the English version applies.')} <a href="${pageUrl(page)}" hreflang="en" class="text-primary-600 underline">${translate('English version')}</a></p>`
   );
+  if (html.includes('<!-- more in English -->')) {
+    const more = `<p class="text-center mt-10"><a href="${pageUrl(page)}" hreflang="en" class="btn-secondary inline-block">${translate('More articles in English')}</a></p>`;
+    html = html.replace('<!-- more in English -->', () => more);
+  }
   const own = SITE + pageUrl(page);
   return html
     .replace('<html lang="en"', `<html lang="${tag}"`)

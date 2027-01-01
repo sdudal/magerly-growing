@@ -1,0 +1,169 @@
+{
+  "menu": {
+    "language": "Język",
+    "languages": "Języki",
+    "home": "Strona główna"
+  },
+  "hint": {
+    "text": "Ta strona jest też dostępna po polsku.",
+    "open": "Otwórz po polsku",
+    "close": "Zamknij"
+  },
+  "consent": {
+    "label": "Zgoda na analitykę",
+    "text": "Czy możemy używać plików cookie Google Analytics, aby sprawdzać, jak używana jest strona? Strona działa tak samo niezależnie od Twojego wyboru.",
+    "accept": "Akceptuj",
+    "decline": "Odrzuć",
+    "policy": "Polityka prywatności",
+    "settings": "Ustawienia cookie"
+  },
+  "calculator": {
+    "years": {
+      "one": "{n} rok",
+      "few": "{n} lata",
+      "many": "{n} lat",
+      "other": "{n} roku"
+    },
+    "months": {
+      "one": "{n} miesiąc",
+      "few": "{n} miesiące",
+      "many": "{n} miesięcy",
+      "other": "{n} miesiąca"
+    },
+    "weeks": {
+      "one": "{n} tydzień",
+      "few": "{n} tygodnie",
+      "many": "{n} tygodni",
+      "other": "{n} tygodnia"
+    },
+    "days": {
+      "one": "{n} dzień",
+      "few": "{n} dni",
+      "many": "{n} dni",
+      "other": "{n} dnia"
+    },
+    "bornToday": "Urodzone dzisiaj",
+    "nextMilestone": "Następny kamień milowy",
+    "invalidDate": "Wpisz pełną datę urodzenia: dzień, miesiąc i rok.",
+    "futureDate": "Ta data jest w przyszłości. Wpisz dzień, w którym urodziło się Twoje dziecko.",
+    "tooOld": "Ten kalkulator działa dla dzieci w wieku do 5 lat.",
+    "recalculate": "Oblicz ponownie",
+    "saved": "Data jest zapisana na tym urządzeniu na następną wizytę.",
+    "changeDate": "Zmień datę",
+    "clearData": "Usuń datę",
+    "cleared": "Data została usunięta.",
+    "noMilestones": "Nie mamy typowych kamieni milowych dla tego wieku. Każde dziecko rozwija się we własnym tempie.",
+    "likelyAchieved": "Typowe teraz",
+    "comingSoon": "Wkrótce",
+    "ownPace": "To typowy wiek, a nie test. Jeśli coś Cię niepokoi, zapytaj lekarza.",
+    "showTips": "Pokaż wskazówki",
+    "howToEncourage": "Jak możesz pomóc:",
+    "thisWeek": "Zobacz zabawy dla Twojego dziecka na ten tydzień",
+    "older": "Wróć do pierwszych dwóch lat",
+    "olderMessage": "Aplikacja prowadzi tydzień po tygodniu przez pierwsze dwa lata, więc nadal możesz do nich wrócić.",
+    "totalDays": "{days} od urodzenia",
+    "weekMessage": "Twoje dziecko jest w {week}. tygodniu życia. W aplikacji znajdziesz proste zabawy i umiejętności, na które warto zwrócić uwagę w tym tygodniu.",
+    "joined": "{a} i {b}",
+    "milestones": {
+      "First Smiles": {
+        "title": "Pierwsze uśmiechy",
+        "description": "Dziecko odwzajemnia uśmiech i radośnie reaguje na znajome twarze.",
+        "ageRange": "6–8 tygodni",
+        "tip": "Często mów do dziecka, nawiązuj kontakt wzrokowy i uśmiechaj się. Baw się w „a kuku” i żywo reaguj na jego próby uśmiechu."
+      },
+      "Head Control": {
+        "title": "Trzymanie główki",
+        "description": "Dziecko stabilnie trzyma główkę, gdy jest podtrzymywane i gdy leży na brzuszku.",
+        "ageRange": "2–4 miesiące",
+        "tip": "Często kładź dziecko na brzuszku, zawsze pod nadzorem. Podtrzymuj je podczas karmienia i zabawy, aby pomóc wzmocnić mięśnie szyi."
+      },
+      "Rolling Over": {
+        "title": "Obracanie się",
+        "description": "Dziecko uczy się obracać z brzuszka na plecy, a potem z pleców na brzuszek.",
+        "ageRange": "4–6 miesięcy",
+        "tip": "Zachęcaj do leżenia na brzuszku i kładź ciekawe zabawki tuż poza zasięgiem rąk, aby zachęcić dziecko do ruchu. Zawsze pilnuj dziecka i zadbaj o bezpieczne podłoże."
+      },
+      "Sitting Supported": {
+        "title": "Siedzenie z podparciem",
+        "description": "Dziecko potrafi siedzieć z podparciem i dobrze utrzymuje wtedy równowagę.",
+        "ageRange": "4–7 miesięcy",
+        "tip": "Podczas ćwiczenia siadu używaj poduszek jako podparcia. Baw się z dzieckiem zabawkami na wysokości jego oczu, aby rozwijać równowagę i mięśnie tułowia."
+      },
+      "Babbling": {
+        "title": "Gaworzenie",
+        "description": "Dziecko łączy spółgłoski z samogłoskami, na przykład „ba-ba” lub „da-da”.",
+        "ageRange": "5–8 miesięcy",
+        "tip": "Odpowiadaj, gdy dziecko gaworzy, powtarzaj jego dźwięki i dodawaj nowe. Czytajcie razem książeczki i opowiadaj, co robicie w ciągu dnia."
+      },
+      "Sitting Independently": {
+        "title": "Samodzielne siedzenie",
+        "description": "Dziecko potrafi siedzieć bez podparcia po kilka minut.",
+        "ageRange": "6–9 miesięcy",
+        "tip": "Ćwiczcie siedzenie przez krótki czas, z zabawkami w zasięgu rąk. Miej cierpliwość i ciesz się z małych postępów w utrzymywaniu równowagi."
+      },
+      "Crawling": {
+        "title": "Raczkowanie",
+        "description": "Dziecko przemieszcza się, raczkując, pełzając lub przesuwając się na pupie.",
+        "ageRange": "7–11 miesięcy",
+        "tip": "Przygotuj bezpieczne miejsce do raczkowania i kładź ulubione zabawki tuż poza zasięgiem rąk. Zejdź na podłogę i raczkujcie razem!"
+      },
+      "Pulling to Stand": {
+        "title": "Podciąganie się do stania",
+        "description": "Dziecko podciąga się do pozycji stojącej, trzymając się mebli.",
+        "ageRange": "8–12 miesięcy",
+        "tip": "Zapewnij stabilne meble o odpowiedniej wysokości. Zabezpiecz ostre rogi i zadbaj o to, by miejsce było bezpieczne w razie upadku."
+      },
+      "First Words": {
+        "title": "Pierwsze słowa",
+        "description": "Dziecko regularnie mówi pierwsze słowa ze znaczeniem, takie jak „mama” czy „tata”.",
+        "ageRange": "10–14 miesięcy",
+        "tip": "Często powtarzaj słowa, reaguj na próby porozumiewania się i codziennie czytajcie razem. Przez cały dzień nazywaj przedmioty i czynności."
+      },
+      "Walking": {
+        "title": "Chodzenie",
+        "description": "Dziecko stawia pierwsze samodzielne kroki bez podparcia.",
+        "ageRange": "12–18 miesięcy",
+        "tip": "Zachęcaj do chodzenia wzdłuż mebli, daj dziecku stabilne zabawki do pchania i zadbaj o bezpieczną podłogę. Unikaj chodzików."
+      },
+      "Two-Word Phrases": {
+        "title": "Wyrażenia z dwóch słów",
+        "description": "Dziecko łączy dwa słowa, aby powiedzieć, czego potrzebuje, na przykład „jeszcze mleka” albo „pa, pa”.",
+        "ageRange": "18–24 miesiące",
+        "tip": "Rozwijaj pojedyncze słowa dziecka, dodając słowa opisujące. Czytaj książeczki z prostymi zdaniami i powtarzaj najważniejsze zwroty."
+      },
+      "Running": {
+        "title": "Bieganie",
+        "description": "Dziecko pewnie biega i rzadko się przewraca, gdy porusza się szybko.",
+        "ageRange": "20–30 miesięcy",
+        "tip": "Zapewnij bezpieczne miejsce do aktywnej zabawy. Chodźcie do parków i na otwarte tereny, gdzie dziecko może ćwiczyć bieganie i koordynację."
+      },
+      "Potty Training": {
+        "title": "Nauka korzystania z nocnika",
+        "description": "Dziecko pokazuje, że jest gotowe na naukę korzystania z nocnika i potrafi zakomunikować swoje potrzeby.",
+        "ageRange": "24–36 miesięcy",
+        "tip": "Wypatruj oznak gotowości, trzymaj się stałego rytmu i miej cierpliwość, gdy zdarzy się wpadka. Cieszcie się z małych sukcesów!"
+      },
+      "Playing with Others": {
+        "title": "Zabawa z innymi",
+        "description": "Dziecko bawi się wspólnie z innymi dziećmi i dzieli się z nimi zabawkami.",
+        "ageRange": "30–42 miesiące",
+        "tip": "Umawiaj dziecko na wspólną zabawę z rówieśnikami, chodźcie na place zabaw i pokazuj na własnym przykładzie, jak się dzielić i współpracować. Chwal dobre zachowania wobec innych."
+      }
+    }
+  },
+  "app": {
+    "title": "Pobierz Magerly na telefon",
+    "scan": "Skieruj aparat telefonu na kod. Otworzy się właściwy sklep dla iPhone’a lub Androida.",
+    "hero": "Zeskanuj aparatem telefonu, aby pobrać aplikację",
+    "code": "Kod QR, który otwiera Magerly w App Store lub Google Play",
+    "or": "Albo otwórz stronę sklepu tutaj:",
+    "close": "Zamknij"
+  },
+  "articles": {
+    "one": "{n} artykuł",
+    "few": "{n} artykuły",
+    "many": "{n} artykułów",
+    "other": "{n} artykułu"
+  },
+  "newTab": "otwiera się w nowej karcie"
+}

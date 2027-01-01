@@ -1,0 +1,159 @@
+{
+  "menu": {
+    "language": "Dil",
+    "languages": "Diller",
+    "home": "Ana sayfa"
+  },
+  "hint": {
+    "text": "Bu sayfanın Türkçesi de var.",
+    "open": "Türkçesini aç",
+    "close": "Kapat"
+  },
+  "consent": {
+    "label": "Analiz tercihi",
+    "text": "Sitenin nasıl kullanıldığını görmek için Google Analytics çerezlerini kullanabilir miyiz? Site her iki durumda da aynı şekilde çalışır.",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "policy": "Gizlilik Politikası",
+    "settings": "Çerez ayarları"
+  },
+  "calculator": {
+    "years": {
+      "one": "{n} yıl",
+      "other": "{n} yıl"
+    },
+    "months": {
+      "one": "{n} ay",
+      "other": "{n} ay"
+    },
+    "weeks": {
+      "one": "{n} hafta",
+      "other": "{n} hafta"
+    },
+    "days": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "bornToday": "Bugün doğdu",
+    "nextMilestone": "Sıradaki gelişim adımı",
+    "invalidDate": "Doğum tarihini tam olarak girin: gün, ay ve yıl.",
+    "futureDate": "Bu tarih gelecekte. Bebeğinizin doğduğu günü girin.",
+    "tooOld": "Bu hesaplayıcı 5 yaşına kadar olan çocuklar içindir.",
+    "recalculate": "Yeniden hesapla",
+    "saved": "Tarih, bir sonraki ziyaretiniz için bu cihaza kaydedilir.",
+    "changeDate": "Tarihi değiştir",
+    "clearData": "Tarihi sil",
+    "cleared": "Tarih silindi.",
+    "noMilestones": "Bu yaş için tipik gelişim adımlarımız yok. Her çocuk kendi hızında gelişir.",
+    "likelyAchieved": "Şu an tipik olanlar",
+    "comingSoon": "Sıradakiler",
+    "ownPace": "Bunlar tipik yaşlardır, bir test değildir. Sizi endişelendiren bir şey varsa doktorunuza sorun.",
+    "showTips": "İpuçlarını göster",
+    "howToEncourage": "Nasıl destek olabilirsiniz:",
+    "thisWeek": "Bebeğiniz için bu haftanın etkinliklerini görün",
+    "older": "İlk iki yıla geri dönüp bakın",
+    "olderMessage": "Uygulama ilk iki yılı hafta hafta anlatır, bu yüzden o döneme yine dönüp bakabilirsiniz.",
+    "totalDays": "{days}lük",
+    "weekMessage": "Bebeğiniz {week}. haftasında. Uygulamada bu hafta için basit etkinlikler ve takip edebileceğiniz beceriler var.",
+    "joined": "{a} {b}",
+    "milestones": {
+      "First Smiles": {
+        "title": "İlk gülümsemeler",
+        "description": "Bebeğiniz gülümsemenize karşılık verir ve tanıdık yüzlere sevinçle tepki gösterir.",
+        "ageRange": "6–8 hafta",
+        "tip": "Bebeğinizle sık sık konuşun, göz teması kurun ve bol bol gülümseyin. Ce-ee oynayın ve gülümseme denemelerine coşkuyla karşılık verin."
+      },
+      "Head Control": {
+        "title": "Baş kontrolü",
+        "description": "Bebek, desteklendiğinde ve karın üstü zamanında başını dik tutabilir.",
+        "ageRange": "2–4 ay",
+        "tip": "Bebeğinize gözetiminiz altında bolca karın üstü zaman tanıyın. Boyun kaslarının güçlenmesine yardımcı olmak için beslenme ve oyun sırasında onu destekleyin."
+      },
+      "Rolling Over": {
+        "title": "Dönme",
+        "description": "Bebek önce yüzüstünden sırtüstüne, sonra sırtüstünden yüzüstüne dönmeyi öğrenir.",
+        "ageRange": "4–6 ay",
+        "tip": "Karın üstü zamanı teşvik edin ve onu harekete geçirmek için ilginç oyuncakları hemen uzanamayacağı bir yere koyun. Bebeğinizi her zaman gözetim altında tutun ve zeminin güvenli olduğundan emin olun."
+      },
+      "Sitting Supported": {
+        "title": "Destekle oturma",
+        "description": "Bebek destekle oturabilir ve desteklendiğinde dengesini iyi korur.",
+        "ageRange": "4–7 ay",
+        "tip": "Oturma alıştırmalarında destek için yastık kullanın. Dengeyi ve gövde kaslarını güçlendirmek için göz hizasındaki oyuncaklarla oynayın."
+      },
+      "Babbling": {
+        "title": "Babıldama",
+        "description": "Bebek “ba-ba” veya “da-da” gibi ünsüz-ünlü birleşimleri söyler.",
+        "ageRange": "5–8 ay",
+        "tip": "Bebeğiniz babıldadığında ona karşılık verin, seslerini tekrarlayın ve yeni sesler çıkarın. Birlikte kitap okuyun ve gün içinde yaptıklarınızı anlatın."
+      },
+      "Sitting Independently": {
+        "title": "Desteksiz oturma",
+        "description": "Bebek bir seferde birkaç dakika desteksiz oturabilir.",
+        "ageRange": "6–9 ay",
+        "tip": "Oyuncaklar uzanabileceği yerdeyken kısa oturma alıştırmaları yapın. Sabırlı olun ve dengesindeki küçük ilerlemelere sevinin."
+      },
+      "Crawling": {
+        "title": "Emekleme",
+        "description": "Bebek emekleyerek, sürünerek veya poposunun üzerinde kayarak ilerler.",
+        "ageRange": "7–11 ay",
+        "tip": "Emeklemesi için güvenli alanlar oluşturun ve sevdiği oyuncakları hemen uzanamayacağı bir yere koyun. Siz de yere inin ve birlikte emekleyin!"
+      },
+      "Pulling to Stand": {
+        "title": "Tutunarak ayağa kalkma",
+        "description": "Bebek mobilyalardan destek alarak kendini ayağa çeker.",
+        "ageRange": "8–12 ay",
+        "tip": "Uygun yükseklikte sağlam mobilyalar bulundurun. Sivri köşeleri bebek için güvenli hâle getirin ve alanın düşmelere karşı güvenli olduğundan emin olun."
+      },
+      "First Words": {
+        "title": "İlk kelimeler",
+        "description": "Bebek “anne” veya “baba” gibi ilk anlamlı kelimelerini tutarlı biçimde söyler.",
+        "ageRange": "10–14 ay",
+        "tip": "Kelimeleri sık sık tekrarlayın, iletişim kurma çabalarına karşılık verin ve her gün birlikte kitap okuyun. Gün boyunca nesnelerin ve eylemlerin adını söyleyin."
+      },
+      "Walking": {
+        "title": "Yürüme",
+        "description": "Bebek ilk bağımsız adımlarını desteksiz atar.",
+        "ageRange": "12–18 ay",
+        "tip": "Mobilyalara tutunarak yürümesini teşvik edin, devrilmeyen itmeli oyuncaklar verin ve zeminin güvenli olduğundan emin olun. Yürüteç kullanmaktan kaçının."
+      },
+      "Two-Word Phrases": {
+        "title": "İki kelimelik ifadeler",
+        "description": "Çocuk, ihtiyaçlarını anlatmak için “daha süt” veya “bay bay” gibi iki kelimeyi birleştirir.",
+        "ageRange": "18–24 ay",
+        "tip": "Söylediği tek kelimeleri tanımlayıcı kelimeler ekleyerek genişletin. Basit cümleli kitaplar okuyun ve önemli ifadeleri tekrarlayın."
+      },
+      "Running": {
+        "title": "Koşma",
+        "description": "Çocuk güvenle koşabilir ve hızlı hareket ederken nadiren düşer.",
+        "ageRange": "20–30 ay",
+        "tip": "Hareketli oyunlar için güvenli alanlar sağlayın. Koşma ve koordinasyon alıştırması yapabileceği parklara ve açık alanlara gidin."
+      },
+      "Potty Training": {
+        "title": "Tuvalet eğitimi",
+        "description": "Çocuk tuvalet eğitimine hazır olduğunu gösterir ve ihtiyaçlarını ifade edebilir.",
+        "ageRange": "24–36 ay",
+        "tip": "Hazır olduğunu gösteren işaretleri izleyin, düzeninizi koruyun ve kazalar olduğunda sabırlı olun. Küçük başarıları kutlayın!"
+      },
+      "Playing with Others": {
+        "title": "Başkalarıyla oynama",
+        "description": "Çocuk diğer çocuklarla iş birliği içinde oynar ve oyuncaklarını paylaşır.",
+        "ageRange": "30–42 ay",
+        "tip": "Oyun buluşmaları ayarlayın, oyun parklarına gidin, paylaşma ve iş birliği konusunda örnek olun. Olumlu sosyal davranışlarını övün."
+      }
+    }
+  },
+  "app": {
+    "title": "Magerly’yi telefonunuza indirin",
+    "scan": "Telefonunuzun kamerasını koda tutun. iPhone veya Android için doğru mağaza açılır.",
+    "hero": "Uygulamayı indirmek için kodu telefonunuzun kamerasıyla tarayın",
+    "code": "Magerly’yi App Store veya Google Play’de açan QR kodu",
+    "or": "Ya da mağaza sayfasını buradan açın:",
+    "close": "Kapat"
+  },
+  "articles": {
+    "one": "{n} yazı",
+    "other": "{n} yazı"
+  },
+  "newTab": "yeni sekmede açılır"
+}

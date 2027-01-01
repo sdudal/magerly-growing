@@ -83,8 +83,8 @@ const analytics = {
           ${question} <a href="${policyUrl}" class="text-primary-600 underline">${policy}</a>
         </p>
         <div class="flex gap-3">
-          <button type="button" data-consent="denied" class="flex-1 px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${decline}</button>
-          <button type="button" data-consent="granted" class="flex-1 px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${accept}</button>
+          <button type="button" data-consent="denied" class="flex-1 whitespace-nowrap px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${decline}</button>
+          <button type="button" data-consent="granted" class="flex-1 whitespace-nowrap px-5 py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-semibold">${accept}</button>
         </div>
       </div>
     `;
